@@ -101,16 +101,8 @@ void cVikingos::atacarDragones(cDragonBueno* dragon) {
 
 	this->setVDanioRecibido(dragon->get_Ddanio_porataque()); // esta linea  quizas este de mas, se podria eliminar las variables DanioRecibido y dejar unicamente Danio_porataque tanto de dragon como de vikingo. 
 	this->setVvida(this->getVvida() - this->getVDanioReciobido());
-
-	if (dragon->get_ataque()->get_formaataque() == Tierra)
-		cout << "El dragon ataca por Tierra!" << endl;
-	else if (dragon->get_ataque()->get_formaataque() == Aire)
-		cout << "El dragon ataca por Aire!" << endl;
-	else if (dragon->get_ataque()->get_formaataque() == Fuego)
-		cout << "El dragon ataca por Fuego!" << endl;
-	else if (dragon->get_ataque()->get_formaataque() == cuerpoAcuerpo)
-		cout << "El dragon ataca Cuerpo a Cuerpo!" << endl;
-
+	
+	dragon->elegirFormaAtaque();
 
 	if (this->getVvida() <= 0) {
 		this->bajaVikingo();
