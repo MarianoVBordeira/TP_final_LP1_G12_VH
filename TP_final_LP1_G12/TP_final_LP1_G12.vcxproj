@@ -127,23 +127,31 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="cDragon.h" />
     <ClInclude Include="cDragonBueno.h" />
     <ClInclude Include="cDragonMALO.h" />
     <ClInclude Include="cEstoico.h" />
     <ClInclude Include="cFechas.h" />
     <ClInclude Include="cFormaAtaque.h" />
     <ClInclude Include="cJinetes.h" />
+    <ClInclude Include="cMaestro.h" />
     <ClInclude Include="cMaestroBocon.h" />
+    <ClInclude Include="cMaestroJinetes.h" />
+    <ClInclude Include="cPersona.h" />
     <ClInclude Include="cVikingos.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="cDragon.cpp" />
     <ClCompile Include="cDragonBueno.cpp" />
     <ClCompile Include="cDragonMALO.cpp" />
     <ClCompile Include="cEstoico.cpp" />
     <ClCompile Include="cFechas.cpp" />
     <ClCompile Include="cFormaAtaque.cpp" />
     <ClCompile Include="cJinetes.cpp" />
+    <ClCompile Include="cMaestro.cpp" />
     <ClCompile Include="cMaestroBocon.cpp" />
+    <ClCompile Include="cMaestroJinetes.cpp" />
+    <ClCompile Include="cPersona.cpp" />
     <ClCompile Include="cVikingos.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
