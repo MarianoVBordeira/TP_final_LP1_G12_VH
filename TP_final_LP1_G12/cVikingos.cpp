@@ -31,10 +31,23 @@ Vresultado cVikingos::get_resultadoteoricoV() const
 {
 	return this->Vresultadoteorico;
 }
-void cVikingos::Vrendir_examen(Vresultado R)
+void cVikingos::set_resultadoteoricoV(Vresultado R)
 {
-	this->Vresultadoteorico = R;
+	this->Vresultadoteorico = R; 
 }
+
+string cVikingos::To_stringV()
+{
+	stringstream ss;
+	ss << "Nombre del Vikingo: " << this->get_Vnombre() << endl;
+	ss << "Puntos de Vida del Vikingo: " << this->getVvida() << endl;
+	ss << "Experiencia Actual del Vikingo: " << this->get_expV() << endl;
+	ss << "Danio por Ataque Actual del Vikingo: " << this->get_Vdanio_porataque() << endl;
+	ss << endl;
+
+	return ss.str();
+}
+
 void cVikingos::set_nombre(string M)
 {
 	this->nombre = M;
@@ -88,8 +101,7 @@ enum FORMA_ATAQUE_DRAGON {
 
 
 void cVikingos::atacarDragones(cDragonBueno* dragon) {
-	dragon->set_Ddanio_recibido(this->Vdanio_porataque);
-	dragon->set_Dpuntosvida(dragon->get_Dpuntosvida() - dragon->get_Ddanio_recibido());
+	dragon->set_Dpuntosvida(dragon->get_Dpuntosvida() - this->Vdanio_porataque);
 	if (dragon->get_Dpuntosvida() <= 0) {
 		dragon->bajadragon();
 		cout << "El dragon: " << dragon->get_Dnombre() << " a fallecido en combate en manos de: " << this->nombre << endl;
@@ -99,9 +111,9 @@ void cVikingos::atacarDragones(cDragonBueno* dragon) {
 		dragon->retirarseDragon();
 	}
 
-	this->setVDanioRecibido(dragon->get_Ddanio_porataque()); // esta linea  quizas este de mas, se podria eliminar las variables DanioRecibido y dejar unicamente Danio_porataque tanto de dragon como de vikingo. 
-	this->setVvida(this->getVvida() - this->getVDanioReciobido());
-	
+
+
+	this->setVvida(this->getVvida() - dragon->get_Ddanio_porataque());
 	dragon->elegirFormaAtaque();
 
 	if (this->getVvida() <= 0) {

@@ -22,20 +22,19 @@ private:
 	ColorDragon Dcolor;
 	TamanioDragon Dtamanio;
 	bool Domado;
-	bool dragonMuerteVerde;
 	unsigned int Dpuntosvida;
 	unsigned int Dpuntoshabilidad;
 	unsigned int Ddanio_recibido;
 	unsigned int Ddanio_por_ataque;
 	cFormaAtaque* ataque;
 	// cDragones* contrincante;
+	static int cantidad_dragones_buenos;
 
 public:
-	static int cantidad_dragones_buenos; // cantidad de dragones buenos que hay en la isla, domados o no. 
-	cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, unsigned int danioporataque, cFormaAtaque* A);
+
+	cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, cFormaAtaque* A);
 	~cDragonBueno();
 	bool get_domado() const;
-	bool get_dragonMuerteVerde() const;
 	unsigned int get_Ddanio_recibido() const;
 	unsigned int get_Dpuntosvida() const;
 	string get_Dnombre() const;

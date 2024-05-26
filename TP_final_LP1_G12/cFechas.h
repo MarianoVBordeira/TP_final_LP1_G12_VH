@@ -2,6 +2,7 @@
 #include <ctime>
 #include <string>
 #include <iostream>
+#include <sstream>
 using namespace std;
 
 class cFechas
@@ -15,7 +16,7 @@ private:
 public:
 	cFechas(int dia, int mes, int anio); // por parametros
 	~cFechas();
-	void imprimir() const;
+	string imprimir() const;
 	//void setFechaHoy();
 	//tm getFechaHoy();
 	//static int HorasEntreFechas(cFechas* inicio, cFechas* aux_fin);

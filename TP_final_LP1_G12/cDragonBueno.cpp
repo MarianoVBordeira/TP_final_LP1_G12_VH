@@ -1,18 +1,16 @@
 #include "cDragonBueno.h"
 int cDragonBueno::cantidad_dragones_buenos = 0;
 
-cDragonBueno::cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, unsigned int danioporataque, cFormaAtaque* A)
+cDragonBueno::cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, cFormaAtaque* A)
 {
 	this->Dnombre = "Este Dragon aun no ha sido nombrado. Nombrelo!"; // Pensado como si el dragon  
 	this->Dcolor = color;
 	this->Dtamanio = tamanio;
 	this->Dpuntosvida = vida;
 	this->Dpuntoshabilidad = puntoshabilidad;
-	this->Ddanio_por_ataque = danioporataque;
 	this->ataque = A;
 	this->Domado = false;
 	this->Ddanio_recibido = 0; // hacemos un preset del danio recibido del dragon en pelea. Seria ilogico setear un valor previo a una pelea. 
-	this->dragonMuerteVerde = false;
 	cantidad_dragones_buenos++;
 }
 
@@ -49,7 +47,7 @@ string cDragonBueno::get_Dnombre() const
 
 unsigned int cDragonBueno::get_Ddanio_porataque() const
 {
-	return this->Ddanio_por_ataque;
+	return this->get_ataque()->get_Ddanio_por_ataque();
 }
 
 TamanioDragon cDragonBueno::get_tamanio() const
@@ -103,7 +101,7 @@ void cDragonBueno::set_Ddanio_recibido(unsigned int daniorecibido)
 
 void cDragonBueno::set_Ddanio_porataque(unsigned int danioataque)
 {
-	this->Ddanio_por_ataque = danioataque;
+	this->get_ataque()->set_Ddanio_porataque(danioataque);
 }
 
 void cDragonBueno::entrenarDragon()
@@ -168,8 +166,7 @@ void cDragonBueno::elegirFormaAtaque() {
 void cDragonBueno::AtacarDragonMalo(cDragonMALO* M)
 {
 	this->elegirFormaAtaque();
-	M->set_Ddanio_recibido(this->Ddanio_por_ataque);
-	M->set_puntosvida(M->get_vidaD() - M->get_Ddanio_recibido());
+	M->set_puntosvida(M->get_vidaD() - this->Ddanio_por_ataque);
 	if (M->get_vidaD() <= 0) {
 		M->bajadragonmalo();
 		cout << "El dragon malo a fallecido en combate frente al dragon bueno: " << this->Dnombre << endl;
@@ -179,17 +176,9 @@ void cDragonBueno::AtacarDragonMalo(cDragonMALO* M)
 	}
 
 
-	if (M->get_ataque()->get_formaataque() == Tierra)
-		cout << "El dragon malo contraataca por Tierra!" << endl;
-	else if (M->get_ataque()->get_formaataque() == Aire)
-		cout << "El dragon malo contraataca por Aire!" << endl;
-	else if (M->get_ataque()->get_formaataque() == Fuego)
-		cout << "El dragon malo contraataca con Fuego!" << endl;
-	else if (M->get_ataque()->get_formaataque() == cuerpoAcuerpo)
-		cout << "El dragon malo contraataca Cuerpo a Cuerpo!" << endl;
-
-	this->set_Ddanio_recibido(M->get_Ddanio_por_ataque());
-	this->set_Dpuntosvida(this->get_Dpuntosvida() - this->get_Ddanio_recibido());
+	
+	
+	this->set_Dpuntosvida(this->get_Dpuntosvida() - M->get_Ddanio_por_ataque());
 
 	if (this->get_Dpuntosvida() <= 0) {
 		this->bajadragon();

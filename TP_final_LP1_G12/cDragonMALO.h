@@ -21,16 +21,16 @@ private:
 
 	ColorDragonM Dcolor;
 	TamanioDragonM Dtamanio;
-	bool dragonMuerteVerde;
 	unsigned int Dpuntosvida;
 	unsigned int Ddanio_recibido;
 	unsigned int Ddanio_por_ataque;
 	cFormaAtaque* ataque;
+	static int cantidad_dragones_malos;
 
 public:
 
-	static int cantidad_dragones_malos; // cantidad de dragones malos  que hay en la isla, domados o no. 
-	cDragonMALO(ColorDragonM color, TamanioDragonM tamanio, unsigned int vida, unsigned int danioporataque, cFormaAtaque* ataque);
+	// cantidad de dragones malos  que hay en la isla, domados o no. 
+	cDragonMALO(ColorDragonM color, TamanioDragonM tamanio, unsigned int vida, cFormaAtaque* ataque);
 	~cDragonMALO();
 	void set_puntosvida(unsigned int V);
 	void set_Ddanio_recibido(unsigned int D);

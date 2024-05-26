@@ -35,9 +35,17 @@ cFechas::~cFechas()
 	//cout << endl; 
 }
 
-void cFechas::imprimir() const
+string cFechas::imprimir() const
 {
-	cout << dia << "/" << mes << "/" << anio << endl;
+	// cout << dia << "/" << mes << "/" << anio << endl;
+
+	stringstream ss;
+		ss << "Dia: " << this->dia << endl;
+		ss << "Mes: " << this->mes << endl;
+		ss << "Anio: " << this->anio << endl;
+		ss << endl;
+
+		return ss.str();
 }
 
 /*

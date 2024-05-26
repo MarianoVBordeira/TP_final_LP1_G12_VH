@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <iostream>
+#include <sstream>
 #include "cDragonBueno.h"
 using namespace std;
 /*
@@ -36,7 +37,6 @@ public:
 	~cVikingos();
 	static int get_cantvikingos();
 	string get_Vnombre() const;
-	Vresultado get_resultadoteoricoV() const;
 	void set_nombre(string);
 	string getPosicionV();
 	unsigned int getVvida() const;
@@ -53,7 +53,12 @@ public:
 	void atacarDragones(cDragonBueno* dragon);
 	void retirarseVikingo();
 	void bajaVikingo();
-	void Vrendir_examen(Vresultado R);
+
+	Vresultado get_resultadoteoricoV() const;
+	void set_resultadoteoricoV( Vresultado R);
+
+	friend ostream& operator<<(ostream& out, cVikingos& jinete);
+	string To_stringV();
 };
 
 

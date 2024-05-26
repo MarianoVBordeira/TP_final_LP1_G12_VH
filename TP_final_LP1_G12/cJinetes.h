@@ -4,6 +4,9 @@
 #include "cFechas.h"
 #include "cDragonBueno.h"
 #include <vector>
+#include <string.h>
+#include <sstream>
+
 using namespace std;
 
 enum Jresultado {
@@ -37,9 +40,15 @@ public:
 	unsigned int get_expJ() const;
 	void set_expJ(unsigned int);
 	void rendir_examen(Jresultado R);
-	//cFechas get_FNac() const;
+	const cFechas* get_FNac();
 	vector <cDragonBueno*> get_listadragones_acargo() const;
 	void imprimir_lista_dragonesacargo() const;
 	static int get_cantjinetes();
+
+	Jresultado get_resultadoteoricoJ() const;
+	void set_resultadoteoricoJ(Jresultado R);
+
+	friend ostream& operator<<(ostream& out, cJinetes& jinete);
+	string To_stringJ();
 
 };

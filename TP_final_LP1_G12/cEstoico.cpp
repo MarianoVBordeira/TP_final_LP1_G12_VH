@@ -9,17 +9,11 @@ cEstoico::~cEstoico()
 {
 }
 
-void cEstoico::agregarjinete(cJinetes* J)
-{
-	this->listajinetes.push_back(J);
-}
-
-
 void cEstoico::imprimirlistaJinetes() const
 {
 	int i = 0;
 	while (i < this->listajinetes.size())
-		cout << this->listajinetes[i]->get_JApodo() << endl;
+		cout << this->listajinetes[i];
 	i++;
 }
 
@@ -37,7 +31,7 @@ void cEstoico::echarJinete(cJinetes* v)
 {
 	int i = 0;
 	while (i < this->listajinetes.size())
-		if (this->listajinetes[i]->get_JApodo() == v->get_JApodo()) {
+		if (this->listajinetes[i] == v) {
 			this->listajinetes.erase(this->listajinetes.begin() + i);
 			break;
 			i++;
@@ -80,7 +74,7 @@ void cEstoico::imprimirlistaVikingos() const
 {
 	int i = 0;
 	while (i < this->listavikingos.size())
-		cout << this->listavikingos[i]->get_Vnombre() << endl;
+		cout << this->listavikingos[i];
 	i++;
 
 }
@@ -98,5 +92,66 @@ void cEstoico::dragones_totales_isla()
 	cout << "La cantidad de dragones totales en la isla, sean buenos o malos es: " << (cDragonBueno::get_cantDB() + cDragonMALO::get_cantDM()) << endl;
 }
 
+//NUEVO
+ostream& operator<<(ostream& out, cJinetes& jinete)
+{
+	out << jinete.To_stringJ();
+	return out;
+}
+
+// NUEVO 
+ostream& operator<<(ostream& out, cVikingos& vikingo)
+{
+	out << vikingo.To_stringV();
+	return out;
+}
 
 
+// NUEVO
+
+bool cEstoico::operator==(cJinetes* jinete)
+{
+	for (int i = 0; i < this->listajinetes.size(); i++) {
+		if (this->listajinetes[i]->get_JApodo() == jinete->get_JApodo() && this->listajinetes[i]->get_FNac() == jinete->get_FNac())
+			return true;
+	}
+	return false;
+}
+
+//nuevo
+void cEstoico::echarJinete(cJinetes* v)
+{
+	int i = 0;
+	while (i < this->listajinetes.size())
+		if ((this->listajinetes[i] == v) == true) { // ACA ESTA LA SOBRECARGA
+			this->listajinetes.erase(this->listajinetes.begin() + i);
+			break;
+		}
+			i++;
+	if (this->listajinetes.size() == i)
+		std::cout << "No se encontro al jinete que quiere echar de la isla." << endl;
+}
+
+//nuevo
+void cEstoico::operator+(cJinetes* J)
+{
+	this->listajinetes.push_back(J);
+}
+
+//nuevo
+void cEstoico::agregarjinete(cJinetes* J)
+{
+	this->listajinetes + (J); // nose pq no me lo toma, pense que seria asi. 
+}
+
+//nuevo
+void cEstoico::operator-(cJinetes* J)
+{
+	if (J == nullptr)
+		throw "Error, Elemento Nulo";
+	vector<cJinetes*>::iterator it = this->listajinetes.begin();
+	while (*it != J && ++it != this->listajinetes.end())
+		if (it != this->listajinetes.end())
+			this->listajinetes.erase(it);
+		else throw exception("No se encontro el jinete a eliminar de la lista!");
+}

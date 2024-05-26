@@ -4,8 +4,8 @@
 #include <iostream>
 #include "cJinetes.h"
 #include "cVikingos.h"
-#include "cDragonBueno.h"
-#include "cDragonMALO.h"
+#include "cDragon.h"
+
 
 using namespace std;
 class cEstoico
@@ -14,7 +14,7 @@ private:
 	string nombre;
 	vector <cJinetes*>listajinetes; // lista de jinetes en la isla
 	vector <cVikingos*>listavikingos; // lista de vikingos en la isla
-
+	vector <cDragon*> listadragones; // indistinto si son buenos o malos, lista de dragones GENERAL. 
 public:
 	cEstoico();
 	~cEstoico();
@@ -30,6 +30,8 @@ public:
 
 	void averiguar_duenios_dragones();
 	static void dragones_totales_isla();  // me da el total de dragones en la isla sean buenos/malos, domados/nodomados
-
+	void operator+(cJinetes* J); 
+	void operator-(cJinetes* J);
+	bool operator== (cJinetes* jinete);
 };
 
