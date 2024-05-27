@@ -1,16 +1,19 @@
 #pragma once
 #include "cJinetes.h"
-class cMaestroJinetes
+#include "cMaestro.h"
+class cMaestroJinetes : public cMaestro
 {
 
 private:
+
 	string nombre;
 	vector <cJinetes*>listaJinetes_entrenando;
 public:
+
 	cMaestroJinetes();
 	~cMaestroJinetes();
 
-	
+
 	vector <cJinetes*> getlista_JinetesEntrenando();
 	void agregarEstudianteJinete(cJinetes* v);
 	void echarEstudianteJinete(cJinetes* v);

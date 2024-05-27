@@ -2,10 +2,12 @@
 #include <string>
 #include <iostream>
 #include "cFechas.h"
-#include "cDragonBueno.h"
+#include "cDragon.h"
 #include <vector>
 #include <string.h>
 #include <sstream>
+#include "cDragonBueno.h"
+#include "cDragonMALO.h"
 
 using namespace std;
 
@@ -13,7 +15,7 @@ enum Jresultado {
 	noasistio, aprobado, desaprobado, noinscripto
 };
 
-class cJinetes
+class cJinetes : public cPersona
 {
 
 	friend void sensarjinetes();
@@ -23,7 +25,7 @@ private:
 	const cFechas* JFechaNacimiento;
 	string JCaracteristicas;
 	Jresultado Jresultadoteorico;
-	vector<cDragonBueno*>listadragones_acargo;
+	vector<cDragon*>listadragones_acargo;
 	unsigned int experienciaJ;
 
 public:
@@ -32,21 +34,25 @@ public:
 	~cJinetes();
 	Jresultado get_resultadoteorico() const;
 	string getCaracteristicas() const;
-	void setCaracteristicas(string Jcaracteristicas);
-	void incorporarDragon(cDragonBueno* dragon);
-	void evaluar_carac_dragon(cDragonBueno* dragon);
-	void domar_dragon(cDragonBueno* D);
 	string get_JApodo() const;
 	unsigned int get_expJ() const;
-	void set_expJ(unsigned int);
-	void rendir_examen(Jresultado R);
 	const cFechas* get_FNac();
-	vector <cDragonBueno*> get_listadragones_acargo() const;
-	void imprimir_lista_dragonesacargo() const;
+	vector <cDragon*> get_listadragones_acargo() const;
 	static int get_cantjinetes();
 
-	Jresultado get_resultadoteoricoJ() const;
+	void setCaracteristicas(string Jcaracteristicas);
+	void set_expJ(unsigned int);
 	void set_resultadoteoricoJ(Jresultado R);
+
+	void imprimir_lista_dragonesacargo() const;
+
+
+	void incorporarDragon(cDragon* dragon); // en todos estos metodos hay dinamyc cast 
+	void evaluar_carac_dragon(cDragon* dragon);
+	void domar_dragon(cDragon* D);
+	void entrenarDragon(cDragon* dragon);
+
+
 
 	friend ostream& operator<<(ostream& out, cJinetes& jinete);
 	string To_stringJ();

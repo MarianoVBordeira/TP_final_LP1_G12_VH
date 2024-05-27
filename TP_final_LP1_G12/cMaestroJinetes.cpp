@@ -101,9 +101,9 @@ void cMaestroJinetes::tomar_examenteorico_J(cJinetes* J)
 
 cMaestroJinetes::cMaestroJinetes()
 {
+	this->nombre = "Eugenio, el maestro de los jinetes";
 }
 
 cMaestroJinetes::~cMaestroJinetes()
 {
-	this->nombre = "Eugenio, el maestro de los jinetes";
 }

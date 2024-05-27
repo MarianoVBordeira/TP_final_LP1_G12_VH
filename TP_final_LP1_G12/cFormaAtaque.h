@@ -9,7 +9,7 @@ class cFormaAtaque
 private:
 
 	FORMA_ATAQUE_DRAGON ataque;
-	unsigned int danio_por_ataque; 
+	unsigned int danio_por_ataque;
 public:
 	cFormaAtaque(FORMA_ATAQUE_DRAGON A, unsigned int Danio);
 	~cFormaAtaque();

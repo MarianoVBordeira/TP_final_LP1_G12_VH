@@ -118,6 +118,21 @@ bool cEstoico::operator==(cJinetes* jinete)
 	return false;
 }
 
+void cEstoico::agregardragon(cDragon* dragon)
+{
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
+		if (buendragon != nullptr) {
+			cout << "Se ha agregado  a un dragon BUENO a la lista. " << " Se llama: " << buendragon->get_Dnombre() << endl;
+			this->listadragones.push_back(buendragon);
+		}
+
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
+		if (dragonmalo != nullptr) {
+			cout << "Se ha agregado  a un dragon MALO a la lista. " << endl;
+			this->listadragones.push_back(dragonmalo);
+		}
+}
+
 //nuevo
 void cEstoico::echarJinete(cJinetes* v)
 {
@@ -127,7 +142,7 @@ void cEstoico::echarJinete(cJinetes* v)
 			this->listajinetes.erase(this->listajinetes.begin() + i);
 			break;
 		}
-			i++;
+	i++;
 	if (this->listajinetes.size() == i)
 		std::cout << "No se encontro al jinete que quiere echar de la isla." << endl;
 }
@@ -141,7 +156,19 @@ void cEstoico::operator+(cJinetes* J)
 //nuevo
 void cEstoico::agregarjinete(cJinetes* J)
 {
-	this->listajinetes + (J); // nose pq no me lo toma, pense que seria asi. 
+	if (J == nullptr)
+		throw "Error, Elemento Nulo";
+
+	int i = 0;
+	while (i < this->listajinetes.size())
+		if ((this->listajinetes[i] == J) == true) {
+			throw exception("Este Jinete ya se encuentra en la lista!!");
+			break;
+		}
+		else {
+			this->operator+(J);
+		}
+	i++;
 }
 
 //nuevo

@@ -33,7 +33,7 @@ Vresultado cVikingos::get_resultadoteoricoV() const
 }
 void cVikingos::set_resultadoteoricoV(Vresultado R)
 {
-	this->Vresultadoteorico = R; 
+	this->Vresultadoteorico = R;
 }
 
 string cVikingos::To_stringV()
@@ -58,10 +58,10 @@ string cVikingos::getPosicionV() {
 unsigned int cVikingos::getVvida() const {
 	return this->Vvida;
 }
-unsigned int cVikingos::getVCantAsesinatos() const{
+unsigned int cVikingos::getVCantAsesinatos() const {
 	return this->VCantAsesinatos;
 }
-unsigned int cVikingos::getVDanioReciobido() const{
+unsigned int cVikingos::getVDanioReciobido() const {
 	return this->VDanioRecibido;
 }
 unsigned int cVikingos::get_Vdanio_porataque() const
@@ -93,37 +93,39 @@ void cVikingos::setVDanioRecibido(unsigned int VDanioRecibido) {
 	this->VDanioRecibido = VDanioRecibido;
 }
 
-/*
-enum FORMA_ATAQUE_DRAGON {
-	Tierra, Aire, Fuego, cuerpoAcuerpo
-};
-*/
+
+void cVikingos::atacarDragones(cDragon* dragon) {
 
 
-void cVikingos::atacarDragones(cDragonBueno* dragon) {
-	dragon->set_Dpuntosvida(dragon->get_Dpuntosvida() - this->Vdanio_porataque);
-	if (dragon->get_Dpuntosvida() <= 0) {
-		dragon->bajadragon();
-		cout << "El dragon: " << dragon->get_Dnombre() << " a fallecido en combate en manos de: " << this->nombre << endl;
-		this->setVCantAsesinatos(this->getVCantAsesinatos() + 1);
-	}
-	else {
-		dragon->retirarseDragon();
-	}
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
+		throw "Este dragon es de los buenos, mejor no atacarlo. Puede ser uno de nuestros aliados. ";
+
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
+		if (dragonmalo != nullptr) {
+			dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);
+			if (dragonmalo->get_Dpuntosvida() <= 0) {
+				dragonmalo->bajadragon();
+				cout << "El dragon MALO: " << dragon->get_Dnombre() << " a fallecido en combate en manos de: " << this->nombre << endl;
+				this->setVCantAsesinatos(this->getVCantAsesinatos() + 1);
+			}
+			else {
+				dragonmalo->retirarsedragon();
+			}
 
 
 
-	this->setVvida(this->getVvida() - dragon->get_Ddanio_porataque());
-	dragon->elegirFormaAtaque();
+			this->setVvida(this->getVvida() - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
+			dragonmalo->elegirforma_ataque();
 
-	if (this->getVvida() <= 0) {
-		this->bajaVikingo();
-		cout << "El vikingo: " << this->get_Vnombre() << " a fallecido en combate en manos de: " << dragon->get_Dnombre() << " utilizando su ataque de: " << dragon->get_ataque()->get_formaataque() << endl;
-	}
-	else {
-		this->retirarseVikingo();
-	}
+			if (this->getVvida() <= 0) {
+				this->bajaVikingo();
+				cout << "El vikingo: " << this->get_Vnombre() << " a fallecido en combate en manos deñ dragon MALO: " << dragonmalo->get_Dnombre() << " utilizando su ataque de: " << dragonmalo->get_ataque()->get_formaataque() << endl;
+			}
+			else {
+				this->retirarseVikingo();
+			}
 
+		}
 }
 
 void cVikingos::retirarseVikingo() {
@@ -135,4 +137,9 @@ void cVikingos::bajaVikingo() {
 	cant_vikingos--;
 }
 
-
+/*
+ostream& operator<<(ostream& out, cVikingos& jinete)
+{
+	// TODO: Insertar una instrucción "return" aquí
+}
+*/

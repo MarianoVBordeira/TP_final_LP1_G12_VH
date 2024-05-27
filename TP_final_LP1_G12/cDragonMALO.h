@@ -4,42 +4,26 @@
 #include "cFormaAtaque.h"
 #include "cVikingos.h"
 #include "cFormaAtaque.h"
-
+#include "cDragon.h"
 
 using namespace std;
 
-enum TamanioDragonM {
-	Chico, Mediano, Grande, Gigante
-};
-enum ColorDragonM {
-	Verde, Azul, Violeta, Rojo, Negro, Blanco
-};
-
-class cDragonMALO
+class cDragonMALO : public cDragon
 {
 private:
 
-	ColorDragonM Dcolor;
-	TamanioDragonM Dtamanio;
-	unsigned int Dpuntosvida;
-	unsigned int Ddanio_recibido;
-	unsigned int Ddanio_por_ataque;
-	cFormaAtaque* ataque;
 	static int cantidad_dragones_malos;
 
 public:
 
 	// cantidad de dragones malos  que hay en la isla, domados o no. 
-	cDragonMALO(ColorDragonM color, TamanioDragonM tamanio, unsigned int vida, cFormaAtaque* ataque);
+	cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* ataque);
 	~cDragonMALO();
-	void set_puntosvida(unsigned int V);
-	void set_Ddanio_recibido(unsigned int D);
-	void set_Ddanio_por_ataque(unsigned int D);
-	unsigned int get_vidaD() const;
-	unsigned int get_Ddanio_recibido() const;
-	unsigned int get_Ddanio_por_ataque() const;
-	void bajadragonmalo();
-	void retirarsedragonmalo();
-	cFormaAtaque* get_ataque() const;
+
 	static int get_cantDM();
+
+	void bajadragon();
+	void retirarsedragon();
+	string To_string_dragon();
+	void elegirforma_ataque();
 };

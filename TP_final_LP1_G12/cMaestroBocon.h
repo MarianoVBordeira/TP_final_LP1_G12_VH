@@ -1,10 +1,13 @@
 #pragma once
 #include "cVikingos.h"
 #include <vector>
-class cMaestroBocon
+#include "cMaestro.h"
+
+class cMaestroBocon : public cMaestro
 {
 
 private:
+
 	string nombre;
 	vector <cVikingos*>listaVikingos_entrenando;
 

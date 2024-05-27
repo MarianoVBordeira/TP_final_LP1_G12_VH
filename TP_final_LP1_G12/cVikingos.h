@@ -3,6 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include "cDragonBueno.h"
+#include "cPersona.h"
 using namespace std;
 /*
 enum PosicionVikingo {
@@ -15,7 +16,7 @@ enum Vresultado {
 };
 
 
-class cVikingos
+class cVikingos : public cPersona
 {
 
 	friend void sensarvikingos();
@@ -50,16 +51,15 @@ public:
 	void setVvida(unsigned int Vvida);
 	void setVCantAsesinatos(unsigned int VcantAsesinatos);
 	void setVDanioRecibido(unsigned int VDanioRecibido);
-	void atacarDragones(cDragonBueno* dragon);
+	void atacarDragones(cDragon* dragon);
 	void retirarseVikingo();
 	void bajaVikingo();
 
 	Vresultado get_resultadoteoricoV() const;
-	void set_resultadoteoricoV( Vresultado R);
+	void set_resultadoteoricoV(Vresultado R);
 
-	friend ostream& operator<<(ostream& out, cVikingos& jinete);
+	friend ostream& operator<<(ostream& out, cVikingos& vikingo);
 	string To_stringV();
 };
-
 
 
