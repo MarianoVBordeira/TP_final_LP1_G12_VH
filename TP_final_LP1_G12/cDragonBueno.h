@@ -34,6 +34,5 @@ public:
 	string To_string_dragon();
 	void elegirforma_ataque();
 
-
 };
 

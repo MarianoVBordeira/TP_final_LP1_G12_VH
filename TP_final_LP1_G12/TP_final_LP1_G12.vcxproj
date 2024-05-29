@@ -129,7 +129,7 @@
   <ItemGroup>
     <ClInclude Include="cDragon.h" />
     <ClInclude Include="cDragonBueno.h" />
-    <ClInclude Include="cDragonMALO.h" />
+    <ClInclude Include="cDragonMalo.h" />
     <ClInclude Include="cEstoico.h" />
     <ClInclude Include="cFechas.h" />
     <ClInclude Include="cFormaAtaque.h" />
@@ -143,7 +143,7 @@
   <ItemGroup>
     <ClCompile Include="cDragon.cpp" />
     <ClCompile Include="cDragonBueno.cpp" />
-    <ClCompile Include="cDragonMALO.cpp" />
+    <ClCompile Include="cDragonMalo.cpp" />
     <ClCompile Include="cEstoico.cpp" />
     <ClCompile Include="cFechas.cpp" />
     <ClCompile Include="cFormaAtaque.cpp" />

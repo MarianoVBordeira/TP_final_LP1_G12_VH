@@ -1,26 +1,25 @@
 #pragma once
 #include "cJinetes.h"
 #include "cMaestro.h"
+#include "cJinetes.h"
+#include "cVikingos.h"
+
 class cMaestroJinetes : public cMaestro
 {
 
 private:
 
-	string nombre;
 	vector <cJinetes*>listaJinetes_entrenando;
 public:
 
 	cMaestroJinetes();
 	~cMaestroJinetes();
-
-
 	vector <cJinetes*> getlista_JinetesEntrenando();
-	void agregarEstudianteJinete(cJinetes* v);
-	void echarEstudianteJinete(cJinetes* v);
-	void imprimirlistaEstudiantesJinetes() const;
-	void egresarJinete(cJinetes* J);
-	void entrenarJinete(cJinetes* J);
-	void tomar_examenteorico_J(cJinetes* J);
-
+	void agregarEstudiante(cPersona* persona);
+	void echarEstudiante(cPersona* persona);
+	void imprimirlistaEstudiantes() const;
+	void egresarEstudiante(cPersona* persona);
+	void entrenarEstudiante(cPersona* persona);
+	void tomar_examen(cPersona* persona);
 };
 

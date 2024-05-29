@@ -5,6 +5,7 @@ cDragonMALO::cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int 
 {
 	cantidad_dragones_malos++;
 }
+//marian aca que hiciste?? Pasaste parametros dos veces o que
 
 cDragonMALO::~cDragonMALO()
 {
@@ -24,6 +25,10 @@ void cDragonMALO::retirarsedragon()
 {
 	cout << "El dragon MALO se retira del ataque para resguardarse y sanar en su cueva. Adquiriria 20 puntos de salud." << endl;
 	this->set_Dpuntosvida(this->puntosvidaD + 20);
+}
+
+bool cDragonMALO::get_dragonMaloDomable() {
+	return this->dragonMaloDomable;
 }
 
 string cDragonMALO::To_string_dragon()

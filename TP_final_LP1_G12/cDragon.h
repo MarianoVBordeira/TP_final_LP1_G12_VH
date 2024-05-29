@@ -5,18 +5,19 @@
 #include "cFormaAtaque.h"
 
 using namespace std;
+enum TamanioDragon {
+	chico, mediano, grande, gigante
+};
+enum ColorDragon {
+	verde, azul, violeta, rojo, negro, blanco
+};
+
 class cDragon
 {
 
 protected:
 
-	enum TamanioDragon {
-		chico, mediano, grande, gigante
-	};
-	enum ColorDragon {
-		verde, azul, violeta, rojo, negro, blanco
-	};
-
+	
 
 	string nombreD;
 	TamanioDragon tamanioD;

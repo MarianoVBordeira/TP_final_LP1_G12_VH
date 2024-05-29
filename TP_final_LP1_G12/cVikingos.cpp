@@ -1,16 +1,12 @@
 #include "cVikingos.h"
 int cVikingos::cant_vikingos = 0;
 
-cVikingos::cVikingos(string nombre, string posicionV, unsigned int CantAsesinatosV, unsigned int danio_ataque, unsigned int vidaV, unsigned int exp)
-{
-	this->nombre = nombre;
+cVikingos::cVikingos(string nomV, const cFechas* fechaNacV, resultado resultV, unsigned int expV, string posicionV, unsigned int CantAsesinatosV, unsigned int danio_ataque, unsigned int vidaV) : cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia) {
 	this->VPosicion = posicionV;
 	this->VCantAsesinatos = CantAsesinatosV;
 	this->VDanioRecibido = 0; // lo seteamos en 0, seria ilogico tener daniuo recibido previo a una pelea. 
 	this->Vdanio_porataque = danio_ataque;
 	this->Vvida = vidaV;
-	this->experienciaV = exp;
-	this->Vresultadoteorico = NOINSCRIPTO;
 	cant_vikingos++;
 }
 
@@ -23,35 +19,19 @@ int cVikingos::get_cantvikingos()
 	return cant_vikingos;
 }
 
-string cVikingos::get_Vnombre() const
-{
-	return this->nombre;
-}
-Vresultado cVikingos::get_resultadoteoricoV() const
-{
-	return this->Vresultadoteorico;
-}
-void cVikingos::set_resultadoteoricoV(Vresultado R)
-{
-	this->Vresultadoteorico = R;
-}
-
 string cVikingos::To_stringV()
 {
 	stringstream ss;
-	ss << "Nombre del Vikingo: " << this->get_Vnombre() << endl;
+	ss << "Nombre del Vikingo: " << this->get_nombre() << endl;
 	ss << "Puntos de Vida del Vikingo: " << this->getVvida() << endl;
-	ss << "Experiencia Actual del Vikingo: " << this->get_expV() << endl;
+	ss << "Experiencia Actual del Vikingo: " << this->get_experiencia() << endl;
 	ss << "Danio por Ataque Actual del Vikingo: " << this->get_Vdanio_porataque() << endl;
 	ss << endl;
 
 	return ss.str();
 }
 
-void cVikingos::set_nombre(string M)
-{
-	this->nombre = M;
-}
+
 string cVikingos::getPosicionV() {
 	return this->VPosicion;
 }
@@ -68,14 +48,7 @@ unsigned int cVikingos::get_Vdanio_porataque() const
 {
 	return this->Vdanio_porataque;
 }
-unsigned int cVikingos::get_expV() const
-{
-	return this->experienciaV;
-}
-void cVikingos::set_expV(unsigned int E)
-{
-	this->experienciaV = E;
-}
+
 void cVikingos::set_Vdanio_porataque(unsigned int D)
 {
 	this->Vdanio_porataque = D;
@@ -95,7 +68,6 @@ void cVikingos::setVDanioRecibido(unsigned int VDanioRecibido) {
 
 
 void cVikingos::atacarDragones(cDragon* dragon) {
-
 
 	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
 		throw "Este dragon es de los buenos, mejor no atacarlo. Puede ser uno de nuestros aliados. ";
@@ -119,7 +91,7 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 
 			if (this->getVvida() <= 0) {
 				this->bajaVikingo();
-				cout << "El vikingo: " << this->get_Vnombre() << " a fallecido en combate en manos deñ dragon MALO: " << dragonmalo->get_Dnombre() << " utilizando su ataque de: " << dragonmalo->get_ataque()->get_formaataque() << endl;
+				cout << "El vikingo: " << this->get_nombre() << " a fallecido en combate en manos deñ dragon MALO: " << dragonmalo->get_Dnombre() << " utilizando su ataque de: " << dragonmalo->get_ataque()->get_formaataque() << endl;
 			}
 			else {
 				this->retirarseVikingo();

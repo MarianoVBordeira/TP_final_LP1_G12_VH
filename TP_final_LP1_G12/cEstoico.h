@@ -11,7 +11,6 @@ using namespace std;
 class cEstoico
 {
 private:
-	string nombre;
 	vector <cJinetes*>listajinetes; // lista de jinetes en la isla
 	vector <cVikingos*>listavikingos; // lista de vikingos en la isla
 	vector <cDragon*> listadragones; // indistinto si son buenos o malos, lista de dragones GENERAL. 

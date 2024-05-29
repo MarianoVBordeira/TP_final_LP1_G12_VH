@@ -8,7 +8,6 @@ class cMaestroBocon : public cMaestro
 
 private:
 
-	string nombre;
 	vector <cVikingos*>listaVikingos_entrenando;
 
 public:
@@ -16,10 +15,10 @@ public:
 	~cMaestroBocon();
 
 	vector <cVikingos*> getlista_VikingosEntrenando();
-	void agregarEstudiantesVikingo(cVikingos* v);
-	void echarEstudianteVikingo(cVikingos* v);
-	void imprimirlistaEstudiantesVikingos() const;
-	void entrenarVikingo(cVikingos* V);
-	void egresarVikingo(cVikingos* V);
-	void tomar_examenteorico_V(cVikingos* V);
+	void agregarEstudiante(cPersona* persona);
+	void echarEstudiante(cPersona* persona);
+	void imprimirlistaEstudiantes() const;
+	void egresarEstudiante(cPersona* persona);
+	void entrenarEstudiante(cPersona* persona);
+	void tomar_examen(cPersona* persona);
 };

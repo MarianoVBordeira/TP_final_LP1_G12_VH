@@ -18,7 +18,7 @@
     <ClInclude Include="cDragonBueno.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="cDragonMALO.h">
+    <ClInclude Include="cDragonMalo.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="cMaestroBocon.h">
@@ -56,7 +56,7 @@
     <ClCompile Include="cDragonBueno.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="cDragonMALO.cpp">
+    <ClCompile Include="cDragonMalo.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="cMaestroBocon.cpp">

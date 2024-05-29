@@ -3,12 +3,10 @@ int cJinetes::cant_jinetes = 0;
 
 
 
-cJinetes::cJinetes(string apodoJ, const cFechas* fechaNacJ, string caracteristicasJ, unsigned experienciaJ)
+cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, resultado resultJ, unsigned int expJ, string apodoJ, string caracteristicasJ):cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia)
 {
 	this->JApodo = apodoJ;
 	this->JCaracteristicas = caracteristicasJ;
-	this->experienciaJ = experienciaJ;
-	this->Jresultadoteorico = noinscripto;
 	cant_jinetes++;
 }
 
@@ -18,30 +16,12 @@ cJinetes::~cJinetes()
 	cant_jinetes--;
 }
 
-Jresultado cJinetes::get_resultadoteorico() const
-{
-	return this->Jresultadoteorico;
-}
 
 string cJinetes::get_JApodo() const
 {
 	return this->JApodo;
 }
 
-unsigned int cJinetes::get_expJ() const
-{
-	return this->experienciaJ;
-}
-
-void cJinetes::set_expJ(unsigned int E)
-{
-	this->experienciaJ = E;
-}
-
-const cFechas* cJinetes::get_FNac()
-{
-	return this->JFechaNacimiento;
-}
 
 vector<cDragon*> cJinetes::get_listadragones_acargo() const
 {
@@ -61,43 +41,6 @@ int cJinetes::get_cantjinetes()
 	return cant_jinetes;
 }
 
-void cJinetes::entrenarDragon(cDragon* dragon)
-{
-
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
-		throw "Este dragon es de los malos, mejor evitarlo. No lo podemos entrenar.";
-
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
-		if (buendragon != nullptr) {
-			if (buendragon->get_domado() == true) {
-				buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25);
-				buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
-			}
-			else
-			{
-				cout << "Este dragon es salvaje, debemos domarlo para poder entrenarlo!" << endl;
-
-			}
-		}
-}
-
-void cJinetes::set_resultadoteoricoJ(Jresultado R)
-{
-	this->Jresultadoteorico = R;
-}
-
-string cJinetes::To_stringJ()
-{
-	stringstream ss;
-	ss << "Apodo del Jinete: " << this->get_JApodo() << endl;
-	ss << "Fecha de Nacimiento: " << this->get_FNac()->imprimir() << endl;
-	ss << "Experiencia Actual: " << this->get_expJ() << endl;
-	ss << endl;
-
-	return ss.str();
-}
-
-
 string cJinetes::getCaracteristicas() const
 {
 	return this->JCaracteristicas;
@@ -108,31 +51,75 @@ void cJinetes::setCaracteristicas(string Jcaracteristicas)
 	this->JCaracteristicas = Jcaracteristicas;
 }
 
+//si el dragon es malo y no es domable, evitarlo. Si es malo pero domable, domarlo. Si es bueno y no esta domado, domar
+//en interaccion lo que hago es que con dynamic cast verifico que tipo de dragon es. a partir de ahi llamo a las correspondientes funciones
+
+void cJinetes::interaccion(cDragon* dragon) {
+
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
+		if (dragonmalo->get_dragonMaloDomable() == false)
+			throw "Este dragon es de los malos, mejor evitarlo.";
+		else
+			if (dragonmalo != nullptr) {
+				domar_dragon(dragonmalo); //MEJORAR ESTOOOOOOOOOOOOOOO
+			}
+	}
+	else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
+		if (buendragon != nullptr && buendragon->get_domado() == false)
+			domar_dragon(buendragon);
+}
+
+void cJinetes::entrenarDragon(cDragon* dragon)
+{
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
+		if(dragonmalo->get_dragonMaloDomable()==false) 
+			throw "Este dragon es de los malos, mejor evitarlo. No lo podemos entrenar.";
+		else 
+			if (dragonmalo != nullptr) { 
+				//ver
+			}
+
+	else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
+		if (buendragon != nullptr) {
+			if (buendragon->get_domado() == true) {
+				buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25); //por que +25?????????
+				buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
+			}
+			else
+				cout << "Este dragon es salvaje, debemos domarlo para poder entrenarlo!" << endl;
+		}
+}
+//aca llamo a todas las funciones que consistan domar un dragon. en esta funcion verifico con dynamic cast que tipo de dragon es (lo hice antes pero
+//lo rechequeo). Al llamar al resto de las funciones en esta funcion, no es necesario hacer dynamic cast en el resto de las funciones (no lo cambie 
+//a eso por las dudas
+
 void cJinetes::domar_dragon(cDragon* D)
 {
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(D))
 		throw "No es posible domar a este dragon. Pertenece a los dragones malos.";
 
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(D))
-		if (buendragon != nullptr)
+	else if(cDragonBueno * buendragon = dynamic_cast<cDragonBueno*>(D)) {
+		if (buendragon != nullptr) {
 			buendragon->set_domado(true);
+			entrenarDragon(buendragon);
+			evaluar_carac_dragon(buendragon);
+			incorporarDragon(buendragon);
+		}
+	}
 }
 
 void cJinetes::incorporarDragon(cDragon* dragon)
 {
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
-		throw "No es posible incorporar a este dragon. Pertenece a los dragones malos.";
-
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
+		throw "No es posible domar a este dragon. Pertenece a los dragones malos.";
+	else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
 		if (buendragon != nullptr) {
-			if (buendragon->get_domado() == true) {
-				this->listadragones_acargo.push_back(buendragon);
-			}
+			if (buendragon->get_domado() == true)
+				this->listadragones_acargo.push_back(dragon);
 			else
-			{
-				cout << "No se puede incorporar a este dragon salvaje, es necesario domarlo previamente. Puedes hacerlo ya que es un dragon BUENO. " << endl;
-			}
+				cout << "No se puede incorporar a este dragon salvaje, es necesario domarlo previamente. " << endl;
 		}
+	}
 }
 
 void cJinetes::evaluar_carac_dragon(cDragon* dragon) // habria que hacer muchas mas combinaciones con el tamanio y el color. 
@@ -140,7 +127,7 @@ void cJinetes::evaluar_carac_dragon(cDragon* dragon) // habria que hacer muchas 
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
 		throw "Este Dragon es de los malos, mejor evitarlo!!";
 
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
+	else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
 		if (buendragon != nullptr) {
 			if (buendragon->get_domado() == true) {
 				if (buendragon->get_tamanio() == chico && buendragon->get_colorD() == verde)
@@ -200,12 +187,22 @@ void cJinetes::evaluar_carac_dragon(cDragon* dragon) // habria que hacer muchas 
 		}
 	}
 }
-}
+
 
 ostream& operator<<(ostream& out, cJinetes& jinete)
 {
 	out << jinete.To_stringJ();
 	return out;
+}
+string cJinetes::To_stringJ()
+{
+	stringstream ss;
+	ss << "Apodo del Jinete: " << this->get_JApodo() << endl;
+	ss << "Fecha de Nacimiento: " << this->get_fechaNacimiento()->imprimir() << endl;
+	ss << "Experiencia Actual: " << this->get_experiencia() << endl;
+	ss << endl;
+
+	return ss.str();
 }
 
 /*
