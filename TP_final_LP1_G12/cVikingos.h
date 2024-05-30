@@ -29,13 +29,11 @@ public:
 	string getPosicionV();
 	unsigned int getVvida() const;
 	unsigned int getVCantAsesinatos() const;
-	unsigned int getVDanioReciobido() const;
 	unsigned int get_Vdanio_porataque()const;
 	void set_Vdanio_porataque(unsigned int D);
 	void setPosicion(string VPosicion);
 	void setVvida(unsigned int Vvida);
 	void setVCantAsesinatos(unsigned int VcantAsesinatos);
-	void setVDanioRecibido(unsigned int VDanioRecibido);
 	
 	void atacarDragones(cDragon* dragon);
 	void retirarse();

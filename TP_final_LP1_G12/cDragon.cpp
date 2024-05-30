@@ -7,7 +7,7 @@ cDragon::cDragon(string nombreD, TamanioDragon T, ColorDragon C, unsigned int pV
 	this->colorD = C;
 	this->puntosvidaD = pVida;
 	this->ataque = at;
-	this->seguirPeleandoD = seguir; 
+	this->seguirPeleandoD = false; 
 }
 
 cDragon::~cDragon()
@@ -60,6 +60,7 @@ bool cDragon::get_seguirPeleandoD() {
 
 void cDragon::calcularVidaDragon() {
 	int danio;
+
 	danio = this->get_Ddanio_porataque() / 3;
 
 	if (danio >= 1)
