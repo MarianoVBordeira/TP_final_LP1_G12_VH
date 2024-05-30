@@ -82,27 +82,34 @@ void cDragonBueno::AtacarDragonMalo(cDragon* M)
 		if (dragonmalo != nullptr) {
 			this->elegirforma_ataque();
 			dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->get_ataque()->get_Ddanio_por_ataque());
-			if (dragonmalo->get_Dpuntosvida() <= 0) {
-				dragonmalo->bajadragon();
-				cout << "El dragon MALO ha fallecido en combate frente al dragon bueno: " << this->nombreD << endl;
-			}
-			else {
-				dragonmalo->retirarsedragon();
-			}
-
+			this->calcularVidaDragon();
 
 			cout << "El dragon malo se defiende!!" << endl;
 			dragonmalo->elegirforma_ataque();
 			this->set_Dpuntoshabilidad(puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
-			if (this->puntosvidaD <= 0) {
-				this->bajadragon();
-				cout << "El dragon bueno: " << this->nombreD << " ha fallecido en combate frente al dragon MALO" << endl;
-			}
-			else {
-				this->retirarsedragon();
-			}
+			dragonmalo->calcularVidaDragon();
 		}
 }
+
+/* LO QUE ESTABA ANTES:
+if (dragonmalo->get_Dpuntosvida() <= 0) {
+	dragonmalo->bajadragon();
+	cout << "El dragon MALO ha fallecido en combate frente al dragon bueno: " << this->nombreD << endl;
+}
+else {
+	dragonmalo->retirarsedragon();
+}
+
+--------------------------------
+if (this->puntosvidaD <= 0) {
+	this->bajadragon();
+    cout << "El dragon bueno: " << this->nombreD << " ha fallecido en combate frente al dragon MALO" << endl;
+}
+else {
+	this->retirarsedragon();
+}
+
+*/
 
 
 int cDragonBueno::get_cantDB()

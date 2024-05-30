@@ -19,7 +19,7 @@ int cVikingos::get_cantvikingos()
 	return cant_vikingos;
 }
 
-string cVikingos::To_stringV()
+string cVikingos::To_string()
 {
 	stringstream ss;
 	ss << "Nombre del Vikingo: " << this->get_nombre() << endl;
@@ -75,19 +75,11 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
 		if (dragonmalo != nullptr) {
 			dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);
-			if (dragonmalo->get_Dpuntosvida() <= 0) {
-				dragonmalo->bajadragon();
-				cout << "El dragon MALO: " << dragon->get_Dnombre() << " a fallecido en combate en manos de: " << this->nombre << endl;
-				this->setVCantAsesinatos(this->getVCantAsesinatos() + 1);
-			}
-			else {
-				dragonmalo->retirarsedragon();
-			}
+			dragonmalo->calcularVidaDragon();
 
-
-
-			this->setVvida(this->getVvida() - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
 			dragonmalo->elegirforma_ataque();
+			this->setVvida(this->getVvida() - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
+			this->calcularVidaVikingo();
 
 			if (this->getVvida() <= 0) {
 				this->bajaVikingo();
@@ -100,13 +92,58 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 		}
 }
 
-void cVikingos::retirarseVikingo() {
+/* LO QUE ESTABA ANTES
+if (dragonmalo->get_Dpuntosvida() <= 0) {
+	dragonmalo->bajadragon();
+	cout << "El dragon MALO: " << dragon->get_Dnombre() << " a fallecido en combate en manos de: " << this->nombre << endl;
+	this->setVCantAsesinatos(this->getVCantAsesinatos() + 1);
+}
+else {
+	dragonmalo->retirarsedragon();
+}
+
+-----------------------------------------------------------\
+
+if (this->getVvida() <= 0) {
+	this->bajaVikingo();
+	cout << "El vikingo: " << this->get_nombre() << " a fallecido en combate en manos deñ dragon MALO: " << dragonmalo->get_Dnombre() << " utilizando su ataque de: " << dragonmalo->get_ataque()->get_formaataque() << endl;
+}
+else {
+	this->retirarseVikingo();
+}
+*/
+void cVikingos::retirarse() {
 	cout << "El vikingo: " << this->nombre << " huye de la pelea resguardarse y curar sus heridas" << endl;
 	this->setVvida(this->getVvida() + 20);
 }
 
 void cVikingos::bajaVikingo() {
 	cant_vikingos--;
+}
+
+
+bool cVikingos::get_seguirPeleandoV() {
+	return this->seguirPeleandoV;
+}
+void cVikingos::calcularVidaVikingo() {
+	int danio;
+	danio = this->getVDanioReciobido()/ 3;
+
+	if (danio >= 1)
+		this->getVvida() - danio;
+	else if (this->getVvida() == 0 || this->getVDanioReciobido() >= 15) {
+		cout << "El vikingo" << this->get_nombre() << "ha fallecido en combate. Gana el contrincante" << endl;
+	}
+	else if (this->getVvida() == 1) {
+		cout << this->get_nombre() << "esta con poca vida!" << endl;
+		if (this->get_seguirPeleandoV() == true) {
+			//ver esto
+		}
+		else {
+			this->retirarse();
+			cout << this->get_nombre() << "se retira para recuperarse de la pelea" << endl;
+		}
+	}
 }
 
 /*

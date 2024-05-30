@@ -37,3 +37,14 @@ void cPersona::set_experiencia(unsigned int E)
 
 int cPersona::calcularEdad(cFechas* fechaNacimiento) {
 }
+
+/*
+void cJinete::calcularEdad(const cFechas* FechaNacimiento) {
+	int fecha;
+	cFechas diferencia, fechaHoy;
+	fechaHoy.setFechaHoy();
+	fecha = diferencia.HorasEntreFechas(fechaHoy, JFechaNacimiento);
+	if (fecha > 525600 &&) {
+
+	}
+*/

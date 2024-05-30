@@ -18,6 +18,7 @@ private:
 	unsigned int VDanioRecibido;
 	unsigned int Vvida;
 	unsigned int Vdanio_porataque;
+	bool seguirPeleandoV;
 
 public:
 
@@ -37,12 +38,14 @@ public:
 	void setVDanioRecibido(unsigned int VDanioRecibido);
 	
 	void atacarDragones(cDragon* dragon);
-	void retirarseVikingo();
+	void retirarse();
 	void bajaVikingo();
 
-
 	friend ostream& operator<<(ostream& out, cVikingos& vikingo);
-	string To_stringV();
+	string To_string();
+
+	bool get_seguirPeleandoV();
+	void calcularVidaVikingo();
 };
 
 

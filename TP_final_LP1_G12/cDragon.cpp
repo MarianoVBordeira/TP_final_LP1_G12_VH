@@ -53,9 +53,27 @@ void cDragon::Alta_Nombre(string N)
 	this->nombreD = N;
 }
 
-/*
-void cDragon::set_Ddanio_porataque(unsigned int danioataque)
-{
-	this->get_ataque()->set_Ddanio_porataque(danioataque);
+bool cDragon::get_seguirPeleandoD() {
+	return this->seguirPeleandoD; 
 }
-*/
+
+void cDragon::calcularVidaDragon() {
+	int danio;
+	danio = this->get_Ddanio_porataque() / 3;
+
+	if (danio >= 1)
+		this->get_Dpuntosvida() - danio;
+	else if (this->get_Dpuntosvida() == 0 || this->get_Ddanio_porataque() >= 15) {
+		cout << "El dragon" << this->get_Dnombre() << "ha fallecido en combate. Gana el contrincante" << endl;
+	}
+	else if (this->get_Dpuntosvida() == 1) {
+		cout << this->get_Dnombre() << "esta con poca vida!" << endl;
+		if (this->get_seguirPeleandoD() == true) {
+			//ver esto
+		}
+		else {
+			this->retirarsedragon();
+			cout << this->get_Dnombre() << "se retira para recuperarse de la pelea" << endl;
+		}
+	}
+}

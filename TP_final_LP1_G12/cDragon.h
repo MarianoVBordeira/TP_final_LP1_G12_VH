@@ -24,6 +24,7 @@ protected:
 	ColorDragon colorD;
 	unsigned int puntosvidaD;
 	cFormaAtaque* ataque;
+	bool seguirPeleandoD;
 
 public:
 
@@ -44,6 +45,9 @@ public:
 	void set_Dpuntosvida(unsigned int vida);
 
 	void Alta_Nombre(string N); // es el setnombre  
+
+	bool get_seguirPeleandoD();
+	void calcularVidaDragon();
 
 
 };

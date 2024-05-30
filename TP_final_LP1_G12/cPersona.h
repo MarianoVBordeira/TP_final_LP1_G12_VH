@@ -1,5 +1,8 @@
 #pragma once
 #include "cFechas.h"
+#include <string>
+#include <iostream>
+#include <sstream>
 
 using namespace std;
 
@@ -26,6 +29,9 @@ public:
 	unsigned int get_experiencia() const;
 	void set_experiencia(unsigned int E);
 
+	virtual string To_string() = 0;
+
+	virtual void retirarse() = 0;
 	int calcularEdad(cFechas* fechaNacimiento);
 };
 

@@ -37,12 +37,14 @@ public:
 
 	void imprimir_lista_dragonesacargo() const;
 
-	void interaccion(cDragon* dragon);
-	void incorporarDragon(cDragon* dragon); // en todos estos metodos hay dinamyc cast 
-	void evaluar_carac_dragon(cDragon* dragon);
+	void interaccionDragonJinete(cDragon* dragon);
+	void incorporarDragon(cDragonBueno* dragon); // en todos estos metodos hay dinamyc cast 
+	void evaluar_carac_dragon(cDragonBueno* dragon);
 	void domar_dragon(cDragon* D);
-	void entrenarDragon(cDragon* dragon);
+	void entrenarDragon(cDragonBueno* dragon);
 
+
+	void retirarse();
 	friend ostream& operator<<(ostream& out, cJinetes& jinete);
-	string To_stringJ();
+	string To_string();
 };
