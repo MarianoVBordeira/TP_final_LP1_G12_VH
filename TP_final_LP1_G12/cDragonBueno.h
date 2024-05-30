@@ -18,7 +18,7 @@ private:
 
 public:
 
-	cDragonBueno(string nombre, ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, bool domado, cFormaAtaque* A);
+	cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, cFormaAtaque* A);
 	~cDragonBueno();
 
 	bool get_domado() const;

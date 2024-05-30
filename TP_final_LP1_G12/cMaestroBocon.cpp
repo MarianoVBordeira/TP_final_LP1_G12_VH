@@ -17,12 +17,14 @@ cMaestroBocon::~cMaestroBocon()
 
 void cMaestroBocon::agregarEstudiante(cPersona* persona) {
 	if (cVikingos* vikingo = dynamic_cast<cVikingos*>(persona))
+		if (vikingo != nullptr)
 		this->listaVikingos_entrenando.push_back(vikingo);
 	else
 		throw "no es un vikingo, no pertenece a este grupo!";
 }
+
 void cMaestroBocon::echarEstudiante(cPersona* persona) {
-	if (cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)) 
+	if (cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)) {
 		if (vikingo != nullptr) {
 			int i = 0;
 			while (i < listaVikingos_entrenando.size())
@@ -34,9 +36,11 @@ void cMaestroBocon::echarEstudiante(cPersona* persona) {
 			if (listaVikingos_entrenando.size() == i)
 				std::cout << "No se encontro al vikingo que quiere echar de la academia." << endl;
 		}
+	}
 	else
 		throw "no es un vikingo, no pertenece a este grupo!";
 }
+
 void cMaestroBocon::imprimirlistaEstudiantes() const {
 	int i = 0;
 	while (i < listaVikingos_entrenando.size())
@@ -63,6 +67,8 @@ void cMaestroBocon::egresarEstudiante(cPersona* persona) {
 	else
 		throw "no es un vikingo, no pertenece a este grupo!";
 }
+
+
 void cMaestroBocon::entrenarEstudiante(cPersona* persona) {
 	if (cVikingos* vikingo = dynamic_cast<cVikingos*>(persona))
 		if (vikingo != nullptr) {
@@ -85,6 +91,7 @@ void cMaestroBocon::entrenarEstudiante(cPersona* persona) {
 	else
 		throw "no es un vikingo, no pertenece a este grupo!";
 }
+
 void cMaestroBocon::tomar_examen(cPersona* persona) {
 	if (cVikingos* vikingo = dynamic_cast<cVikingos*>(persona))
 		if (vikingo != nullptr) {

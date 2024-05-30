@@ -1,9 +1,10 @@
 #include "cDragonMALO.h"
 int cDragonMALO::cantidad_dragones_malos = 0;
 
-cDragonMALO::cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* A) : cDragon(nombreD, tamanioD, colorD, puntosvidaD, ataque)
+cDragonMALO::cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* A, bool susceptible) : cDragon(nombreD, tamanioD, colorD, puntosvidaD, ataque, seguirPeleandoD)
 {
 	cantidad_dragones_malos++;
+	this->dragonMaloDomable = susceptible;
 }
 //marian aca que hiciste?? Pasaste parametros dos veces o que
 

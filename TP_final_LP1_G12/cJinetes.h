@@ -41,7 +41,7 @@ public:
 	void incorporarDragon(cDragonBueno* dragon); // en todos estos metodos hay dinamyc cast 
 	void evaluar_carac_dragon(cDragonBueno* dragon);
 	void domar_dragon(cDragon* D);
-	void entrenarDragon(cDragonBueno* dragon);
+	void entrenarDragon(cDragon* dragon);
 
 
 	void retirarse();

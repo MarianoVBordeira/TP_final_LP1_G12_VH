@@ -14,22 +14,29 @@ cPersona::~cPersona() {
 string cPersona::get_nombre() {
 	return this->nombre;
 }
-void set_nombre(string n) {
-	this->nombre = n;
+
+void cPersona::set_nombre(string n)
+{
+	this->nombre = n; 
 }
+
+
 const cFechas* cPersona::get_fechaNacimiento() {
 	return this->fechaNacimiento;
 }
+
 resultado cPersona::get_resultadoteorico() const {
 	return this->resultadoteorico;
 }
 void cPersona::set_resultadoteorico(resultado R) {
 	this->resultadoteorico = R;
 }
+
 unsigned int cPersona::get_experiencia() const
 {
 	return this->experiencia;
 }
+
 void cPersona::set_experiencia(unsigned int E)
 {
 	this->experiencia = E;

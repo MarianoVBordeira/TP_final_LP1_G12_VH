@@ -1,12 +1,13 @@
 #include "cDragon.h"
 
-cDragon::cDragon(string nombreD, TamanioDragon T, ColorDragon C, unsigned int pVida, cFormaAtaque* at)
+cDragon::cDragon(string nombreD, TamanioDragon T, ColorDragon C, unsigned int pVida, cFormaAtaque* at, bool seguir)
 {
-	this->nombreD = nombreD;
+	this->nombreD = nombreD; 
 	this->tamanioD = T;
 	this->colorD = C;
 	this->puntosvidaD = pVida;
 	this->ataque = at;
+	this->seguirPeleandoD = seguir; 
 }
 
 cDragon::~cDragon()

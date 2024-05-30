@@ -1,8 +1,9 @@
 #include "cDragonBueno.h"
 int cDragonBueno::cantidad_dragones_buenos = 0;
 
-cDragonBueno::cDragonBueno(string nombre, ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, bool dmd, cFormaAtaque* A) : cDragon(nombreD, tamanioD, colorD, puntosvidaD, ataque)
+cDragonBueno::cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, cFormaAtaque* A) : cDragon(nombreD, tamanioD, colorD, puntosvidaD, ataque,seguirPeleandoD)
 {
+	this->nombreD = "Este dragon aun no ha sido domado. Domelo para nombrarlo";
 	this->Dpuntoshabilidad = puntoshabilidad;
 	this->Domado = false;
 }

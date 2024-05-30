@@ -86,7 +86,7 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 				cout << "El vikingo: " << this->get_nombre() << " a fallecido en combate en manos deñ dragon MALO: " << dragonmalo->get_Dnombre() << " utilizando su ataque de: " << dragonmalo->get_ataque()->get_formaataque() << endl;
 			}
 			else {
-				this->retirarseVikingo();
+				this->retirarse();
 			}
 
 		}

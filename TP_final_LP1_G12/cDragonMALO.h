@@ -16,7 +16,7 @@ private:
 
 public:
 
-	cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* ataque);
+	cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* ataque, bool susceptible);
 	~cDragonMALO();
 
 	static int get_cantDM();

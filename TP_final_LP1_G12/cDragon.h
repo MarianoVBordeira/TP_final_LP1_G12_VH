@@ -28,7 +28,7 @@ protected:
 
 public:
 
-	cDragon(string nombreD, TamanioDragon T, ColorDragon C, unsigned int pVida, cFormaAtaque* ataque);
+	cDragon(string nombreD, TamanioDragon T, ColorDragon C, unsigned int pVida, cFormaAtaque* ataque, bool seguirPeleandoD);
 	virtual ~cDragon();
 
 	virtual void bajadragon() = 0;

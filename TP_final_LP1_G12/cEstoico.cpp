@@ -51,7 +51,7 @@ void cEstoico::echarVikingo(cVikingos* v)
 {
 	int i = 0;
 	while (i < this->listavikingos.size()) {
-		if (this->listavikingos[i]->get_Vnombre() == v->get_Vnombre()) {
+		if (this->listavikingos[i]->get_nombre() == v->get_nombre()) {
 			this->listavikingos.erase(this->listavikingos.begin() + i);
 			break;
 			i++;
@@ -60,11 +60,11 @@ void cEstoico::echarVikingo(cVikingos* v)
 			std::cout << "No se encontro al vikingo que quiere echar de la isla." << endl;
 			if (v->getVvida() <= 0)
 			{
-				cout << v->get_Vnombre() << " Fallecio." << endl;
+				cout << v->get_nombre() << " Fallecio." << endl;
 			}
 			else
 			{
-				cout << v->get_Vnombre() << " puede que se haya escapado y aun siga en la en la isla.." << endl;
+				cout << v->get_nombre() << " puede que se haya escapado y aun siga en la en la isla.." << endl;
 			}
 		}
 	}
