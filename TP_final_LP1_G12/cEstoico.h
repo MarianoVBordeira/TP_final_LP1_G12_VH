@@ -45,5 +45,6 @@ public:
 
 	void agregardragon(cDragon* dragon);
 	void eliminardragon(cDragon* v);
+	void imprimirlistaDragones() const; 
 };
 

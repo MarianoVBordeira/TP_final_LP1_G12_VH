@@ -13,7 +13,7 @@ void cEstoico::imprimirlistaJinetes() const
 {
 	int i = 0;
 	while (i < this->listajinetes.size())
-		cout << this->listajinetes[i];
+		cout << this->listajinetes[i]; // sobrecara << 
 	i++;
 }
 
@@ -31,7 +31,7 @@ void cEstoico::imprimirlistaVikingos() const
 {
 	int i = 0;
 	while (i < this->listavikingos.size())
-		cout << this->listavikingos[i];
+		cout << this->listavikingos[i]; // sobrecarga << 
 	i++;
 
 }
@@ -68,6 +68,14 @@ void cEstoico::agregardragon(cDragon* dragon)
 void cEstoico::eliminardragon(cDragon* D)
 {
 	*this - D;
+}
+
+void cEstoico::imprimirlistaDragones() const
+{
+	int i = 0;
+	while (i < this->listavikingos.size())
+		cout << this->listadragones[i]; // sobrecarga << 
+	i++;
 }
 
 
@@ -135,6 +143,22 @@ ostream& operator<<(ostream& out, cVikingos& vikingo)
 	out << vikingo.To_string();
 	return out;
 }
+
+ostream& operator<<(ostream& out, cDragon* dragon)
+{
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
+		if (buendragon != nullptr)
+			out << buendragon->To_string_dragon();
+	}
+
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)){
+		if (dragonmalo != nullptr)
+			out << dragonmalo->To_string_dragon();
+		}
+	
+	return out;
+}
+
 
 
 // NUEVO

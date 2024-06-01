@@ -33,7 +33,7 @@ void cJinetes::imprimir_lista_dragonesacargo() const
 	int i = 0;
 	cout << "Los dragones a cargo del jinete: " << this->JApodo << " son: " << endl;
 	while (i < listadragones_acargo.size())
-		cout << listadragones_acargo[i]->get_Dnombre() << endl;
+		cout << listadragones_acargo[i] << endl;
 }
 
 int cJinetes::get_cantjinetes()
@@ -84,10 +84,10 @@ void cJinetes::domar_dragon(cDragon * D)
 			incorporarDragon(dragonreconvertido);
 			entrenarDragon(dragonreconvertido);
 		}
-		throw "No es posible domar a este dragon. Pertenece a los dragones malos duros de domar, mejor evitarlo."; // esto si el dragon MALO no es susceptible, dragonmalodomable == false
+		else throw new exception("No es posible domar a este dragon. Pertenece a los dragones malos duros de domar, mejor evitarlo."); // esto si el dragon MALO no es susceptible, dragonmalodomable == false
 	}
 
-	else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(D)) {
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(D)) {
 		if (buendragon != nullptr) {
 			buendragon->set_domado(true);
 			entrenarDragon(buendragon);
@@ -100,7 +100,7 @@ void cJinetes::domar_dragon(cDragon * D)
 void cJinetes::entrenarDragon(cDragon* dragon)
 {
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
-		throw "No es posible entrenar a este dragon. Pertenece a los dragones malos.";
+		throw new exception("No es posible entrenar a este dragon. Pertenece a los dragones malos.");
 
 		else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
 		if (buendragon != nullptr) {
@@ -117,11 +117,7 @@ void cJinetes::entrenarDragon(cDragon* dragon)
 
 void cJinetes::incorporarDragon(cDragonBueno* dragon)
 {
-	if (dragon->get_domado() == true)
-		this->listadragones_acargo.push_back(dragon);
-	else {
-		cout << "No se puede incorporar a este dragon salvaje, es necesario domarlo previamente. " << endl;
-	}
+	*this + dragon; 
 }
 
 
@@ -206,8 +202,34 @@ string cJinetes::To_string()
 	return ss.str();
 }
 
+void cJinetes::operator+(cDragonBueno* dragon)
+{
+	if (dragon->get_domado() == true)
+		this->listadragones_acargo.push_back(dragon);
+	else {
+		cout << "No se puede incorporar a este dragon salvaje, es necesario domarlo previamente. " << endl;
+	}
+}
 
+void cJinetes::operator-(cDragonBueno* dragon)
+{
+	int i = 0;
+	while (i < this->listadragones_acargo.size())
+		if ((this->listadragones_acargo[i] == dragon) == true) { // ACA ESTA LA SOBRECARGA
+			this->listadragones_acargo.erase(this->listadragones_acargo.begin() + i);
+			break;
+		}
+	i++;
+	if (this->listadragones_acargo.size() == i)
+		throw new exception("No se encontro al dragon que quiere eliminar de la lista.");
+}
 
+void cJinetes::eliminar_dragon(cDragonBueno* dragon) {
+	if (dragon->get_Dpuntosvida() <= 0) {
+		dragon->bajadragon();
+		*this - dragon; 
+	}
+}
 /*
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
 		throw "Este Dragon es de los malos, mejor evitarlo!!";
