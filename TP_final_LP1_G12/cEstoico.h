@@ -30,10 +30,20 @@ public:
 
 	void averiguar_duenios_dragones();
 	static void dragones_totales_isla();  // me da el total de dragones en la isla sean buenos/malos, domados/nodomados
+
 	void operator+(cJinetes* J);
+	void operator+(cVikingos* V);
+	void operator+(cDragon* dragon);
+
 	void operator-(cJinetes* J);
+	void operator-(cVikingos* V);
+	void operator-(cDragon* dragon);
+
 	bool operator== (cJinetes* jinete);
+	bool operator== (cVikingos* vikingo);
+	bool operator== (cDragon* dragon);
 
 	void agregardragon(cDragon* dragon);
+	void eliminardragon(cDragon* v);
 };
 

@@ -68,12 +68,12 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
 		throw "Este dragon es de los buenos, mejor no atacarlo. Puede ser uno de nuestros aliados. ";
 
-	else if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
 		if (dragonmalo != nullptr) {
 			while (dragonmalo->get_Dpuntosvida() > 0) {
 				dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);             // PRIMER GOLPE (si o si uno le da si lo ataca)
 				cout << "Luego de quitarle: " << this->get_Vdanio_porataque() << " puntos de vida tras el primer golpe del vikingo, el Dragon Malo : " << dragonmalo->get_Dnombre() << " ha quedado con una vida total de : " << dragonmalo->get_Dpuntosvida() << endl;
-				
+
 				dragonmalo->elegirforma_ataque();                                                               // el dragon contragolpea su primer golpe
 				this->setVvida(this->Vvida - dragonmalo->get_ataque()->get_Ddanio_por_ataque());              // el vikingo pierde vida tras el primer golpe del dragon 
 
@@ -81,12 +81,14 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 				unsigned int decisionVikingo = rand() % (2);           // dejamos la decision del vikingo de quedarse o huir al azar con un random que devuelve 0 o 1 
 
 				if (decisionVikingo == 0) {                                                                      // el 0 representa quedarse en pelea. 
+					this->seguirPeleandoV = true;
 					while (this->Vvida > 0) {                                                                    // mientras este vivo el vikingo apuntara a asesinar al dragon
 						dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque); // se quedo, por lo que golpea al dragon. 
 
 						srand(time(NULL));
 						unsigned int decisionDragon = rand() % (2);                                               // dejamos la decision del dragon de quedarse o huir al azar con un random que devuelve 0 o 1
 						if (decisionDragon == 0) {                                                            // el 0 representa que el dragon se queda en la batalla
+							dragonmalo->set_seguirpeleandoD(true);
 							dragonmalo->elegirforma_ataque();                                                         // el dragon contragolpea 
 							this->setVvida(this->Vvida - dragonmalo->get_ataque()->get_Ddanio_por_ataque());         // le devuelve el golpe al vikingo
 						}
@@ -107,12 +109,13 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 					this->retirarse(); // decisionVikingo == 1 osea huye
 				}
 			} if (dragonmalo->get_Dpuntosvida() <= 0) {
-					dragonmalo->bajadragon();
-					cout << "El Dragon Malo: " << dragonmalo->get_Dnombre() << " a fallecido en combate en manos vikingo: " << this->get_nombre() << endl; 
-					this->setVCantAsesinatos(VCantAsesinatos + 1);
+				dragonmalo->bajadragon();
+				cout << "El Dragon Malo: " << dragonmalo->get_Dnombre() << " a fallecido en combate en manos vikingo: " << this->get_nombre() << endl;
+				this->setVCantAsesinatos(VCantAsesinatos + 1);
 			}
 		}
 		else throw "Error: Dragon Nulo.";
+	}
 
 }  // la condicion ´principal que verificamos es que el dragon al que se esta enfrentando el vikingo aun siga vivo, ya que ese es el objetivo del vikingo. 
 // En caso de que el vikingo tras su primer golpe, decida quedarse, se queda hasta lograr acabar con el dragon porque esa es su ambicion, a menos que muera en el proceso. 
@@ -145,6 +148,7 @@ else {
 void cVikingos::retirarse() {
 	cout << "El vikingo: " << this->nombre << " huye de la pelea resguardarse y curar sus heridas" << endl;
 	this->setVvida(this->getVvida() + 20);
+	this->seguirPeleandoV = false; 
 }
 
 void cVikingos::bajaVikingo() {
@@ -155,7 +159,6 @@ void cVikingos::bajaVikingo() {
 bool cVikingos::get_seguirPeleandoV() {
 	return this->seguirPeleandoV;
 }
-
 
 /*
 void cVikingos::calcularVidaVikingo() {

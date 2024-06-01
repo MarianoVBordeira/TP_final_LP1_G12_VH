@@ -43,12 +43,11 @@ public:
 	cFormaAtaque* get_ataque() const;
 	unsigned int get_Ddanio_porataque() const;
 	void set_Dpuntosvida(unsigned int vida);
-
+	void set_seguirpeleandoD(bool G);
 	void Alta_Nombre(string N); // es el setnombre  
 
 	bool get_seguirPeleandoD();
 	void calcularVidaDragon();
-
 
 };
 

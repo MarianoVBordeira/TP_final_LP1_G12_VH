@@ -19,10 +19,10 @@ private:
 	unsigned int Vvida;
 	unsigned int Vdanio_porataque;
 	bool seguirPeleandoV;
+	static int cant_vikingos;
 
 public:
 
-	static int cant_vikingos; // cantidad de vikingos en la isla. 
 	cVikingos(string nomV, const cFechas* fechaNacV, resultado resultV, unsigned int expV,string posicionV, unsigned int CantAsesinatosV, unsigned int danio_ataque, unsigned int vidaV);
 	~cVikingos();
 	static int get_cantvikingos();
@@ -43,7 +43,7 @@ public:
 	string To_string();
 
 	bool get_seguirPeleandoV();
-	void calcularVidaVikingo();
+	// void calcularVidaVikingo(); 
 };
 
 

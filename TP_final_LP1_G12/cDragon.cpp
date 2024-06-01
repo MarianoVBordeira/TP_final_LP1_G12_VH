@@ -49,6 +49,11 @@ void cDragon::set_Dpuntosvida(unsigned int vida)
 	this->puntosvidaD = vida;
 }
 
+void cDragon::set_seguirpeleandoD(bool G)
+{
+	this->seguirPeleandoD = G;
+}
+
 void cDragon::Alta_Nombre(string N)
 {
 	this->nombreD = N;

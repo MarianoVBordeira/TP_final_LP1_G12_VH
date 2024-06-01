@@ -26,6 +26,7 @@ void cDragonMALO::retirarsedragon()
 {
 	cout << "El dragon MALO se retira del ataque para resguardarse y sanar en su cueva. Adquiriria 20 puntos de salud." << endl;
 	this->set_Dpuntosvida(this->puntosvidaD + 20);
+	this->seguirPeleandoD = false; 
 }
 
 bool cDragonMALO::get_dragonMaloDomable() {

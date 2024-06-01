@@ -74,9 +74,64 @@ void cDragonBueno::elegirforma_ataque()
 		cout << "El dragon BUENO ataca Cuerpo a Cuerpo!" << endl;
 }
 
-void cDragonBueno::AtacarDragonMalo(cDragon* M)
-{
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(M))
+void cDragonBueno::AtacarDragonMalo(cDragon* dragon) {
+
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
+		throw "Este dragon es de los buenos, mejor no atacarlo. Puede ser uno de nuestros aliados. ";
+
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
+		if (dragonmalo != nullptr) {
+			while (dragonmalo->get_Dpuntosvida() > 0) {
+				dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->ataque->get_Ddanio_por_ataque());             // PRIMER GOLPE (si o si uno le da si lo ataca)
+				cout << "Luego de quitarle: " << this->ataque->get_Ddanio_por_ataque() << " puntos de vida tras el primer golpe del dragon bueno, el Dragon Malo : " << dragonmalo->get_Dnombre() << " ha quedado con una vida total de : " << dragonmalo->get_Dpuntosvida() << endl;
+
+				dragonmalo->elegirforma_ataque();                                                               // el dragon contragolpea su primer golpe
+				this->set_Dpuntosvida(this->puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque());              // el vikingo pierde vida tras el primer golpe del dragon 
+
+				srand(time(NULL));
+				unsigned int decisionDragonBueno = rand() % (2);           // dejamos la decision del vikingo de quedarse o huir al azar con un random que devuelve 0 o 1 
+
+				if (decisionDragonBueno == 0) {                                                                      // el 0 representa quedarse en pelea. 
+					this->seguirPeleandoD = true; 
+					while (this->puntosvidaD > 0) {                                                                    // mientras este vivo el vikingo apuntara a asesinar al dragon
+						dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->ataque->get_Ddanio_por_ataque()); // se quedo, por lo que golpea al dragon. 
+
+						srand(time(NULL));
+						unsigned int decisionDragonMalo = rand() % (2);                                               // dejamos la decision del dragon de quedarse o huir al azar con un random que devuelve 0 o 1
+						if (decisionDragonMalo == 0) {                                                            // el 0 representa que el dragon se queda en la batalla
+							dragonmalo->set_seguirpeleandoD(true);
+							dragonmalo->elegirforma_ataque();                                                         // el dragon contragolpea 
+							this->set_Dpuntosvida(this->puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque());         // le devuelve el golpe al vikingo
+						}
+						else
+						{
+							dragonmalo->retirarsedragon();                                                    // como decisionDragon == 1, el dragon huye
+						}
+					}
+					if (this->puntosvidaD <= 0) {
+						this->bajadragon();
+						cout << "El dragon bueno: " << this->nombreD << " a fallecido en combate en manos deñ dragon MALO: " << dragonmalo->get_Dnombre() << " utilizando su ataque de: " << dragonmalo->get_ataque()->get_formaataque() << endl;
+					}
+
+
+				}
+				else
+				{
+					this->retirarsedragon(); // decisionDragonBueno == 1 osea huye
+				}
+			} if (dragonmalo->get_Dpuntosvida() <= 0) {
+				dragonmalo->bajadragon();
+				cout << "El Dragon Malo: " << dragonmalo->get_Dnombre() << " a fallecido en combate en manos del dragon bueno: " << this->nombreD << endl;
+			}
+		}
+		else throw "Error: Dragon Nulo.";
+	}
+
+}
+
+
+/*LO QUE ESTABA ANTES ANTES jajajaj
+if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(M))
 		throw "Este dragon es de los buenos, mejor no atacarlo.";
 
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(M))
@@ -90,7 +145,11 @@ void cDragonBueno::AtacarDragonMalo(cDragon* M)
 			this->set_Dpuntoshabilidad(puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
 			dragonmalo->calcularVidaDragon();
 		}
-}
+
+*/
+
+
+
 
 /* LO QUE ESTABA ANTES:
 if (dragonmalo->get_Dpuntosvida() <= 0) {
