@@ -23,7 +23,7 @@ private:
 
 public:
 
-	cVikingos(string nomV, const cFechas* fechaNacV, resultado resultV, unsigned int expV,string posicionV, unsigned int CantAsesinatosV, unsigned int danio_ataque, unsigned int vidaV);
+	cVikingos(string nomV, const cFechas* fechaNacV, unsigned int expV,string posicionV, unsigned int danio_ataque, unsigned int vidaV);
 	~cVikingos();
 	static int get_cantvikingos();
 	string getPosicionV();

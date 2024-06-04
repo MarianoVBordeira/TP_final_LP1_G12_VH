@@ -3,9 +3,10 @@ int cJinetes::cant_jinetes = 0;
 
 
 
-cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, resultado resultJ, unsigned int expJ, string apodoJ, string caracteristicasJ):cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia)
+cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, string apodoJ, string caracteristicasJ):cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia)
 {
 	this->JApodo = apodoJ;
+	this->experiencia = expJ;
 	this->JCaracteristicas = caracteristicasJ;
 	cant_jinetes++;
 }
@@ -194,9 +195,9 @@ ostream& operator<<(ostream& out, cJinetes& jinete)
 string cJinetes::To_string()
 {
 	stringstream ss;
-	ss << "Apodo del Jinete: " << this->get_JApodo() << endl;
-	ss << "Fecha de Nacimiento: " << this->get_fechaNacimiento()->imprimir() << endl;
-	ss << "Experiencia Actual: " << this->get_experiencia() << endl;
+	ss << "Apodo del Jinete: " << this->JApodo << endl;
+	ss << "Fecha de Nacimiento: " << this->fechaNacimiento->imprimir() << endl;
+	ss << "Experiencia Actual: " << this->experiencia << endl;
 	ss << endl;
 
 	return ss.str();

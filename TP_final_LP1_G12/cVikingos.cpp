@@ -1,12 +1,13 @@
 #include "cVikingos.h"
 int cVikingos::cant_vikingos = 0;
 
-cVikingos::cVikingos(string nomV, const cFechas* fechaNacV, resultado resultV, unsigned int expV, string posicionV, unsigned int CantAsesinatosV, unsigned int danio_ataque, unsigned int vidaV) : cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia) {
+cVikingos::cVikingos(string nomV, const cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV) : cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia) {
 	this->VPosicion = posicionV;
-	this->VCantAsesinatos = CantAsesinatosV;
+	this->VCantAsesinatos = 0;
 	this->VDanioRecibido = 0; // lo seteamos en 0, seria ilogico tener daniuo recibido previo a una pelea. 
 	this->Vdanio_porataque = danio_ataque;
 	this->Vvida = vidaV;
+	this->experiencia = expV;
 	this->seguirPeleandoV = false;
 	cant_vikingos++;
 }
@@ -23,10 +24,10 @@ int cVikingos::get_cantvikingos()
 string cVikingos::To_string()
 {
 	stringstream ss;
-	ss << "Nombre del Vikingo: " << this->get_nombre() << endl;
-	ss << "Puntos de Vida del Vikingo: " << this->getVvida() << endl;
-	ss << "Experiencia Actual del Vikingo: " << this->get_experiencia() << endl;
-	ss << "Danio por Ataque Actual del Vikingo: " << this->get_Vdanio_porataque() << endl;
+	ss << "Nombre del Vikingo: " << this->nombre << endl;
+	ss << "Puntos de Vida del Vikingo: " << this->Vvida << endl;
+	ss << "Experiencia Actual del Vikingo: " << this->experiencia << endl;
+	ss << "Danio por Ataque Actual del Vikingo: " << this->Vdanio_porataque << endl;
 	ss << endl;
 
 	return ss.str();

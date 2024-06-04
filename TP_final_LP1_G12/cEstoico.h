@@ -39,6 +39,8 @@ public:
 	void operator-(cVikingos* V);
 	void operator-(cDragon* dragon);
 
+	// en estas de arriba se podrian pasarle directamente cPersona y hacer dynamic cast. Pasando de 6 a 3.
+
 	bool operator== (cJinetes* jinete);
 	bool operator== (cVikingos* vikingo);
 	bool operator== (cDragon* dragon);

@@ -24,7 +24,7 @@ private:
 
 public:
 	static int cant_jinetes;
-	cJinetes(string nomJ, const cFechas* fechaNacJ, resultado resultJ, unsigned int expJ, string apodoJ, string caracteristicasJ);
+	cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, string apodoJ, string caracteristicasJ);
 	~cJinetes();
 	
 	string getCaracteristicas() const;

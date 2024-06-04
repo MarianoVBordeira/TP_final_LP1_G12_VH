@@ -4,6 +4,7 @@
 #include <iostream>
 #include "cFormaAtaque.h"
 
+
 using namespace std;
 enum TamanioDragon {
 	chico, mediano, grande, gigante

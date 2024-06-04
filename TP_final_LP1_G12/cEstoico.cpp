@@ -144,6 +144,7 @@ ostream& operator<<(ostream& out, cVikingos& vikingo)
 	return out;
 }
 
+
 ostream& operator<<(ostream& out, cDragon* dragon)
 {
 	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
@@ -161,15 +162,18 @@ ostream& operator<<(ostream& out, cDragon* dragon)
 
 
 
+
 // NUEVO
 
 bool cEstoico::operator==(cJinetes* jinete)
 {
-	for (int i = 0; i < this->listajinetes.size(); i++) {
+	int i = 0;
+	for (i; i < this->listajinetes.size(); i++) {
 		if (this->listajinetes[i]->get_JApodo() == jinete->get_JApodo() && this->listajinetes[i]->get_FNac() == jinete->get_FNac())
 			return true;
 	}
-	return false;
+	if(i == this->listajinetes.size())
+		return false;
 }
 
 bool cEstoico::operator==(cVikingos* vikingo)
@@ -210,12 +214,13 @@ void cEstoico::operator+(cDragon* dragon)
 void cEstoico::operator-(cJinetes* J)
 {
 	int i = 0;
-	while (i < this->listajinetes.size())
+	while (i < this->listajinetes.size()){
 		if ((this->listajinetes[i] == J) == true) { // ACA ESTA LA SOBRECARGA
 			this->listajinetes.erase(this->listajinetes.begin() + i);
 			break;
 		}
 	i++;
+}
 	if (this->listajinetes.size() == i)
 		throw new exception("No se encontro al jinete que quiere echar de la isla.");
 }

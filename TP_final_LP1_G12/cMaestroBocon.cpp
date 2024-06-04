@@ -20,7 +20,7 @@ void cMaestroBocon::agregarEstudiante(cPersona* persona) {
 		if (vikingo != nullptr)
 		this->listaVikingos_entrenando.push_back(vikingo);
 	else
-		throw "no es un vikingo, no pertenece a este grupo!";
+		throw new exception("no es un vikingo, no pertenece a este grupo!");
 }
 
 void cMaestroBocon::echarEstudiante(cPersona* persona) {
@@ -38,7 +38,7 @@ void cMaestroBocon::echarEstudiante(cPersona* persona) {
 		}
 	}
 	else
-		throw "no es un vikingo, no pertenece a este grupo!";
+		throw new exception("no es un vikingo, no pertenece a este grupo!");
 }
 
 void cMaestroBocon::imprimirlistaEstudiantes() const {
@@ -65,7 +65,7 @@ void cMaestroBocon::egresarEstudiante(cPersona* persona) {
 				std::cout << "No se encontro al vikingo que estaba buscando! " << endl;
 		}
 	else
-		throw "no es un vikingo, no pertenece a este grupo!";
+		throw new exception( "no es un vikingo, no pertenece a este grupo!");
 }
 
 
@@ -89,7 +89,7 @@ void cMaestroBocon::entrenarEstudiante(cPersona* persona) {
 				std::cout << "Este Vikingo no puede entrenar, no se encuentra en la lista de los vikingos que entrenan. Inscribalo a la lista!" << endl;
 		}
 	else
-		throw "no es un vikingo, no pertenece a este grupo!";
+		throw new exception( "no es un vikingo, no pertenece a este grupo!");
 }
 
 void cMaestroBocon::tomar_examen(cPersona* persona) {
@@ -116,5 +116,5 @@ void cMaestroBocon::tomar_examen(cPersona* persona) {
 				std::cout << "Este vikingo no puede rendir el examen teorico, no se encuentra en la lista de los vikingos que estudian en la academia. Inscribalo a la lista! " << endl;
 		}
 	else
-		throw "no es un vikingo, no pertenece a este grupo!";
+		throw new exception("no es un vikingo, no pertenece a este grupo!");
 }

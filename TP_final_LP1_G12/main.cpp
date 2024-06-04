@@ -23,6 +23,7 @@ void sensarjinetes() {
 }
 
 
+
 // TANTO VIKINGOS COMO JINETES COMIENZAN CON SU RESULTADO_ENTRENAMIENTO EN noinscripto. PARA PODER ENTRENAR TANTO VIKINGOS/JINETES DEBEN PRIMERO "estar inscriptos" EN LA ACADEMIA.
 // una vez agregados a las listas, rendiran su examen teOrico que les seteara su resultado segun un random. SOLO PODRAN ENTRENAR FISICAMENTE QUIENES (por supuesto se encuentren en la lista de estudiantes) y se hayan desempeñado de manera correcta en el examen teorico previo. 
 // de igual manera si el resultado es noasistio o desaprobado podran volver a rendir el examen que funcionaria como un set resultado. 
@@ -42,10 +43,12 @@ int main() {
 	cDragonMALO* dragonmalo2 = new cDragonMALO(Negro, Chico, 45, 20, cuerpoacuerpo);
 
 
+	cFechas* Nac2 = new cFechas(29, 3, 991);
 
 	cVikingos* vikingo1 = new cVikingos("Bocon", "entrenador", 55, 1, 5, 77);
 	cVikingos* vikingo2 = new cVikingos("Estoico el Vasto", "jefe", 90, 9, 3, 10);
-	cVikingos* vikingo3 = new cVikingos("Pancho", "asesino", 20, 0, 5, 10);
+	cVikingos* vikingo3 = new cVikingos("Juan", Nac2, 400, "Norte de la Isla", 30, 100);
+
 
 	//int di, int ms, int an
 	cFechas* Nac1 = new cFechas(20, 1, 990);
@@ -58,6 +61,8 @@ int main() {
 
 	cMaestroBocon* maestroBocon = new cMaestroBocon();
 	cEstoico* estoico = new cEstoico();
+
+	cout << vikingo3;
 
 	sensarjinetes();
 	sensarvikingos();
