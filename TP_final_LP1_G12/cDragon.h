@@ -18,8 +18,6 @@ class cDragon
 
 protected:
 
-	
-
 	string nombreD;
 	TamanioDragon tamanioD;
 	ColorDragon colorD;

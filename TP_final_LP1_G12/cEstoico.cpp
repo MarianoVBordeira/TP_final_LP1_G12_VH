@@ -9,47 +9,19 @@ cEstoico::~cEstoico()
 {
 }
 
-void cEstoico::imprimirlistaJinetes() const
-{
-	int i = 0;
-	while (i < this->listajinetes.size())
-		cout << this->listajinetes[i]; // sobrecara << 
-	i++;
-}
 
-vector<cJinetes*> cEstoico::get_listajinetes()
-{
-	return this->listajinetes;
-}
 
-vector<cVikingos*> cEstoico::get_listavikingos()
-{
-	return this->listavikingos;
-}
 
-void cEstoico::imprimirlistaVikingos() const
-{
-	int i = 0;
-	while (i < this->listavikingos.size())
-		cout << this->listavikingos[i]; // sobrecarga << 
-	i++;
 
-}
 
-void cEstoico::averiguar_duenios_dragones()
-{
-	int i = 0;
-	while (i < listajinetes.size())
-		this->listajinetes[i]->imprimir_lista_dragonesacargo();
-	i++;
-}
 
+
+
+//DRAGON
 void cEstoico::dragones_totales_isla()
 {
 	cout << "La cantidad de dragones totales en la isla, sean buenos o malos es: " << (cDragonBueno::get_cantDB() + cDragonMALO::get_cantDM()) << endl;
 }
-
-
 void cEstoico::agregardragon(cDragon* dragon)
 {
 	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
@@ -64,12 +36,34 @@ void cEstoico::agregardragon(cDragon* dragon)
 			this->listadragones.push_back(dragonmalo);
 		}
 }
-
+void cEstoico::operator+(cDragon* dragon)
+{
+	this->listadragones.push_back(dragon);
+}
 void cEstoico::eliminardragon(cDragon* D)
 {
 	*this - D;
 }
-
+void cEstoico::operator-(cDragon* dragon)
+{
+	int i = 0;
+	while (i < this->listadragones.size())
+		if ((this->listadragones[i] == dragon) == true) { // ACA ESTA LA SOBRECARGA
+			this->listadragones.erase(this->listadragones.begin() + i);
+			break;
+		}
+	i++;
+	if (this->listadragones.size() == i)
+		throw new exception("No se encontro al dragon que quiere eliminar de la lista.");
+}
+bool cEstoico::operator==(cDragon* dragon)
+{
+	for (int i = 0; i < this->listadragones.size(); i++) {
+		if (this->listadragones[i]->get_Dnombre() == dragon->get_Dnombre() && this->listadragones[i]->get_colorD() == dragon->get_colorD() && this->listadragones[i]->get_tamanio() == dragon->get_tamanio())
+			return true;
+	}
+	return false;
+}
 void cEstoico::imprimirlistaDragones() const
 {
 	int i = 0;
@@ -77,8 +71,39 @@ void cEstoico::imprimirlistaDragones() const
 		cout << this->listadragones[i]; // sobrecarga << 
 	i++;
 }
+ostream& operator<<(ostream& out, cDragon* dragon)
+{
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
+		if (buendragon != nullptr)
+			out << buendragon->To_string_dragon();
+	}
 
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
+		if (dragonmalo != nullptr)
+			out << dragonmalo->To_string_dragon();
+	}
 
+	return out;
+}
+
+//VIKINGOS
+vector<cVikingos*> cEstoico::get_listavikingos()
+{
+	return this->listavikingos;
+}
+
+void cEstoico::imprimirlistaVikingos() const
+{
+	int i = 0;
+	while (i < this->listavikingos.size())
+		cout << this->listavikingos[i]; // sobrecarga << 
+	i++;
+}
+ostream& operator<<(ostream& out, cVikingos& vikingo)
+{
+	out << vikingo.To_string();
+	return out;
+}
 void cEstoico::agregarVikingo(cVikingos* V)
 {
 	if (V == nullptr)
@@ -95,137 +120,15 @@ void cEstoico::agregarVikingo(cVikingos* V)
 		}
 	i++;
 }
-
-//nuevo
-void cEstoico::agregarjinete(cJinetes* J)
-{
-	if (J == nullptr)
-		throw "Error, Elemento Nulo";
-
-	int i = 0;
-	while (i < this->listajinetes.size())
-		if ((this->listajinetes[i] == J) == true) {
-			throw exception("Este Jinete ya se encuentra en la lista!!");
-			break;
-		}
-		else {
-			*this + J;
-		}
-	i++;
-}
-
-// nuevo
-void cEstoico::echarVikingo(cVikingos* v)
-{
-	*this - v;
-}
-
-//nuevo
-void cEstoico::echarJinete(cJinetes* J)
-{
-	*this - J;
-}
-
-
-
-//------------------------------------------------------------------------------------------------
-// SOBRECARGAS
-//NUEVO
-ostream& operator<<(ostream& out, cJinetes& jinete)
-{
-	out << jinete.To_string();
-	return out;
-}
-
-// NUEVO 
-ostream& operator<<(ostream& out, cVikingos& vikingo)
-{
-	out << vikingo.To_string();
-	return out;
-}
-
-
-ostream& operator<<(ostream& out, cDragon* dragon)
-{
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
-		if (buendragon != nullptr)
-			out << buendragon->To_string_dragon();
-	}
-
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)){
-		if (dragonmalo != nullptr)
-			out << dragonmalo->To_string_dragon();
-		}
-	
-	return out;
-}
-
-
-
-
-// NUEVO
-
-bool cEstoico::operator==(cJinetes* jinete)
-{
-	int i = 0;
-	for (i; i < this->listajinetes.size(); i++) {
-		if (this->listajinetes[i]->get_JApodo() == jinete->get_JApodo() && this->listajinetes[i]->get_FNac() == jinete->get_FNac())
-			return true;
-	}
-	if(i == this->listajinetes.size())
-		return false;
-}
-
-bool cEstoico::operator==(cVikingos* vikingo)
-{
-	for (int i = 0; i < this->listavikingos.size(); i++) {
-		if (this->listavikingos[i]->get_nombre() == vikingo->get_nombre() && this->listavikingos[i]->get_fechaNacimiento() == vikingo->get_fechaNacimiento())
-			return true;
-	}
-	return false;
-	
-}
-
-bool cEstoico::operator==(cDragon* dragon)
-{
-	for (int i = 0; i < this->listadragones.size(); i++) {
-		if (this->listadragones[i]->get_Dnombre() == dragon->get_Dnombre() && this->listadragones[i]->get_colorD() == dragon->get_colorD() && this->listadragones[i]->get_tamanio() == dragon->get_tamanio())
-			return true;
-	}
-	return false;
-}
-
-//nuevo
-void cEstoico::operator+(cJinetes* J)
-{
-	this->listajinetes.push_back(J);
-}
-
 void cEstoico::operator+(cVikingos* V) {
 	this->listavikingos.push_back(V);
 }
 
-void cEstoico::operator+(cDragon* dragon)
-{
-	this->listadragones.push_back(dragon);
-}
 
-//nuevo
-void cEstoico::operator-(cJinetes* J)
+void cEstoico::echarVikingo(cVikingos* v)
 {
-	int i = 0;
-	while (i < this->listajinetes.size()){
-		if ((this->listajinetes[i] == J) == true) { // ACA ESTA LA SOBRECARGA
-			this->listajinetes.erase(this->listajinetes.begin() + i);
-			break;
-		}
-	i++;
+	*this - v;
 }
-	if (this->listajinetes.size() == i)
-		throw new exception("No se encontro al jinete que quiere echar de la isla.");
-}
-
-//nuevo 
 void cEstoico::operator-(cVikingos* V)
 {
 	int i = 0;
@@ -248,19 +151,88 @@ void cEstoico::operator-(cVikingos* V)
 		}
 	}
 }
+bool cEstoico::operator==(cVikingos* vikingo)
+{
+	for (int i = 0; i < this->listavikingos.size(); i++) {
+		if (this->listavikingos[i]->get_nombre() == vikingo->get_nombre() && this->listavikingos[i]->get_fechaNacimiento() == vikingo->get_fechaNacimiento())
+			return true;
+	}
+	return false;
+}
 
-void cEstoico::operator-(cDragon* dragon)
+
+//JINETE
+void cEstoico::imprimirlistaJinetes() const
 {
 	int i = 0;
-	while (i < this->listadragones.size())
-		if ((this->listadragones[i] == dragon) == true) { // ACA ESTA LA SOBRECARGA
-			this->listadragones.erase(this->listadragones.begin() + i);
+	while (i < this->listajinetes.size())
+		cout << this->listajinetes[i]; // sobrecara << 
+	i++;
+}
+ostream& operator<<(ostream& out, cJinetes& jinete)
+{
+	out << jinete.To_string();
+	return out;
+}
+vector<cJinetes*> cEstoico::get_listajinetes()
+{
+	return this->listajinetes;
+}
+void cEstoico::averiguar_duenios_dragones()
+{
+	int i = 0;
+	while (i < listajinetes.size())
+		this->listajinetes[i]->imprimir_lista_dragonesacargo();
+	i++;
+}
+void cEstoico::agregarjinete(cJinetes* J)
+{
+	if (J == nullptr)
+		throw "Error, Elemento Nulo";
+
+	int i = 0;
+	while (i < this->listajinetes.size())
+		if ((this->listajinetes[i] == J) == true) {
+			throw exception("Este Jinete ya se encuentra en la lista!!");
 			break;
 		}
+		else {
+			*this + J;
+		}
 	i++;
-	if (this->listadragones.size() == i)
-		throw new exception("No se encontro al dragon que quiere eliminar de la lista.");
 }
+void cEstoico::operator+(cJinetes* J)
+{
+	this->listajinetes.push_back(J);
+}
+void cEstoico::echarJinete(cJinetes* J)
+{
+	*this - J;
+}
+void cEstoico::operator-(cJinetes* J)
+{
+	int i = 0;
+	while (i < this->listajinetes.size()) {
+		if ((this->listajinetes[i] == J) == true) { // ACA ESTA LA SOBRECARGA
+			this->listajinetes.erase(this->listajinetes.begin() + i);
+			break;
+		}
+		i++;
+	}
+	if (this->listajinetes.size() == i)
+		throw new exception("No se encontro al jinete que quiere echar de la isla.");
+}
+bool cEstoico::operator==(cJinetes* jinete)
+{
+	int i = 0;
+	for (i; i < this->listajinetes.size(); i++) {
+		if (this->listajinetes[i]->get_JApodo() == jinete->get_JApodo() && this->listajinetes[i]->get_FNac() == jinete->get_FNac())
+			return true;
+	}
+	if (i == this->listajinetes.size())
+		return false;
+}
+
 
 
 

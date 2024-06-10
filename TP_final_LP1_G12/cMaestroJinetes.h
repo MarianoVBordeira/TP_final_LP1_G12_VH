@@ -16,8 +16,14 @@ public:
 	~cMaestroJinetes();
 	vector <cJinetes*> getlista_JinetesEntrenando();
 	void agregarEstudiante(cPersona* persona);
+	void operator+(cJinetes* jinete);
 	void echarEstudiante(cPersona* persona);
+	void operator-(cJinetes* jinete);
+	bool operator==(cJinetes* jinete);
 	void imprimirlistaEstudiantes() const;
+	friend ostream& operator<<(ostream& os, cJinetes* jinete);
+	
+
 	void egresarEstudiante(cPersona* persona);
 	void entrenarEstudiante(cPersona* persona);
 	void tomar_examen(cPersona* persona);

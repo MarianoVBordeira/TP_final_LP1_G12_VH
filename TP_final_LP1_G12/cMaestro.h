@@ -22,5 +22,6 @@ public:
 	virtual void egresarEstudiante(cPersona* persona) = 0;
 	virtual void entrenarEstudiante(cPersona* persona) = 0;
 	virtual void tomar_examen(cPersona* persona) = 0;
+
 };
 

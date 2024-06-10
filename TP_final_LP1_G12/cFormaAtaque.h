@@ -17,6 +17,5 @@ public:
 	void set_ataque(FORMA_ATAQUE_DRAGON A);
 	void set_Ddanio_porataque(unsigned int danioataque);
 	unsigned int get_Ddanio_por_ataque() const;
-
 };
 

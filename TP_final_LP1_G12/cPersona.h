@@ -17,6 +17,7 @@ protected:
 	const cFechas* fechaNacimiento;
 	resultado resultadoteorico;
 	unsigned int experiencia;
+	unsigned int edadMax;
 	
 public:
 	cPersona(string nom, const cFechas* fechaNac, resultado result, unsigned int exp);
@@ -32,6 +33,6 @@ public:
 	virtual string To_string() = 0;
 
 	virtual void retirarse() = 0;
-	int calcularEdad(cFechas* fechaNacimiento);
+	bool verificarEdad(time_t fecha);
 };
 

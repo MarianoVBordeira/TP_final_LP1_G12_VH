@@ -48,38 +48,6 @@ string cFechas::imprimir() const
 	return ss.str();
 }
 
-/*
-void cFechas::setFechaHoy() {
-	time_t now = time(0);
-	tm* aux = localtime(&now);
-	fecha.tm_sec = aux->tm_sec;
-	fecha.tm_min = aux->tm_min;
-	fecha.tm_hour = aux->tm_hour;
-	fecha.tm_mday = aux->tm_mday;
-	fecha.tm_mon = aux->tm_mon;
-	fecha.tm_year = aux->tm_year;
 
-}
-
-tm cFechas::getFechaHoy() {
-	return this->fecha;
-}
-
-int cFechas::HorasEntreFechas(cFechas* inicio, const cFechas* fin) { //esta no me convence mucho
-	int dif = 0;
-	time_t aux_inicio = mktime(&(inicio->fecha));
-	time_t aux_final = mktime(&(fin->fecha));
-	if ((inicio != NULL)){
-		dif = difftime(aux_final, aux_inicio) / (3600);
-		return dif;
-	}
-}
-
-string cFechas::to_stringFecha() const {
-	return "\tFecha: " + to_string(fecha.tm_mday) + "/" + to_string(fecha.tm_mon + 1) + "/" + to_string(fecha.tm_year + 1900) +
-		"\t Hora:" + to_string(fecha.tm_hour) + ":" + to_string(fecha.tm_min);
-}
-
-*/
 
 

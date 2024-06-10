@@ -18,6 +18,7 @@ private:
 public:
 	cEstoico();
 	~cEstoico();
+
 	vector<cJinetes*> get_listajinetes();
 	void agregarjinete(cJinetes*);
 	void echarJinete(cJinetes* v);
