@@ -201,37 +201,82 @@ void cEstoico::agregarjinete(cJinetes* J)
 		}
 	i++;
 }
-void cEstoico::operator+(cJinetes* J)
+void cEstoico::operator+(cPersona* per)
 {
-	this->listajinetes.push_back(J);
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
+		if (vik != nullptr) {
+			this->listavikingos.push_back(vik);
+		}
+	}
+	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
+		if (jin != nullptr) {
+			this->listajinetes.push_back(jin);
+		}
+	}
 }
+
 void cEstoico::echarJinete(cJinetes* J)
 {
 	*this - J;
 }
-void cEstoico::operator-(cJinetes* J)
+
+void cEstoico::operator-(cPersona* per)
 {
 	int i = 0;
-	while (i < this->listajinetes.size()) {
-		if ((this->listajinetes[i] == J) == true) { // ACA ESTA LA SOBRECARGA
-			this->listajinetes.erase(this->listajinetes.begin() + i);
-			break;
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
+		if (vik != nullptr) {
+			while (i < this->listavikingos.size()) {
+				if ((this->listavikingos[i] == vik) == true) { // ACA ESTA LA SOBRECARGA
+					this->listavikingos.erase(this->listavikingos.begin() + i);
+					break;
+				}
+				i++;
+			}
+			if (this->listavikingos.size() == i)
+				throw new exception("No se encontro al vikingo que quiere echar de la isla.");
 		}
-		i++;
 	}
-	if (this->listajinetes.size() == i)
-		throw new exception("No se encontro al jinete que quiere echar de la isla.");
+	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
+		if (jin != nullptr) {
+			while (i < this->listajinetes.size()) {
+				if ((this->listajinetes[i] == jin) == true) { // ACA ESTA LA SOBRECARGA
+					this->listajinetes.erase(this->listajinetes.begin() + i);
+					break;
+				}
+				i++;
+			}
+			if (this->listajinetes.size() == i)
+				throw new exception("No se encontro al jinete que quiere echar de la isla.");
+		}
+	}
 }
-bool cEstoico::operator==(cJinetes* jinete)
+
+
+bool cEstoico::operator==(cPersona* per)
 {
 	int i = 0;
-	for (i; i < this->listajinetes.size(); i++) {
-		if (this->listajinetes[i]->get_JApodo() == jinete->get_JApodo() && this->listajinetes[i]->get_FNac() == jinete->get_FNac())
-			return true;
+	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
+		if (jin != nullptr) {
+			for (i; i < this->listajinetes.size(); i++) {
+				if (this->listajinetes[i]->get_JApodo() == jin->get_JApodo() && this->listajinetes[i]->get_fechaNacimiento() == jin->get_fechaNacimiento())
+					return true;
+			}
+			if (i == this->listajinetes.size())
+				return false;
+		}
 	}
-	if (i == this->listajinetes.size())
-		return false;
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
+		if (vik != nullptr) {
+			for (i; i < this->listavikingos.size(); i++) {
+				if (this->listavikingos[i]->get_nombre() == vik->get_nombre() && this->listavikingos[i]->get_fechaNacimiento() == vik->get_fechaNacimiento())
+					return true;
+			}
+			if (i == this->listavikingos.size())
+				return false;
+		}
+	}
 }
+
 
 
 

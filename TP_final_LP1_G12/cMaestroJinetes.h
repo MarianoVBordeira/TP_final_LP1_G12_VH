@@ -28,7 +28,5 @@ public:
 	void entrenarEstudiante(cPersona* persona);
 	void tomar_examen(cPersona* persona);
 
-	// faltarian sobrecargas + y -
-	// y << para imprimir la lista
 };
 

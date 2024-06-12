@@ -53,12 +53,13 @@ bool cMaestroBocon::operator==(cVikingos* vikingo)
 
 void cMaestroBocon::imprimirlistaEstudiantes() const {
 	int i = 0;
+	cout << "A continuacion se imprime la lista de estudiantes vikingos de Maestro Bocon: " << endl; 
 	while (i < listaVikingos_entrenando.size())
-		cout << listaVikingos_entrenando[i]->get_nombre() << endl;
+		cout << listaVikingos_entrenando[i] << endl;
 }
 ostream& operator<<(ostream& out, cVikingos* vikingo)
 {
-	out << vikingo->To_string(); //crep q esta bien
+	out << vikingo->To_string(); 
 	return out;
 }
 

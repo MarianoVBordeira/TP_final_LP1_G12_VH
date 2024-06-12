@@ -32,18 +32,18 @@ public:
 	void averiguar_duenios_dragones();
 	static void dragones_totales_isla();  // me da el total de dragones en la isla sean buenos/malos, domados/nodomados
 
-	void operator+(cJinetes* J);
-	void operator+(cVikingos* V);
+	void operator+(cPersona* per); // tanto para vikingo y jinete
+	// void operator+(cVikingos* V);
 	void operator+(cDragon* dragon);
 
-	void operator-(cJinetes* J);
-	void operator-(cVikingos* V);
+	void operator-(cPersona* per); // tanto para vikingo y jinete
+	//void operator-(cVikingos* V);
 	void operator-(cDragon* dragon);
 
-	// en estas de arriba se podrian pasarle directamente cPersona y hacer dynamic cast. Pasando de 6 a 3.
+	
 
-	bool operator== (cJinetes* jinete);
-	bool operator== (cVikingos* vikingo);
+	bool operator== (cPersona* per); // tanto para vikingo y jinete
+	// bool operator== (cVikingos* vikingo);
 	bool operator== (cDragon* dragon);
 
 	void agregardragon(cDragon* dragon);

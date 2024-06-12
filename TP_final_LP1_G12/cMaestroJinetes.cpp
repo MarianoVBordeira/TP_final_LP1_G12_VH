@@ -48,6 +48,7 @@ bool cMaestroJinetes::operator==(cJinetes* jinete) {
 
 void cMaestroJinetes::imprimirlistaEstudiantes() const {
 	int i = 0;
+	cout << "A continuacion se imprime la lista de jinetes estudiando del Maestro de Jinetes: " << endl; 
 	while (i < listaJinetes_entrenando.size())
 		cout << listaJinetes_entrenando[i]->get_JApodo() << endl;
 }
