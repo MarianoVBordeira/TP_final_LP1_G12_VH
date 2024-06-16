@@ -35,6 +35,7 @@ cFechas::~cFechas()
 	//cout << endl; 
 }
 
+
 string cFechas::imprimir() const
 {
 	// cout << dia << "/" << mes << "/" << anio << endl;
@@ -48,6 +49,32 @@ string cFechas::imprimir() const
 	return ss.str();
 }
 
+int cFechas::AniosEntreFechas(cFechas* nac)
+{
+	int dif = 0;
+	time_t tiempo_actual = time(nullptr); // obtengo el tiempo actual.
+	time_t aux_nac = mktime(&(nac->fecha)); //paso las fechas a segundos
+
+	if ((nac != NULL))
+	{
+		dif = difftime(tiempo_actual, aux_nac) / (3600 * 8760); //calculo la diferencia de tiempo en segundos, transformo a dias
+		
+		return dif; //la devuelvo
+
+	}
+	else throw exception("Fechas incompletas");
+
+}
+
+
+/*
+bool cFechas::FechaCompleta()
+{
+	if (fecha.tm_year != 0 && fecha.tm_mon != 0 && fecha.tm_mday != 0 && fecha.tm_hour >= 0 && fecha.tm_min >= 0 && fecha.tm_sec >= 0) //verifico que los parámetros de día no estén en sus valores nulos
+		return true;
+	return false;
+}
+*/
 
 
 

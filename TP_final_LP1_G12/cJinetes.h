@@ -42,7 +42,7 @@ public:
 	void evaluar_carac_dragon(cDragonBueno* dragon);
 	void domar_dragon(cDragon* D);
 	void entrenarDragon(cDragon* dragon);
-	
+	void bajaJinete();
 
 	void retirarse();
 	friend ostream& operator<<(ostream& out, cJinetes& jinete);
@@ -53,4 +53,5 @@ public:
 
 	void eliminar_dragon(cDragonBueno* dragon); // no le hago dynamic  cast ya que esta la llamamos dentro de una funcion donde ya verificamos eso. 
 	// esta funcion eliminaria al dragon unicamente en caso de que este ESTE MUERTO. 
+	void muertepersona();
 };

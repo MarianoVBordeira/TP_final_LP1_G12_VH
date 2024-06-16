@@ -3,7 +3,8 @@
 #include <string>
 #include <iostream>
 #include <sstream>
-
+#include <ctime>
+#define edadMax 80
 using namespace std;
 
 enum resultado {
@@ -14,13 +15,12 @@ class cPersona
 
 protected:
 	string nombre;
-	const cFechas* fechaNacimiento;
+	cFechas* fechaNacimiento;
 	resultado resultadoteorico;
 	unsigned int experiencia;
-	unsigned int edadMax;
 	
 public:
-	cPersona(string nom, const cFechas* fechaNac, resultado result, unsigned int exp);
+	cPersona(string nom, cFechas* fechaNac, resultado result, unsigned int exp);
 	~cPersona();
 	string get_nombre();
 	void set_nombre(string n);
@@ -31,8 +31,9 @@ public:
 	void set_experiencia(unsigned int E);
 
 	virtual string To_string() = 0;
-
+	virtual void muertepersona() = 0;
 	virtual void retirarse() = 0;
-	bool verificarEdad(time_t fecha);
+
+	bool personaMuerta(cFechas* fecha);
 };
 

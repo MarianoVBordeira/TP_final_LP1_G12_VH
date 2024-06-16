@@ -11,7 +11,6 @@ cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, str
 	cant_jinetes++;
 }
 
-
 cJinetes::~cJinetes()
 {
 	cant_jinetes--;
@@ -106,7 +105,7 @@ void cJinetes::entrenarDragon(cDragon* dragon)
 		else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
 		if (buendragon != nullptr) {
 			if (buendragon->get_domado() == true) {
-				buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25); //por que +25?????????
+				buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25); 
 				buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
 			}
 			else {
@@ -114,6 +113,11 @@ void cJinetes::entrenarDragon(cDragon* dragon)
 			}
 		}
 	}
+}
+
+void cJinetes::bajaJinete()
+{
+	cant_jinetes--;
 }
 
 void cJinetes::incorporarDragon(cDragonBueno* dragon)
@@ -230,6 +234,10 @@ void cJinetes::eliminar_dragon(cDragonBueno* dragon) {
 		dragon->bajadragon();
 		*this - dragon; 
 	}
+}
+void cJinetes::muertepersona()
+{
+	this->bajaJinete();
 }
 /*
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))

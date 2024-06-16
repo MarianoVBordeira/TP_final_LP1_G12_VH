@@ -43,7 +43,9 @@ public:
 	string To_string();
 
 	bool get_seguirPeleandoV();
-	// void calcularVidaVikingo(); 
+	void calcularVidaVikingo();
+	void muertepersona();
+
 };
 
 

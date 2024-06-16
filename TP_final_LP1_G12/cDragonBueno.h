@@ -25,9 +25,10 @@ public:
 	unsigned int get_Dpuntoshabilidad() const;
 	void set_Dpuntoshabilidad(unsigned int habilidad);
 	void set_domado(bool domado);
-
-	void AtacarDragonMalo(cDragon* M); // aca hay dinamyc cast 
 	static int get_cantDB();
+
+	void AtacarDragonMalo(cDragon* M); 
+
 
 	void bajadragon();
 	void retirarsedragon();

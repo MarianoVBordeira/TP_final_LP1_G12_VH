@@ -64,23 +64,23 @@ bool cDragon::get_seguirPeleandoD() {
 }
 
 void cDragon::calcularVidaDragon() {
-	int danio;
-
-	danio = this->get_Ddanio_porataque() / 3;
-
-	if (danio >= 1)
-		this->get_Dpuntosvida() - danio;
-	else if (this->get_Dpuntosvida() == 0 || this->get_Ddanio_porataque() >= 15) {
-		cout << "El dragon" << this->get_Dnombre() << "ha fallecido en combate. Gana el contrincante" << endl;
+	if (this->puntosvidaD <= 0) {
+		cout << "El dragon" << this->nombreD << "ha fallecido en combate. Gana el contrincante" << endl;
+		this->bajadragon();
 	}
-	else if (this->get_Dpuntosvida() == 1) {
-		cout << this->get_Dnombre() << "esta con poca vida!" << endl;
-		if (this->get_seguirPeleandoD() == true) {
-			//ver esto
+	else if (this->puntosvidaD > 0 && this->puntosvidaD < 10) {
+		cout << this->nombreD << "esta con poca vida!" << endl;
+		srand(time(NULL));
+		unsigned int decisionDragon = rand() % (2);           // dejamos la decision del dragon de quedarse o huir al azar con un random que devuelve 0 o 1 
+		if (decisionDragon == 0) {                                                                  // el 0 representa quedarse en pelea. 
+			this->seguirPeleandoD = true;
 		}
 		else {
 			this->retirarsedragon();
-			cout << this->get_Dnombre() << "se retira para recuperarse de la pelea" << endl;
+			this->seguirPeleandoD == false;
+			cout << this->nombreD << "se retira para recuperarse de la pelea" << endl;
 		}
 	}
+	else 
+		this->seguirPeleandoD == true;
 }

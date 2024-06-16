@@ -6,7 +6,6 @@ cDragonMALO::cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int 
 	cantidad_dragones_malos++;
 	this->dragonMaloDomable = susceptible;
 }
-//marian aca que hiciste?? Pasaste parametros dos veces o que
 
 cDragonMALO::~cDragonMALO()
 {
@@ -32,6 +31,7 @@ void cDragonMALO::retirarsedragon()
 bool cDragonMALO::get_dragonMaloDomable() {
 	return this->dragonMaloDomable;
 }
+
 
 string cDragonMALO::To_string_dragon()
 {
