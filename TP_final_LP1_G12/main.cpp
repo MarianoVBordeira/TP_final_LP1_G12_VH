@@ -7,13 +7,12 @@
 #include "cDragonBueno.h"
 #include "cEstoico.h"
 #include "cMaestroBocon.h"
+#include "cMaestro.h"
+#include "cMaestroJinetes.h"
 
 using namespace std;
-/*
-tres puntos de daniorecibido= 1 punto de vida. Danio recibido del 0 al 14
-total de puntos de vida = 5. Puntos de vida del 0 al 5
-puntos habilidad del 1 al 10 (como si fuera una nota)
-*/
+
+
 void sensarvikingos() {
 	cout << "La cantidad de vikingos en la isla actualmente es de: " << cVikingos::get_cantvikingos() << endl;
 }
@@ -23,12 +22,6 @@ void sensarjinetes() {
 }
 
 
-
-// TANTO VIKINGOS COMO JINETES COMIENZAN CON SU RESULTADO_ENTRENAMIENTO EN noinscripto. PARA PODER ENTRENAR TANTO VIKINGOS/JINETES DEBEN PRIMERO "estar inscriptos" EN LA ACADEMIA.
-// una vez agregados a las listas, rendiran su examen teOrico que les seteara su resultado segun un random. SOLO PODRAN ENTRENAR FISICAMENTE QUIENES (por supuesto se encuentren en la lista de estudiantes) y se hayan desempeñado de manera correcta en el examen teorico previo. 
-// de igual manera si el resultado es noasistio o desaprobado podran volver a rendir el examen que funcionaria como un set resultado. 
-// SOLO GANARAN PUNTOS DE EXPERIENCIA AQUELLOS VIKINGOS/JINETES QUE ENTRENEN FISICAMENTE, posterior al examen teorico. 
-
 int main() {
 
 
@@ -37,111 +30,304 @@ int main() {
 	cFormaAtaque* tierra = new cFormaAtaque(Tierra);
 	cFormaAtaque* cuerpoacuerpo = new cFormaAtaque(cuerpoAcuerpo);
 
-	cDragonBueno* dragonbueno1 = new cDragonBueno(rojo, mediano, 80, 16, 65, aire);
-	cDragonBueno* dragonbueno2 = new cDragonBueno(negro, chico, 56, 20, 40, fuego);
-	cDragonMALO* dragonmalo1 = new cDragonMALO(Rojo, Mediano, 65, 50, tierra);
-	cDragonMALO* dragonmalo2 = new cDragonMALO(Negro, Chico, 45, 20, cuerpoacuerpo);
+	cDragonBueno* dragonbueno1 = new cDragonBueno(negro, grande, 100, 80, aire);
+	cDragonBueno* dragonbueno2 = new cDragonBueno(violeta, mediano, 110, 75,tierra);
+	cDragonBueno* dragonbueno3 = new cDragonBueno(verde, chico, 100, 80, cuerpoacuerpo);
+	cDragonBueno* dragonbueno4 = new cDragonBueno(azul, gigante, 110, 75, fuego);
+	cDragonBueno* dragonbueno5 = new cDragonBueno(rojo, gigante, 100, 80, aire);
+	cDragonBueno* dragonbueno6 = new cDragonBueno(blanco, grande, 110, 75, fuego);
+	cDragonBueno* dragonbueno7 = new cDragonBueno(verde, mediano, 100, 80, cuerpoacuerpo);
+	cDragonBueno* dragonbueno8 = new cDragonBueno(azul, chico, 110, 75, tierra);
+
+	cDragonMALO* dragonmalo1 = new cDragonMALO(violeta, grande, 110, fuego, true); // el true/false marca si es susceptible o no, es decir si puede convertirse de dragon malo a bueno. 
+	cDragonMALO* dragonmalo2 = new cDragonMALO(negro, mediano, 110, fuego, false);
+	cDragonMALO* dragonmalo3 = new cDragonMALO(azul, chico, 110, fuego, true);
+	cDragonMALO* dragonmalo4 = new cDragonMALO(blanco, mediano, 110, fuego, false);
+	cDragonMALO* dragonmalo5 = new cDragonMALO(verde, gigante, 110, fuego, true);
+	cDragonMALO* dragonmalo6 = new cDragonMALO(rojo, chico, 110, fuego, false);
+	cDragonMALO* dragonmalo7 = new cDragonMALO(rojo, grande, 110, fuego, true);
+	cDragonMALO* dragonmalo8 = new cDragonMALO(negro, gigante, 110, fuego, false);
+
+	cFechas* Nac1 = new cFechas(20, 1, 1990);
+	cFechas* Nac2 = new cFechas(19, 3, 1991);
+	cFechas* Nac3 = new cFechas(12, 4, 1983);
+	cFechas* Nac4 = new cFechas(2, 7, 1999);
+	cFechas* Nac5 = new cFechas(25, 8, 1995);
+	cFechas* Nac6 = new cFechas(8, 9, 2001);
+	cFechas* Nac7 = new cFechas(27, 12, 2000);
+	cFechas* Nac8 = new cFechas(18, 6, 1994);
+	cFechas* Nac9 = new cFechas(7, 10, 1998);
+	cFechas* Nac10 = new cFechas(15, 11, 2001);
+	cFechas* Nac11 = new cFechas(1, 2, 1995);
+	cFechas* Nac12 = new cFechas(19, 8, 1992);
 
 
-	cFechas* Nac2 = new cFechas(29, 3, 991);
+	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 100);    // todo muy machista no hay 1 sola mujer
+	cVikingos* vikingo2 = new cVikingos("Osvaldo", Nac2, 150, "Centro de la Isla.", 100, 100);
+	cVikingos* vikingo3 = new cVikingos("Randal", Nac3, 150, "Costa Oeste.", 100, 100);
+	cVikingos* vikingo4 = new cVikingos("Arturo", Nac4, 150, "Lejos en los bosques encantados.", 100, 100);
+	cVikingos* vikingo5 = new cVikingos("Simon", Nac5, 150, "Costa Este.", 100, 100);
+	cVikingos* vikingo6 = new cVikingos("German", Nac6, 150, "Sur de la Isla.", 100, 100);
 
-	cVikingos* vikingo1 = new cVikingos("Bocon", "entrenador", 55, 1, 5, 77);
-	cVikingos* vikingo2 = new cVikingos("Estoico el Vasto", "jefe", 90, 9, 3, 10);
-	cVikingos* vikingo3 = new cVikingos("Juan", Nac2, 400, "Norte de la Isla", 30, 100);
+	cJinetes* jinete1 = new cJinetes("Felipe", Nac7, 80, "El Veloz", "Buen Manejo y Control de Dragones");
+	cJinetes* jinete2 = new cJinetes("Miguel", Nac8, 75, "El Astuto", "Sabiduria plena.");
+	cJinetes* jinete3 = new cJinetes("Franco", Nac9, 90, "El haragan", "Siempre cumple, a pesar del poco esfuerzo.");
+	cJinetes* jinete4 = new cJinetes("Edison", Nac10, 100, "El Flechas", "Gran Precision con el arco y flecha.");
+	cJinetes* jinete5 = new cJinetes("Fernando", Nac11, 85, "El Mapa ", "Gran Conocimiento de la Zona.");
+	cJinetes* jinete6 = new cJinetes("David", Nac12, 95, "El Vocero", "Voz fuerte y grave para guiar al grupo.");
 
-
-	//int di, int ms, int an
-	cFechas* Nac1 = new cFechas(20, 1, 990);
-	cFechas* Nac2 = new cFechas(29, 3, 991);
-	cFechas* Nac3 = new cFechas(15, 4, 983);
-
-	cJinetes* jinete1 = new cJinetes("Juan", Nac1, "debil, comprensivo, persistente", 560);
-	cJinetes* jinete2 = new cJinetes("Wally", Nac2, "debil, comprensivo, persistente", 581);
-	cJinetes* jinete3 = new cJinetes("Hernan", Nac3, "debil, comprensivo, persistente", 710);
-
-	cMaestroBocon* maestroBocon = new cMaestroBocon();
+	cMaestroBocon* maestrobocon = new cMaestroBocon();
+	cMaestroJinetes* maestrojinetes = new cMaestroJinetes();
 	cEstoico* estoico = new cEstoico();
 
-	cout << vikingo3;
+	estoico->agregardragon(dragonbueno1);
+	estoico->agregardragon(dragonbueno2);
+	estoico->agregardragon(dragonbueno3);
+	estoico->agregardragon(dragonbueno4);
+	estoico->agregardragon(dragonbueno5);
+	estoico->agregardragon(dragonbueno6);
+	estoico->agregardragon(dragonbueno7);
+	estoico->agregardragon(dragonbueno8);
+	estoico->agregardragon(dragonmalo1);
+	estoico->agregardragon(dragonmalo2);
+	estoico->agregardragon(dragonmalo3);
+	estoico->agregardragon(dragonmalo4);
+	estoico->agregardragon(dragonmalo5);
+	estoico->agregardragon(dragonmalo6);
+	estoico->agregardragon(dragonmalo7);
+	estoico->agregardragon(dragonmalo8);
 
-	sensarjinetes();
-	sensarvikingos();
-	estoico->dragones_totales_isla();
-
-	dragonbueno1->imprimir_datosdragon(); // dragonbueno1 sin nombre, salvaje no domado. 
-	jinete1->domar_dragon(dragonbueno1); // dragonbueno1 sin nombre, domado
-	jinete1->evaluar_carac_dragon(dragonbueno1); // se le asigna un nombre a dragonbueno1
-	jinete1->incorporarDragon(dragonbueno1);  // se agrega al dragonbueno1 a la lista de jinetes en la que tiene sus dragones a cargo. 
-	dragonbueno1->imprimir_datosdragon();
-	jinete1->imprimir_lista_dragonesacargo();
-
-	dragonbueno2->imprimir_datosdragon();
-	jinete1->domar_dragon(dragonbueno2);
-	jinete1->evaluar_carac_dragon(dragonbueno2); // se le asigna un nombre a dragonbueno1
-	jinete1->incorporarDragon(dragonbueno2);  // se agrega al dragonbueno1 a la lista de jinetes en la que tiene sus dragones a cargo. 
-	dragonbueno2->imprimir_datosdragon();
-
-	maestroBocon->agregarEstudiantesVikingo(vikingo1); // bocon agrega a la lista de la academia a los vikingos.
-	maestroBocon->agregarEstudiantesVikingo(vikingo2);
-	maestroBocon->agregarEstudiantesVikingo(vikingo3);
-
-	maestroBocon->examen_inicialV(vikingo1); // vikingos rinden su primer examen teorico previo al entrenamiento fisico
-	maestroBocon->examen_inicialV(vikingo2);
-	maestroBocon->examen_inicialV(vikingo3);
-
-	maestroBocon->entrenarVikingo(vikingo1); // de acuerdo al resultado de su examen teorico previo, podran o no entrenar y ganar puntos de EXP. 
-	maestroBocon->entrenarVikingo(vikingo1);
-	maestroBocon->entrenarVikingo(vikingo1);
-
-	maestroBocon->imprimirlistaEstudiantesVikingos();
-	maestroBocon->echarEstudianteVikingo(vikingo2);
-	maestroBocon->imprimirlistaEstudiantesVikingos();
-
-
-	estoico->agregarjinete(jinete1); // Estoico agrega vikingos y jinetes a sus listas. 
+	estoico->agregarjinete(jinete1);
 	estoico->agregarjinete(jinete2);
 	estoico->agregarjinete(jinete3);
-	estoico->imprimirlistaJinetes();
-	estoico->echarJinete(jinete2);
-	estoico->imprimirlistaJinetes();
-
+	estoico->agregarjinete(jinete4);
+	estoico->agregarjinete(jinete5);
+	estoico->agregarjinete(jinete6);
 
 	estoico->agregarVikingo(vikingo1);
 	estoico->agregarVikingo(vikingo2);
 	estoico->agregarVikingo(vikingo3);
+	estoico->agregarVikingo(vikingo4);
+	estoico->agregarVikingo(vikingo5);
+	estoico->agregarVikingo(vikingo6);
+
+	estoico->imprimirlistaDragones();
+	getchar();
+
+	estoico->imprimirlistaJinetes();
+	getchar();
+
 	estoico->imprimirlistaVikingos();
-	estoico->echarVikingo(vikingo3);
-	estoico->imprimirlistaVikingos();
+	getchar();
 
-	estoico->averiguar_duenios_dragones(); // Estoico tiene un recuento de los dragones totales que hay en la lista. E imprime su lista de jinetes con los dragones que estos puedan llegar a tener a su cargo.  
+	// TANTO VIKINGOS COMO JINETES COMIENZAN CON SU RESULTADO_ENTRENAMIENTO EN noinscripto.PARA PODER ENTRENAR TANTO VIKINGOS / JINETES DEBEN PRIMERO "estar inscriptos" EN LA ACADEMIA.
+	// una vez agregados a las listas, rendiran su examen teOrico que les seteara su resultado segun un random. SOLO PODRAN ENTRENAR FISICAMENTE QUIENES (por supuesto se encuentren en la lista de estudiantes) y se hayan desempeñado de manera correcta en el examen teorico previo. 
+	// de igual manera si el resultado es noasistio o desaprobado podran volver a rendir el examen. EL MAESTRO LES TOMA NUEVAMENTE EL EXAMEN Y OTRA VE SE RECURRE AL RANDOM. 
+	// NO SE CAMBIA LA NOTA CON UN SETTER, NO HAY SOBORNO. 
+	// SOLO GANARAN PUNTOS DE EXPERIENCIA AQUELLOS VIKINGOS/JINETES QUE ENTRENEN FISICAMENTE, posterior al examen teorico. 
+
+	
+
+	// para VIKINGOS
+	maestrobocon->agregarEstudiante(vikingo1);
+	maestrobocon->agregarEstudiante(vikingo2);
+	maestrobocon->agregarEstudiante(vikingo3);
+	maestrobocon->agregarEstudiante(vikingo4);
+	maestrobocon->agregarEstudiante(vikingo5);
+	maestrobocon->agregarEstudiante(vikingo6);
+
+	maestrobocon->tomar_examen(vikingo1);
+	maestrobocon->tomar_examen(vikingo2);
+	maestrobocon->tomar_examen(vikingo3);
+	maestrobocon->tomar_examen(vikingo4);
+	maestrobocon->tomar_examen(vikingo5);
+	maestrobocon->tomar_examen(vikingo6);
+
+	maestrobocon->entrenarEstudiante(jinete1);
+	maestrobocon->entrenarEstudiante(jinete2);
+	maestrobocon->entrenarEstudiante(jinete3);
+	maestrobocon->entrenarEstudiante(jinete4); // si por ahi el random salio que no aprobo o no asistio al examen no podrian entrenar y deberia tirar error. TRYCATCH
+	maestrobocon->entrenarEstudiante(jinete5);
+	maestrobocon->entrenarEstudiante(jinete6);
+
+	
+	maestrobocon->agregarEstudiante(jinete1);
+	maestrobocon->agregarEstudiante(jinete2);
+	maestrobocon->agregarEstudiante(jinete3);
+	// estos no los deberia agregar, ya que son jinetes. TRYCATCH
 
 
-	dragonbueno1->AtacarDragonMalo(dragonmalo1);
-	dragonbueno2->AtacarDragonMalo(dragonmalo2);
-	vikingo1->atacarDragones(dragonbueno1);
-	vikingo2->atacarDragones(dragonbueno2);
-	cout << vikingo1->get_Vnombre() << " ha matado: " << vikingo1->getVCantAsesinatos() << " dragones." << endl;
+
+	// para JINETES
+	maestrojinetes->agregarEstudiante(jinete4);
+	maestrojinetes->agregarEstudiante(jinete5);
+	maestrojinetes->agregarEstudiante(jinete6);
+	maestrojinetes->agregarEstudiante(jinete1);
+	maestrojinetes->agregarEstudiante(jinete2);
+	maestrojinetes->agregarEstudiante(jinete3);
+
+	maestrojinetes->tomar_examen(jinete1);
+	maestrojinetes->tomar_examen(jinete2);
+	maestrojinetes->tomar_examen(jinete3);
+	maestrojinetes->tomar_examen(jinete4);
+	maestrojinetes->tomar_examen(jinete5);
+	maestrojinetes->tomar_examen(jinete6);
+
+	maestrojinetes->entrenarEstudiante(jinete1);
+	maestrojinetes->entrenarEstudiante(jinete2);
+	maestrojinetes->entrenarEstudiante(jinete3);
+	maestrojinetes->entrenarEstudiante(jinete4); // si por ahi el random salio que no aprobo o no asistio al examen no podrian entrenar y deberia tirar error. TRYCATCH
+	maestrojinetes->entrenarEstudiante(jinete5);
+	maestrojinetes->entrenarEstudiante(jinete6);
+
+	maestrojinetes->agregarEstudiante(vikingo4);
+	maestrojinetes->agregarEstudiante(vikingo3);
+	maestrojinetes->agregarEstudiante(vikingo2);
+	// estos no los deberia agregar, ya que son vikingos. TRYCATCH
+
+	maestrobocon->imprimirlistaEstudiantes();
+	getchar();
+
+	maestrojinetes->imprimirlistaEstudiantes();
+	getchar();
+
+	
+	maestrojinetes->echarEstudiante(jinete2);
+	maestrojinetes->echarEstudiante(jinete5);
+
+	maestrobocon->echarEstudiante(vikingo3);
+	maestrobocon->echarEstudiante(vikingo6);
+
+	maestrobocon->imprimirlistaEstudiantes();
+	getchar();
+
+	maestrojinetes->imprimirlistaEstudiantes();
+	getchar();
 
 
+	// doma de dragones buenos
+	jinete1->domar_dragon(dragonbueno1);
+	jinete1->domar_dragon(dragonbueno8);
+	jinete1->domar_dragon(dragonbueno4);
+
+	jinete2->domar_dragon(dragonbueno2);
+	jinete2->domar_dragon(dragonbueno7);
+	jinete2->domar_dragon(dragonbueno5);
+
+	jinete3->domar_dragon(dragonbueno3);
+	jinete3->domar_dragon(dragonbueno6);
+	jinete3->domar_dragon(dragonbueno1);
+	
+	jinete1->entrenarDragon(dragonbueno1);
+	jinete1->entrenarDragon(dragonbueno8);
+	jinete1->entrenarDragon(dragonbueno4);
+
+	jinete2->entrenarDragon(dragonbueno2);
+	jinete2->entrenarDragon(dragonbueno7);
+	jinete2->entrenarDragon(dragonbueno5);
+
+	jinete3->entrenarDragon(dragonbueno3);
+	jinete3->entrenarDragon(dragonbueno6);
+	jinete3->entrenarDragon(dragonbueno1);
+
+	dragonbueno8->AtacarDragonMalo(dragonbueno1);
+	dragonbueno7->AtacarDragonMalo(dragonbueno2);
+	dragonbueno6->AtacarDragonMalo(dragonbueno3);
+	dragonbueno5->AtacarDragonMalo(dragonbueno4);
+	dragonbueno4->AtacarDragonMalo(dragonbueno5);
+	dragonbueno3->AtacarDragonMalo(dragonbueno6);
+	dragonbueno2->AtacarDragonMalo(dragonbueno7);
+	dragonbueno1->AtacarDragonMalo(dragonbueno8);
 
 
-	//haria un try catch para contrincante->get_domado()==true (nunca puede estar domado porque es de muerte verde) 
-	//y al reves con dragon->get_muerteVerde()==true (un dragon que no sea contrincante no puede ser parte de muerte verde)
+	// doma de dragones malos
+	// los dragones malos impares son SUSCEPTIBLES
 
-	//haria un try catch para verificar que el danio recibido coincida con la vida 
+	jinete4->entrenarDragon(dragonmalo2); // trycatch
+	jinete4->entrenarDragon(dragonmalo6); // trycatch
+	jinete4->entrenarDragon(dragonmalo3);
+
+	jinete5->entrenarDragon(dragonmalo7);
+	jinete5->entrenarDragon(dragonmalo8); // trycatch
+	jinete5->entrenarDragon(dragonmalo2); // trycatch
+
+	jinete6->entrenarDragon(dragonmalo2); // trycatch
+	jinete6->entrenarDragon(dragonmalo1);
+	jinete6->entrenarDragon(dragonmalo8); // trycatch
+
+	
+	// no ataco a los impares, ya que al domarlos se convierte en dragones buenos. 
+	dragonbueno7->AtacarDragonMalo(dragonbueno2);
+	dragonbueno5->AtacarDragonMalo(dragonbueno4);
+	dragonbueno3->AtacarDragonMalo(dragonbueno6);
+	dragonbueno1->AtacarDragonMalo(dragonbueno8);
+
+	dragonbueno4->AtacarDragonMalo(dragonmalo5);  // atacando dragones que se han convertido en buenos. 
+	dragonbueno5->AtacarDragonMalo(dragonmalo7);
+
+	vikingo1->atacarDragones(dragonbueno2);
+	vikingo2->atacarDragones(dragonbueno4);
+	vikingo3->atacarDragones(dragonmalo6);
+	vikingo4->atacarDragones(dragonmalo8);
+
+
+	vikingo5->atacarDragones(dragonbueno1); // atacando dragones que se han convertido en buenos.
+	vikingo6->atacarDragones(dragonbueno3);
+	
+	estoico->echarJinete(jinete3);
+	estoico->echarJinete(jinete1);
+	estoico->echarVikingo(vikingo4);
+	estoico->echarVikingo(vikingo6);
+
+
+	sensarjinetes();
+
+	sensarvikingos();
+
+	estoico->dragones_totales_isla();
+
+
 
 	delete dragonbueno1;
 	delete dragonbueno2;
+	delete dragonbueno3;
+	delete dragonbueno4;
+	delete dragonbueno5;
+	delete dragonbueno6;
+	delete dragonbueno7;
+	delete dragonbueno8;
 	delete dragonmalo1;
-	delete dragonbueno2;
-	delete maestroBocon;
+	delete dragonmalo2;
+	delete dragonmalo3;
+	delete dragonmalo4;
+	delete dragonmalo5;
+	delete dragonmalo6;
+	delete dragonmalo7;
+	delete dragonmalo8;
+	delete maestrojinetes;
+	delete maestrobocon;
 	delete estoico;
+	delete jinete6;
+	delete jinete5;
+	delete jinete4;
 	delete jinete3;
 	delete jinete2;
 	delete jinete1;
+	delete Nac12;
+	delete Nac11;
+	delete Nac10;
+	delete Nac9;
+	delete Nac8;
+	delete Nac7;
+	delete Nac6;
+	delete Nac5;
+	delete Nac4;
 	delete Nac3;
 	delete Nac2;
 	delete Nac1;
+	delete vikingo6;
+	delete vikingo5;
+	delete vikingo4;
 	delete vikingo3;
 	delete vikingo2;
 	delete vikingo1;
@@ -149,4 +335,5 @@ int main() {
 	delete tierra;
 	delete fuego;
 	delete aire;
+
 }

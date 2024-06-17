@@ -9,6 +9,7 @@ cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, str
 	this->experiencia = expJ;
 	this->JCaracteristicas = caracteristicasJ;
 	cant_jinetes++;
+	this->listadragones_acargo = vector<cDragon*>();
 }
 
 cJinetes::~cJinetes()
@@ -103,16 +104,16 @@ void cJinetes::entrenarDragon(cDragon* dragon)
 		throw new exception("No es posible entrenar a este dragon. Pertenece a los dragones malos.");
 
 		else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
-		if (buendragon != nullptr) {
-			if (buendragon->get_domado() == true) {
-				buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25); 
-				buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
-			}
-			else {
-				cout << "Este dragon es salvaje, debemos domarlo para poder entrenarlo!" << endl;
+			if (buendragon != nullptr) {
+				if (buendragon->get_domado() == true) {
+					buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25); 
+					buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
+				}
+				else {
+					cout << "Este dragon es salvaje, debemos domarlo para poder entrenarlo!" << endl;
+				}
 			}
 		}
-	}
 }
 
 void cJinetes::bajaJinete()
@@ -199,9 +200,11 @@ ostream& operator<<(ostream& out, cJinetes& jinete)
 string cJinetes::To_string()
 {
 	stringstream ss;
+	ss << "Nombre del Jinete: " << this->nombre << endl; 
 	ss << "Apodo del Jinete: " << this->JApodo << endl;
 	ss << "Fecha de Nacimiento: " << this->fechaNacimiento->imprimir() << endl;
 	ss << "Experiencia Actual: " << this->experiencia << endl;
+	ss << "Caracteristica distinguida: " << this->JCaracteristicas << endl; 
 	ss << endl;
 
 	return ss.str();
@@ -239,68 +242,3 @@ void cJinetes::muertepersona()
 {
 	this->bajaJinete();
 }
-/*
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
-		throw "Este Dragon es de los malos, mejor evitarlo!!";
-
-	else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
-		if (buendragon != nullptr) {
-			if (buendragon->get_domado() == true) {
-				if (buendragon->get_tamanio() == chico && buendragon->get_colorD() == verde)
-					buendragon->Alta_Nombre("Esmeralda");
-				else if (buendragon->get_tamanio() == chico && buendragon->get_colorD() == azul)
-					buendragon->Alta_Nombre("Zafiro");
-				else if (buendragon->get_tamanio() == chico && buendragon->get_colorD() == violeta)
-					buendragon->Alta_Nombre("Amatista");
-				else if (buendragon->get_tamanio() == chico && buendragon->get_colorD() == rojo)
-					buendragon->Alta_Nombre("Rubi");
-				else if (buendragon->get_tamanio() == chico && buendragon->get_colorD() == negro)
-					buendragon->Alta_Nombre("Grafito");
-				else if (buendragon->get_tamanio() == chico && buendragon->get_colorD() == blanco)
-					buendragon->Alta_Nombre("Cuarzo");
-				else if (buendragon->get_tamanio() == mediano && buendragon->get_colorD() == verde)
-					buendragon->Alta_Nombre("Lima");
-				else if (buendragon->get_tamanio() == mediano && buendragon->get_colorD() == azul)
-					buendragon->Alta_Nombre("Lavanda");
-				else if (buendragon->get_tamanio() == mediano && buendragon->get_colorD() == violeta)
-					buendragon->Alta_Nombre("Lavanda");
-				else if (buendragon->get_tamanio() == mediano && buendragon->get_colorD() == rojo)
-					buendragon->Alta_Nombre("Rosa");
-				else if (buendragon->get_tamanio() == mediano && buendragon->get_colorD() == negro)
-					buendragon->Alta_Nombre("Obsidiana");
-				else if (buendragon->get_tamanio() == mediano && buendragon->get_colorD() == blanco)
-					buendragon->Alta_Nombre("Jazmin");
-				else if (buendragon->get_tamanio() == grande && buendragon->get_colorD() == verde)
-					buendragon->Alta_Nombre("Pasto");
-				else if (buendragon->get_tamanio() == grande && buendragon->get_colorD() == azul)
-					buendragon->Alta_Nombre("Agua");
-				else if (buendragon->get_tamanio() == grande && buendragon->get_colorD() == violeta)
-					buendragon->Alta_Nombre("Obsidiana");
-				else if (buendragon->get_tamanio() == grande && buendragon->get_colorD() == rojo)
-					buendragon->Alta_Nombre("Fuego");
-				else if (buendragon->get_tamanio() == grande && buendragon->get_colorD() == negro)
-					buendragon->Alta_Nombre("Carbon");
-				else if (buendragon->get_tamanio() == grande && buendragon->get_colorD() == blanco)
-					buendragon->Alta_Nombre("Relampago");
-				else if (buendragon->get_tamanio() == gigante && buendragon->get_colorD() == verde)
-					buendragon->Alta_Nombre("Musgo");
-				else if (buendragon->get_tamanio() == gigante && buendragon->get_colorD() == azul)
-					buendragon->Alta_Nombre("Oceano");
-				else if (buendragon->get_tamanio() == gigante && buendragon->get_colorD() == violeta)
-					buendragon->Alta_Nombre("Pulpo");
-				else if (buendragon->get_tamanio() == gigante && buendragon->get_colorD() == rojo)
-					buendragon->Alta_Nombre("Volcan");
-				else if (buendragon->get_tamanio() == gigante && buendragon->get_colorD() == negro)
-					buendragon->Alta_Nombre("Noche");
-				else if (buendragon->get_tamanio() == gigante && buendragon->get_colorD() == blanco)
-					buendragon->Alta_Nombre("Cielo");
-			}
-			else {
-				cout << "Este dragon aun es salvaje! Antes de asignarle un nombre debe domarlo!" << endl;
-
-			}
-
-		}
-	}
-*/
-

@@ -3,19 +3,14 @@
 cEstoico::cEstoico()
 {
 	this->nombre = "Estoico";
+	this->listadragones = vector<cDragon*>();
+	this->listajinetes = vector<cJinetes*>();
+	this->listavikingos = vector<cVikingos*>();
 }
 
 cEstoico::~cEstoico()
 {
 }
-
-
-
-
-
-
-
-
 
 //DRAGON
 void cEstoico::dragones_totales_isla()
@@ -24,22 +19,29 @@ void cEstoico::dragones_totales_isla()
 }
 void cEstoico::agregardragon(cDragon* dragon)
 {
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
 		if (buendragon != nullptr) {
 			cout << "Se ha agregado  a un dragon BUENO a la lista. " << " Se llama: " << buendragon->get_Dnombre() << endl;
 			this->listadragones.push_back(buendragon);
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
+	}
 
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
 		if (dragonmalo != nullptr) {
 			cout << "Se ha agregado  a un dragon MALO a la lista. " << endl;
 			this->listadragones.push_back(dragonmalo);
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
+	}
 }
 void cEstoico::operator+(cDragon* dragon)
 {
 	this->listadragones.push_back(dragon);
 }
+
 void cEstoico::eliminardragon(cDragon* D)
 {
 	*this - D;
@@ -99,11 +101,13 @@ void cEstoico::imprimirlistaVikingos() const
 		cout << this->listavikingos[i]; // sobrecarga << 
 	i++;
 }
+
 ostream& operator<<(ostream& out, cVikingos& vikingo)
 {
 	out << vikingo.To_string();
 	return out;
 }
+
 void cEstoico::agregarVikingo(cVikingos* V)
 {
 	if (V == nullptr)
@@ -120,45 +124,12 @@ void cEstoico::agregarVikingo(cVikingos* V)
 		}
 	i++;
 }
-void cEstoico::operator+(cVikingos* V) {
-	this->listavikingos.push_back(V);
-}
-
 
 void cEstoico::echarVikingo(cVikingos* v)
 {
 	*this - v;
 }
-void cEstoico::operator-(cVikingos* V)
-{
-	int i = 0;
-	while (i < this->listavikingos.size()) {
-		if ((this->listavikingos[i] == V) == true) {
-			this->listavikingos.erase(this->listavikingos.begin() + i);
-			break;
-			i++;
-		}
-		if (this->listavikingos.size() == i) {
-			throw new exception("No se encontro al vikingo que quiere echar de la isla.");
-			if (V->getVvida() <= 0)
-			{
-				cout << V->get_nombre() << " Fallecio." << endl;
-			}
-			else
-			{
-				cout << V->get_nombre() << " puede que se haya escapado y aun siga en la en la isla.." << endl;
-			}
-		}
-	}
-}
-bool cEstoico::operator==(cVikingos* vikingo)
-{
-	for (int i = 0; i < this->listavikingos.size(); i++) {
-		if (this->listavikingos[i]->get_nombre() == vikingo->get_nombre() && this->listavikingos[i]->get_fechaNacimiento() == vikingo->get_fechaNacimiento())
-			return true;
-	}
-	return false;
-}
+
 
 
 //JINETE
@@ -188,12 +159,12 @@ void cEstoico::averiguar_duenios_dragones()
 void cEstoico::agregarjinete(cJinetes* J)
 {
 	if (J == nullptr)
-		throw "Error, Elemento Nulo";
+		throw new exception("Error, Elemento Nulo");
 
 	int i = 0;
 	while (i < this->listajinetes.size())
 		if ((this->listajinetes[i] == J) == true) {
-			throw exception("Este Jinete ya se encuentra en la lista!!");
+			throw new exception("Este Jinete ya se encuentra en la lista!!");
 			break;
 		}
 		else {
@@ -201,23 +172,32 @@ void cEstoico::agregarjinete(cJinetes* J)
 		}
 	i++;
 }
+
+void cEstoico::echarJinete(cJinetes* J)
+{
+	*this - J;
+}
+
+
+
+// OPERADORES SOBRECARGADOS GENERALIZADOS PARA PERSONA
+
 void cEstoico::operator+(cPersona* per)
 {
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
 		if (vik != nullptr) {
 			this->listavikingos.push_back(vik);
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
 	}
 	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
 		if (jin != nullptr) {
 			this->listajinetes.push_back(jin);
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
 	}
-}
-
-void cEstoico::echarJinete(cJinetes* J)
-{
-	*this - J;
 }
 
 void cEstoico::operator-(cPersona* per)
@@ -235,6 +215,8 @@ void cEstoico::operator-(cPersona* per)
 			if (this->listavikingos.size() == i)
 				throw new exception("No se encontro al vikingo que quiere echar de la isla.");
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
 	}
 	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
 		if (jin != nullptr) {
@@ -248,6 +230,8 @@ void cEstoico::operator-(cPersona* per)
 			if (this->listajinetes.size() == i)
 				throw new exception("No se encontro al jinete que quiere echar de la isla.");
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
 	}
 }
 
@@ -264,7 +248,10 @@ bool cEstoico::operator==(cPersona* per)
 			if (i == this->listajinetes.size())
 				return false;
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
 	}
+
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
 		if (vik != nullptr) {
 			for (i; i < this->listavikingos.size(); i++) {
@@ -274,33 +261,9 @@ bool cEstoico::operator==(cPersona* per)
 			if (i == this->listavikingos.size())
 				return false;
 		}
+		else
+			throw new exception("Error: Elemento Nulo");
 	}
 }
 
 
-
-
-
-// ELIMINAR JINETE ANTERIOR
-/*
-if (J == nullptr)
-throw new exception("Error, Elemento Nulo");
-vector<cJinetes*>::iterator it = this->listajinetes.begin();
-while (*it != J && ++it != this->listajinetes.end())
-if (it != this->listajinetes.end())
-this->listajinetes.erase(it);
-else throw new exception("No se encontro el jinete a eliminar de la lista!");
-}
-*/
-
-
-// ELIMINAR VIKINGO ANTERIOR
-/*
-if (V == nullptr)
-		throw new exception ("Error, Elemento Nulo");
-	vector<cVikingos*>::iterator it = this->listavikingos.begin();
-	while (*it != V && ++it != this->listavikingos.end())
-		if (it != this->listavikingos.end())
-			this->listavikingos.erase(it);
-		else throw new exception("No se encontro el jinete a eliminar de la lista!");
-*/

@@ -69,7 +69,7 @@ void cDragon::calcularVidaDragon() {
 		this->bajadragon();
 	}
 	else if (this->puntosvidaD > 0 && this->puntosvidaD < 10) {
-		cout << this->nombreD << "esta con poca vida!" << endl;
+		cout << "El dragon bueno : " << this->nombreD << " esta con poca vida!! Se replanteara seguir luchando. " << endl;
 		srand(time(NULL));
 		unsigned int decisionDragon = rand() % (2);           // dejamos la decision del dragon de quedarse o huir al azar con un random que devuelve 0 o 1 
 		if (decisionDragon == 0) {                                                                  // el 0 representa quedarse en pelea. 
@@ -78,7 +78,6 @@ void cDragon::calcularVidaDragon() {
 		else {
 			this->retirarsedragon();
 			this->seguirPeleandoD == false;
-			cout << this->nombreD << "se retira para recuperarse de la pelea" << endl;
 		}
 	}
 	else 

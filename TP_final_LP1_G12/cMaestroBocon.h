@@ -11,6 +11,7 @@ private:
 	vector <cVikingos*>listaVikingos_entrenando;
 
 public:
+
 	cMaestroBocon();
 	~cMaestroBocon();
 
@@ -20,12 +21,11 @@ public:
 	void echarEstudiante(cPersona* persona);
 	void operator-(cVikingos* vikingo);
 	bool operator==(cVikingos* vikingo);
-	void imprimirlistaEstudiantes() const;
+	void imprimirlistaEstudiantes();
 	friend ostream& operator<<(ostream& os, cVikingos* v);
 
 	void egresarEstudiante(cPersona* persona);
 	void entrenarEstudiante(cPersona* persona);
 	void tomar_examen(cPersona* persona);
-
 
 };
