@@ -73,20 +73,7 @@ void cEstoico::imprimirlistaDragones() const
 		cout << this->listadragones[i]; // sobrecarga << 
 	i++;
 }
-ostream& operator<<(ostream& out, cDragon* dragon)
-{
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
-		if (buendragon != nullptr)
-			out << buendragon->To_string_dragon();
-	}
 
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
-		if (dragonmalo != nullptr)
-			out << dragonmalo->To_string_dragon();
-	}
-
-	return out;
-}
 
 //VIKINGOS
 vector<cVikingos*> cEstoico::get_listavikingos()

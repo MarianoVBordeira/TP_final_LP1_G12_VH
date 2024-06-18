@@ -26,4 +26,5 @@ public:
 	string To_string_dragon();
 	void elegirforma_ataque();
 
+	friend ostream& operator<<(ostream& out, cDragonMALO* dragon);
 };

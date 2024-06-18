@@ -59,3 +59,9 @@ void cDragonMALO::elegirforma_ataque()
 	else if (this->ataque->get_formaataque() == cuerpoAcuerpo)
 		cout << "El dragon MALO ataca Cuerpo a Cuerpo!" << endl;
 }
+
+ostream& operator<<(ostream& out, cDragonMALO* dragon)
+{
+	out << dragon->To_string_dragon();
+	return out;
+}

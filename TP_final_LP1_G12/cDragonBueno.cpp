@@ -107,6 +107,8 @@ void cDragonBueno::AtacarDragonMalo(cDragon* dragon) {
 	}
 }
 
-
-
-
+ostream& operator<<(ostream& out, cDragonBueno* dragon)
+{
+		out << dragon->To_string_dragon();
+		return out;
+}

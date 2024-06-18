@@ -48,7 +48,6 @@ public:
 	bool get_seguirPeleandoD();
 	void calcularVidaDragon();
 
-	virtual friend ostream& operator<<(ostream& out, cDragon* dragon);
 };
 
 
