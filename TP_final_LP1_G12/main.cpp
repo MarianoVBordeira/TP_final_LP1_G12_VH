@@ -62,7 +62,7 @@ int main() {
 	cFechas* Nac12 = new cFechas(19, 8, 1992);
 
 
-	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 100);    // todo muy machista no hay 1 sola mujer
+	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 100);    // todo muy machista no hay 1 sola mujer. que machisya mariano
 	cVikingos* vikingo2 = new cVikingos("Osvaldo", Nac2, 150, "Centro de la Isla.", 100, 100);
 	cVikingos* vikingo3 = new cVikingos("Randal", Nac3, 150, "Costa Oeste.", 100, 100);
 	cVikingos* vikingo4 = new cVikingos("Arturo", Nac4, 150, "Lejos en los bosques encantados.", 100, 100);
@@ -146,16 +146,44 @@ int main() {
 	maestrobocon->entrenarEstudiante(jinete1);
 	maestrobocon->entrenarEstudiante(jinete2);
 	maestrobocon->entrenarEstudiante(jinete3);
-	maestrobocon->entrenarEstudiante(jinete4); // si por ahi el random salio que no aprobo o no asistio al examen no podrian entrenar y deberia tirar error. TRYCATCH
+//	maestrobocon->entrenarEstudiante(jinete4);  si por ahi el random salio que no aprobo o no asistio al examen no podrian entrenar y deberia tirar error. TRYCATCH
+
+	try {
+		maestrobocon->entrenarEstudiante(jinete4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
 	maestrobocon->entrenarEstudiante(jinete5);
 	maestrobocon->entrenarEstudiante(jinete6);
 
-	
-	maestrobocon->agregarEstudiante(jinete1);
-	maestrobocon->agregarEstudiante(jinete2);
-	maestrobocon->agregarEstudiante(jinete3);
-	// estos no los deberia agregar, ya que son jinetes. TRYCATCH
+	try {
+		maestrobocon->agregarEstudiante(jinete1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
 
+	try {
+		maestrobocon->agregarEstudiante(jinete2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	
+	try {
+		maestrobocon->agregarEstudiante(jinete3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	// estos no los deberia agregar, ya que son jinetes. TRYCATCH
 
 
 	// para JINETES
@@ -180,9 +208,31 @@ int main() {
 	maestrojinetes->entrenarEstudiante(jinete5);
 	maestrojinetes->entrenarEstudiante(jinete6);
 
-	maestrojinetes->agregarEstudiante(vikingo4);
-	maestrojinetes->agregarEstudiante(vikingo3);
-	maestrojinetes->agregarEstudiante(vikingo2);
+
+	try {
+		maestrojinetes->agregarEstudiante(vikingo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	
+	try {
+		maestrojinetes->agregarEstudiante(vikingo3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	try {
+		maestrojinetes->agregarEstudiante(vikingo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	
 	// estos no los deberia agregar, ya que son vikingos. TRYCATCH
 
 	maestrobocon->imprimirlistaEstudiantes();
@@ -242,18 +292,59 @@ int main() {
 
 	// doma de dragones malos
 	// los dragones malos impares son SUSCEPTIBLES
+	try {
+		jinete4->entrenarDragon(dragonmalo2); // trycatch
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	 }
+	try {
+		jinete4->entrenarDragon(dragonmalo6); // trycatch
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
 
-	jinete4->entrenarDragon(dragonmalo2); // trycatch
-	jinete4->entrenarDragon(dragonmalo6); // trycatch
 	jinete4->entrenarDragon(dragonmalo3);
 
 	jinete5->entrenarDragon(dragonmalo7);
-	jinete5->entrenarDragon(dragonmalo8); // trycatch
-	jinete5->entrenarDragon(dragonmalo2); // trycatch
 
-	jinete6->entrenarDragon(dragonmalo2); // trycatch
+	try {
+		jinete5->entrenarDragon(dragonmalo8); // trycatch
+	}
+	catch(exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	try {
+		jinete5->entrenarDragon(dragonmalo2); // trycatch
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	
+	try {
+		jinete6->entrenarDragon(dragonmalo2); // trycatch
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
 	jinete6->entrenarDragon(dragonmalo1);
-	jinete6->entrenarDragon(dragonmalo8); // trycatch
+
+	try {
+		jinete6->entrenarDragon(dragonmalo8); // trycatch
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	
 
 	
 	// no ataco a los impares, ya que al domarlos se convierte en dragones buenos. 
@@ -335,5 +426,4 @@ int main() {
 	delete tierra;
 	delete fuego;
 	delete aire;
-
 }

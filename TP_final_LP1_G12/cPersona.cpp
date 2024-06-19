@@ -1,11 +1,12 @@
 #include "cPersona.h"
 #define edadMax  80
 
-cPersona::cPersona(string nom, cFechas* fechaNac, resultado result, unsigned int exp) {
+cPersona::cPersona(string nom, cFechas* fechaNac, resultado result, unsigned int exp, bool dead) {
 	this->nombre = nom;
 	this->fechaNacimiento = fechaNac;
 	this->experiencia = exp;
 	this->resultadoteorico = noInscripto;
+	this->muerto = false;
 }
 
 cPersona::~cPersona() {
@@ -43,11 +44,19 @@ void cPersona::set_experiencia(unsigned int E)
 	this->experiencia = E;
 }
 
-bool cPersona::personaMuerta(cFechas* fecha) {
-	if (fecha->AniosEntreFechas(this->fechaNacimiento) >= 80) {
-		this->muertepersona();
-		return true;
-	}
+bool cPersona::get_muerte()
+{
+	return this->muerto;
+}
+
+void cPersona::set_muerte(bool D)
+{
+	this->muerto = D;
+}
+
+void cPersona::personaMuerta(cFechas* fecha) {
+	if (fecha->AniosEntreFechas(this->fechaNacimiento) >= 80)
+		set_muerte(true);
 	else
-		return false;
+		set_muerte(false);
 }

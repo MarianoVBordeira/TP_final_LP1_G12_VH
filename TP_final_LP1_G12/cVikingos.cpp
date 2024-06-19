@@ -1,7 +1,7 @@
 #include "cVikingos.h"
 int cVikingos::cant_vikingos = 0;
 
-cVikingos::cVikingos(string nomV, const cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV) : cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia) {
+cVikingos::cVikingos(string nomV, const cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV) : cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia, muerto) {
 	this->VPosicion = posicionV;
 	this->VCantAsesinatos = 0;
 	this->VDanioRecibido = 0; // lo seteamos en 0, seria ilogico tener daniuo recibido previo a una pelea. 
@@ -49,7 +49,9 @@ unsigned int cVikingos::get_Vdanio_porataque() const
 {
 	return this->Vdanio_porataque;
 }
-
+bool cVikingos::get_seguirPeleandoV() {
+	return this->seguirPeleandoV;
+}
 void cVikingos::set_Vdanio_porataque(unsigned int D)
 {
 	this->Vdanio_porataque = D;
@@ -63,35 +65,36 @@ void cVikingos::setVvida(unsigned int Vvida) {
 void cVikingos::setVCantAsesinatos(unsigned int VcantAsesinatos) {
 	this->VCantAsesinatos = VcantAsesinatos;
 }
+void cVikingos::set_seguirPeleandoV(bool v) {
+	this->seguirPeleandoV = v;
+}
 
 
 void cVikingos::atacarDragones(cDragon* dragon) {
 
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
-		if (buendragon != nullptr)
-			throw new exception("Este dragon es de los buenos, mejor no atacarlo. ");
-		else
-			throw new exception("Error: Dragon Nulo.");
-	}
+	cDragonBueno * buendragon = dynamic_cast<cDragonBueno*>(dragon);
 
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
-		if (dragonmalo != nullptr) {
-			while (this->seguirPeleandoV == true && dragonmalo->get_seguirPeleandoD() == true) {
-				dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);             // PRIMER GOLPE (si o si uno le da si lo ataca)
-				dragonmalo->calcularVidaDragon();
+	if (buendragon != nullptr)
+		throw new exception("Este dragon es de los buenos, mejor no atacarlo. ");
 
-				//dragon malo se defiende
+	cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon);
+	
+	if (dragonmalo != nullptr) {
+		while (this->seguirPeleandoV == true && dragonmalo->get_seguirPeleandoD() == true) {
+			dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);             // PRIMER GOLPE (si o si uno le da si lo ataca)
+			dragonmalo->calcularVidaDragon();
 
-				dragonmalo->elegirforma_ataque();                                                               // el dragon contragolpea su primer golpe
-				this->setVvida(this->Vvida - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
-				this->calcularVidaVikingo();
-			}
+			//dragon malo se defiende
+
+			dragonmalo->elegirforma_ataque();                                                               // el dragon contragolpea su primer golpe
+			this->setVvida(this->Vvida - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
+			this->calcularVidaVikingo();
 		}
-		else 
-			throw new exception("Error: Dragon Nulo.");
 	}
+	else if (buendragon == nullptr )
+		throw new exception("Error: Dragon Nulo.");
+}
 
-}  
 
 void cVikingos::calcularVidaVikingo() {
 	if (this->Vvida <= 0) {
@@ -103,16 +106,15 @@ void cVikingos::calcularVidaVikingo() {
 		srand(time(NULL));
 		unsigned int decisionDragon = rand() % (2);           // dejamos la decision del dragon de quedarse o huir al azar con un random que devuelve 0 o 1 
 		if (decisionDragon == 0) {                                                                  // el 0 representa quedarse en pelea. 
-			this->seguirPeleandoV == true;
+			this->set_seguirPeleandoV(true);
 			cout << this->nombre << " se quedara peleando." << endl; 
 		}
 		else {
 			this->retirarse(); // el aviso sobre el retiro ya esta aca dentro
-			this->seguirPeleandoV == false;
 		}
 	}
 	else
-		this->seguirPeleandoV == true;
+		this->set_seguirPeleandoV(true);
 }
 
 void cVikingos::muertepersona()
@@ -123,7 +125,7 @@ void cVikingos::muertepersona()
 void cVikingos::retirarse() {
 	cout << "El vikingo: " << this->nombre << " huye de la pelea resguardarse y curar sus heridas" << endl;
 	this->setVvida(this->getVvida() + 20);
-	this->seguirPeleandoV = false; 
+	this->set_seguirPeleandoV(false);
 }
 
 void cVikingos::bajaVikingo() {
@@ -131,7 +133,5 @@ void cVikingos::bajaVikingo() {
 }
 
 
-bool cVikingos::get_seguirPeleandoV() {
-	return this->seguirPeleandoV;
-}
+
 

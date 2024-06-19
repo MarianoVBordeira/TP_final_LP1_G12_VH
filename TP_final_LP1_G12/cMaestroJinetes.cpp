@@ -68,83 +68,75 @@ ostream& operator<<(ostream& os, cJinetes* jinete) {
 	return os;
 }
 void cMaestroJinetes::egresarEstudiante(cPersona* persona) {
-	if (cJinetes* jinete = dynamic_cast<cJinetes*>(persona)) {
-		if (jinete != nullptr) {
-			int i = 0;
-			while (i < listaJinetes_entrenando.size())
-				if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo() && listaJinetes_entrenando[i]->get_experiencia() >= 1000) {
-					listaJinetes_entrenando.erase(listaJinetes_entrenando.begin() + i);
-					cout << jinete->get_JApodo() << " se ha egresado de la Academia!!" << endl;
-					break;
-					i++;
-				}
-			if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo() && listaJinetes_entrenando[i]->get_experiencia() <= 1000) {
-				cout << "Se encontro al alumno. Aun le faltan: " << (1000 - jinete->get_experiencia()) << " puntos de experiencia para egresarse." << endl;
+	cJinetes* jinete = dynamic_cast<cJinetes*>(persona);
+	if (jinete != nullptr) {
+		int i = 0;
+		while (i < listaJinetes_entrenando.size())
+			if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo() && listaJinetes_entrenando[i]->get_experiencia() >= 1000) {
+				listaJinetes_entrenando.erase(listaJinetes_entrenando.begin() + i);
+				cout << jinete->get_JApodo() << " se ha egresado de la Academia!!" << endl;
+				break;
 				i++;
 			}
-			if (listaJinetes_entrenando.size() == i)
-				std::cout << "No se encontro al jinete que estaba buscando! " << endl;
+		if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo() && listaJinetes_entrenando[i]->get_experiencia() <= 1000) {
+			cout << "Se encontro al alumno. Aun le faltan: " << (1000 - jinete->get_experiencia()) << " puntos de experiencia para egresarse." << endl;
+			i++;
 		}
-		else
-			throw new exception("Error: Elemento Nulo");
+		if (listaJinetes_entrenando.size() == i)
+			std::cout << "No se encontro al jinete que estaba buscando! " << endl;
 	}
 	else
-		throw new exception("No es un jinete, no pertenece a este grupo!");
+		throw new exception("Error: Elemento Nulo o No es un jinete, no pertenece a este grupo!");
 }
 
 void cMaestroJinetes::entrenarEstudiante(cPersona* persona) { 
-	if (cJinetes* jinete = dynamic_cast<cJinetes*>(persona)) {
-		if (jinete != nullptr) {
-			int i = 0;
-			while (i < listaJinetes_entrenando.size())
-				if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo()) {
-					if (jinete->get_resultadoteorico() == aprobado) {
-						jinete->set_experiencia(jinete->get_experiencia() + 50);
-						cout << jinete->get_JApodo() << " ha ganado 50 puntos de experiencia!" << endl;
-					}
-					if (jinete->get_resultadoteorico() == noAsistio || jinete->get_resultadoteorico() == desaprobado) {
-						cout << "El vikingo: " << jinete->get_JApodo() << " no se ha desempeñado bien en el examen previo. No entrenara combate." << endl;
-					}
-					break;
-					i++;
+	cJinetes* jinete = dynamic_cast<cJinetes*>(persona);
+	if (jinete != nullptr) {
+		int i = 0;
+		while (i < listaJinetes_entrenando.size())
+			if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo()) {
+				if (jinete->get_resultadoteorico() == aprobado) {
+					jinete->set_experiencia(jinete->get_experiencia() + 50);
+					cout << jinete->get_JApodo() << " ha ganado 50 puntos de experiencia!" << endl;
 				}
-			if (listaJinetes_entrenando.size() == i)
-				std::cout << "Este Jinete no puede entrenar, no se encuentra en la lista de los jinetes que entrenan. Inscribalo a la lista! " << endl;
-		}
-		else
-			throw new exception("Error: Elemento Nulo");
+				if (jinete->get_resultadoteorico() == noAsistio || jinete->get_resultadoteorico() == desaprobado) {
+					cout << "El vikingo: " << jinete->get_JApodo() << " no se ha desempeñado bien en el examen previo. No entrenara combate." << endl;
+				}
+				break;
+				i++;
+			}
+		if (listaJinetes_entrenando.size() == i)
+			std::cout << "Este Jinete no puede entrenar, no se encuentra en la lista de los jinetes que entrenan. Inscribalo a la lista! " << endl;
 	}
 	else
-		throw new exception("No es un jinete, no pertenece a este grupo!");
+			throw new exception("Error: Elemento Nulo o No es un jinete, no pertenece a este grupo!");
 }
 
 
 void cMaestroJinetes::tomar_examen(cPersona* persona) {
-	if (cJinetes* jinete = dynamic_cast<cJinetes*>(persona)) {
-		if (jinete != nullptr) {
-			srand(time(NULL));
-			unsigned int random = rand() % (3); // 0 , 1 , 2
-			int i = 0;
-			while (i < listaJinetes_entrenando.size())
-				if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo()) {
-					if (random == 0) {
-						jinete->set_resultadoteorico(noAsistio);
-					}
-					else if (random == 1) {
-						jinete->set_resultadoteorico(aprobado);
-					}
-					else if (random == 2) {
-						jinete->set_resultadoteorico(desaprobado);
-					}
-					break;
-					i++;
+	cJinetes* jinete = dynamic_cast<cJinetes*>(persona);
+	if (jinete != nullptr) {
+		srand(time(NULL));
+		unsigned int random = rand() % (3); // 0 , 1 , 2
+		int i = 0;
+		while (i < listaJinetes_entrenando.size())
+			if (listaJinetes_entrenando[i]->get_JApodo() == jinete->get_JApodo()) {
+				if (random == 0) {
+					jinete->set_resultadoteorico(noAsistio);
 				}
-			if (listaJinetes_entrenando.size() == i)
-				std::cout << "Este Jinete no puede rendir el examen teorico, no se encuentra en la lista de los jinetes que estudian en la academia. Inscribalo a la lista! " << endl;
-		}
-		else
-			throw new exception("Error: Elemento Nulo");
+				else if (random == 1) {
+					jinete->set_resultadoteorico(aprobado);
+				}
+				else if (random == 2) {
+					jinete->set_resultadoteorico(desaprobado);
+				}
+				break;
+				i++;
+			}
+		if (listaJinetes_entrenando.size() == i)
+			std::cout << "Este Jinete no puede rendir el examen teorico, no se encuentra en la lista de los jinetes que estudian en la academia. Inscribalo a la lista! " << endl;
 	}
+	
 	else
-		throw new exception("No es un jinete, no pertenece a este grupo!");
+		throw new exception("Error: Elemento Nulo o No es un jinete, no pertenece a este grupo!");
 }

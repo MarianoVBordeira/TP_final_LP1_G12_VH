@@ -14,7 +14,7 @@ FORMA_ATAQUE_DRAGON cFormaAtaque::get_formaataque() const {
 
 void cFormaAtaque::set_ataque(FORMA_ATAQUE_DRAGON A)
 {
-	this->ataque == A;
+	this->ataque = A;
 	if(A==Tierra)
 		this->danio_por_ataque = 20; 
 	if (A == Fuego)

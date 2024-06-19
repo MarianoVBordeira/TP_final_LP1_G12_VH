@@ -3,7 +3,7 @@ int cJinetes::cant_jinetes = 0;
 
 
 
-cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, string apodoJ, string caracteristicasJ):cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia)
+cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, string apodoJ, string caracteristicasJ):cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia, muerto)
 {
 	this->JApodo = apodoJ;
 	this->experiencia = expJ;
@@ -57,18 +57,19 @@ void cJinetes::setCaracteristicas(string Jcaracteristicas)
 
 void cJinetes::interaccionDragonJinete(cDragon* dragon) {
 
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
-		if (dragonmalo != nullptr) {
-			if (dragonmalo->get_dragonMaloDomable() == false)
-				throw "Este dragon es de los malos, mejor evitarlo.";
-			else {
-				domar_dragon(dragonmalo); //MEJORAR ESTOOOOOOOOOOOOOOO
-			}
-		}
+	cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon);
+	if (dragonmalo != nullptr) {
+		if (dragonmalo->get_dragonMaloDomable() == false)
+			throw "Este dragon es de los malos, mejor evitarlo.";
+		else
+			domar_dragon(dragonmalo); 
 	}
-	 if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon))
-			if (buendragon != nullptr && buendragon->get_domado() == false)
-				domar_dragon(buendragon);
+	cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon);
+	if (buendragon != nullptr && buendragon->get_domado() == false)
+		domar_dragon(buendragon);
+
+	else if (buendragon == nullptr && dragonmalo == nullptr)
+		throw new exception("elemento nulo");
 }
 //aca llamo a todas las funciones que consistan domar un dragon.en esta funcion verifico con dynamic cast que tipo de dragon es
 //(lo hice antes pero lo rechequeo). Al llamar al resto de las funciones en esta funcion, no es necesario hacer dynamic cast en el 
@@ -76,43 +77,48 @@ void cJinetes::interaccionDragonJinete(cDragon* dragon) {
 
 void cJinetes::domar_dragon(cDragon * D)
 {
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(D)) {
-		if (dragonmalo->get_dragonMaloDomable() == true) {
-			cDragonBueno* dragonreconvertido = new cDragonBueno(dragonmalo->get_colorD(), dragonmalo->get_tamanio(), dragonmalo->get_Dpuntosvida(), 500, dragonmalo->get_ataque());
-			delete dragonmalo;
-			dragonreconvertido->set_domado(true);
-			evaluar_carac_dragon(dragonreconvertido);
-			incorporarDragon(dragonreconvertido);
-			entrenarDragon(dragonreconvertido);
-		}
-		else throw new exception("No es posible domar a este dragon. Pertenece a los dragones malos duros de domar, mejor evitarlo."); // esto si el dragon MALO no es susceptible, dragonmalodomable == false
+	cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(D);
+	if (dragonmalo->get_dragonMaloDomable() == true) {
+		cDragonBueno* dragonreconvertido = new cDragonBueno(dragonmalo->get_colorD(), dragonmalo->get_tamanio(), dragonmalo->get_Dpuntosvida(), 500, dragonmalo->get_ataque());
+		delete dragonmalo;
+		dragonreconvertido->set_domado(true);
+		evaluar_carac_dragon(dragonreconvertido);
+		incorporarDragon(dragonreconvertido);
+		entrenarDragon(dragonreconvertido);
 	}
+	else 
+		throw new exception("No es posible domar a este dragon. Pertenece a los dragones malos duros de domar, mejor evitarlo."); // esto si el dragon MALO no es susceptible, dragonmalodomable == false
 
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(D)) {
-		if (buendragon != nullptr) {
-			buendragon->set_domado(true);
-			entrenarDragon(buendragon);
-			evaluar_carac_dragon(buendragon);
-			incorporarDragon(buendragon);
-		}
+	cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(D);
+	if (buendragon != nullptr) {
+		buendragon->set_domado(true);
+		entrenarDragon(buendragon);
+		evaluar_carac_dragon(buendragon);
+		incorporarDragon(buendragon);
 	}
+	
+	else if (buendragon == nullptr && dragonmalo == nullptr)
+		throw new exception("elemento nulo");
 }
 
 void cJinetes::entrenarDragon(cDragon* dragon)
 {
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon))
-		throw new exception("No es posible entrenar a este dragon. Pertenece a los dragones malos.");
+	cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon);
+	cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon);
 
-		else if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
-			if (buendragon != nullptr) {
-				if (buendragon->get_domado() == true) {
-					buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25); 
-					buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
-				}
-				else {
-					cout << "Este dragon es salvaje, debemos domarlo para poder entrenarlo!" << endl;
-				}
-			}
+	if (buendragon == nullptr && dragonmalo == nullptr)
+		throw new exception("elemento nulo");
+
+	else if(dragonmalo!=nullptr)
+		throw new exception("No es posible entrenar a este dragon. Pertenece a los dragones malos.");
+	
+	else //if (buendragon != nullptr)
+		if (buendragon->get_domado() == true) {
+			buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25);
+			buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
+		}
+		else {
+			cout << "Este dragon es salvaje, debemos domarlo para poder entrenarlo!" << endl;
 		}
 }
 

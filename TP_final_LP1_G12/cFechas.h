@@ -18,7 +18,7 @@ public:
 	cFechas(int dia, int mes, int anio); // por parametros
 	~cFechas();
 	string imprimir() const;
-	static int AniosEntreFechas(cFechas* inicio);
+	static int AniosEntreFechas(cFechas* nac);
 
 
 	//void setFechaHoy();

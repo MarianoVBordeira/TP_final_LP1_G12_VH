@@ -81,31 +81,31 @@ void cDragonBueno::elegirforma_ataque()
 }
 
 void cDragonBueno::AtacarDragonMalo(cDragon* dragon) {
-	this->seguirPeleandoD == true;
-	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
-		if (buendragon != nullptr)
-			throw new exception("Este dragon es de los buenos, mejor no atacarlo. Puede ser uno de nuestros aliados.");
-	}
+	dragon->set_seguirpeleandoD(true);
 
-	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
-		if (dragonmalo != nullptr) {
-			while (this->seguirPeleandoD == true && dragonmalo->get_seguirPeleandoD() == true) { // mientras los dos quieran pelear
-				this->elegirforma_ataque();
-				dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->ataque->get_Ddanio_por_ataque());             // PRIMER GOLPE (si o si uno le da si lo ataca)
-				dragonmalo->calcularVidaDragon();
+	cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon);
+	if (buendragon != nullptr)
+		throw new exception("Este dragon es de los buenos, mejor no atacarlo. Puede ser uno de nuestros aliados.");
+	
 
-				//el dragonmalo se defiende
+	cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon);
+	if (dragonmalo != nullptr) {
+		while (this->seguirPeleandoD == true && dragonmalo->get_seguirPeleandoD() == true) { // mientras los dos quieran pelear
+			this->elegirforma_ataque();
+			dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->ataque->get_Ddanio_por_ataque());             // PRIMER GOLPE (si o si uno le da si lo ataca)
+			dragonmalo->calcularVidaDragon();
 
-				dragonmalo->elegirforma_ataque(); // el dragon contragolpea su primer golpe
-				this->set_Dpuntosvida(this->puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
-				this->calcularVidaDragon();
-			}
+			//el dragonmalo se defiende
 
+			dragonmalo->elegirforma_ataque(); // el dragon contragolpea su primer golpe
+			this->set_Dpuntosvida(this->puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
+			this->calcularVidaDragon();
 		}
-		else
-			throw new exception("Error: Elemento Nulo");
+
 	}
-}
+	else if(buendragon==nullptr && dragonmalo==nullptr)
+		throw new exception("Error: Elemento Nulo");
+	}
 
 ostream& operator<<(ostream& out, cDragonBueno* dragon)
 {
