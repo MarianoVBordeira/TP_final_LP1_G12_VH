@@ -362,7 +362,7 @@ int main() {
 	vikingo4->atacarDragones(dragonmalo8);
 
 
-	vikingo5->atacarDragones(dragonbueno1); // atacando dragones que se han convertido en buenos.
+	vikingo5->atacarDragones(dragonbueno1); // atacando dragones que se han convertido en buenos
 	vikingo6->atacarDragones(dragonbueno3);
 	
 	estoico->echarJinete(jinete3);
