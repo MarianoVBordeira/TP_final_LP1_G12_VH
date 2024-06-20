@@ -61,7 +61,7 @@ void cMaestroJinetes::imprimirlistaEstudiantes() {
 	cout << "A continuacion se imprime la lista de jinetes estudiando del Maestro de Jinetes: " << endl; 
 	while (i < listaJinetes_entrenando.size())
 		cout << listaJinetes_entrenando[i]->get_nombre() << endl;
-
+	i++;
 }
 
 

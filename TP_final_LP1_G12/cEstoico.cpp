@@ -73,7 +73,8 @@ bool cEstoico::operator==(cDragon* dragon)
 }
 void cEstoico::imprimirlistaDragones()
 {
-	cout << "Los dragones resgistrados en la lista de estoico son: "  << endl;
+	cout << endl; 
+	cout << "Los dragones registrados en la lista de estoico son: "  << endl;
 	vector<cDragon*>::iterator it = this->listadragones.begin();
 	for (it; it < listadragones.end(); it++)
 		cout << "Nombre: " << (*it)->get_Dnombre() << endl;
@@ -121,12 +122,13 @@ vector<cVikingos*> cEstoico::get_listavikingos()
 	return this->listavikingos;
 }
 
-void cEstoico::imprimirlistaVikingos() const
+void cEstoico::imprimirlistaVikingos() 
 {
-	int i = 0;
-	while (i < this->listavikingos.size())
-		cout << this->listavikingos[i]; // sobrecarga << 
-	i++;
+	cout << "Los vikingos registrados en la lista de estoico son: " << endl;
+	vector<cVikingos*>::iterator it = this->listavikingos.begin();
+	for (it; it < listavikingos.end(); it++)
+		cout << "Nombre: " << (*it)->get_nombre() << endl;
+	cout << endl;
 }
 
 
@@ -156,12 +158,13 @@ void cEstoico::echarVikingo(cVikingos* v)
 
 
 //JINETE
-void cEstoico::imprimirlistaJinetes() const
+void cEstoico::imprimirlistaJinetes()
 {
-	int i = 0;
-	while (i < this->listajinetes.size())
-		cout << this->listajinetes[i]; // sobrecara << 
-	i++;
+	cout << "Los jinetes registrados en la lista de estoico son: " << endl;
+	vector<cJinetes*>::iterator it = this->listajinetes.begin();
+	for (it; it < listajinetes.end(); it++)
+		cout << "Nombre: " << (*it)->get_nombre() << endl;
+	cout << endl;
 }
 
 vector<cJinetes*> cEstoico::get_listajinetes()
@@ -175,23 +178,23 @@ void cEstoico::averiguar_duenios_dragones()
 		this->listajinetes[i]->imprimir_lista_dragonesacargo();
 	i++;
 }
+
+
+
 void cEstoico::agregarjinete(cJinetes* J)
 {
-	if (J == nullptr)
-		throw new exception("Error, Elemento Nulo");
-
-	int i = 0;
-	while (i < this->listajinetes.size())
-		if ((this->listajinetes[i] == J) == true) {
+	vector<cJinetes*>::iterator it = this->listajinetes.begin();
+	for (int i = 0; it < this->listajinetes.end(); it++) {
+		if ((*it) == J) {
 			throw new exception("Este Jinete ya se encuentra en la lista!!");
-			break;
 		}
 		else {
 			cout << "Se ha agregado a un jinete a la lista de estoico. Su nombre es: " << J->get_nombre() << endl;
 			this->listajinetes.push_back(J);
 		}
-	i++;
+	}
 }
+
 
 void cEstoico::echarJinete(cJinetes* J)
 {
@@ -260,15 +263,14 @@ void cEstoico::operator-(cPersona* per) {
 
 bool cEstoico::operator==(cPersona* per)
 {
-	int i = 0;
+	
 	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
 		if (jin != nullptr) {
-			for (i; i < this->listajinetes.size(); i++) {
-				if (this->listajinetes[i]->get_JApodo() == jin->get_JApodo() && this->listajinetes[i]->get_fechaNacimiento() == jin->get_fechaNacimiento())
+			for (int i = 0; i < this->listajinetes.size(); i++) {
+				if (this->listajinetes[i]->get_nombre() == jin->get_nombre() && this->listajinetes[i]->get_fechaNacimiento() == jin->get_fechaNacimiento())
 					return true;
 			}
-			if (i == this->listajinetes.size())
-				return false;
+			return false;
 		}
 		else
 			throw new exception("Error: Elemento Nulo");
@@ -276,15 +278,15 @@ bool cEstoico::operator==(cPersona* per)
 
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
 		if (vik != nullptr) {
-			for (i; i < this->listavikingos.size(); i++) {
+			for (int i = 0; i < this->listavikingos.size(); i++) {
 				if (this->listavikingos[i]->get_nombre() == vik->get_nombre() && this->listavikingos[i]->get_fechaNacimiento() == vik->get_fechaNacimiento())
 					return true;
 			}
-			if (i == this->listavikingos.size())
-				return false;
+			return false;
 		}
 		else
 			throw new exception("Error: Elemento Nulo");
 	}
+	return false;
 }
 

@@ -35,13 +35,13 @@ public:
 	vector <cVikingos*> get_listavikingos();
 	void agregarVikingo(cVikingos*);
 	void echarVikingo(cVikingos* v);
-	void imprimirlistaVikingos() const;
+	void imprimirlistaVikingos();
 
 	vector<cJinetes*> get_listajinetes();
 	void averiguar_duenios_dragones();
 	void agregarjinete(cJinetes* J);
 	void echarJinete(cJinetes* v);
-	void imprimirlistaJinetes() const;
+	void imprimirlistaJinetes();
 
 	void imprimirdragon(cDragon* D);
 

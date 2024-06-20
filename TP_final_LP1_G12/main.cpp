@@ -20,10 +20,10 @@ void sensarjinetes() {
 int main() {
 
 
-	cFormaAtaque* aire = new cFormaAtaque(Aire,25);
-	cFormaAtaque* fuego = new cFormaAtaque(Fuego,40);
-	cFormaAtaque* tierra = new cFormaAtaque(Tierra,20);
-	cFormaAtaque* cuerpoacuerpo = new cFormaAtaque(cuerpoAcuerpo,15);
+	cFormaAtaque* aire = new cFormaAtaque(Aire, 25);
+	cFormaAtaque* fuego = new cFormaAtaque(Fuego, 40);
+	cFormaAtaque* tierra = new cFormaAtaque(Tierra, 20);
+	cFormaAtaque* cuerpoacuerpo = new cFormaAtaque(cuerpoAcuerpo, 15);
 
 	cDragonBueno* dragonbueno1 = new cDragonBueno(grande, negro, 100, aire, 80);
 	cDragonBueno* dragonbueno2 = new cDragonBueno(mediano, violeta, 110, tierra, 75);
@@ -78,9 +78,9 @@ int main() {
 	// -------------------------------------------------------------------------------------
 	// ESTOICO
 	// -------------------------------------------------------------------------------------
-	
+
 	// AGREGACION DE DRAGONES POR PARTE DE ESTOICO
-	
+
 	try {
 		estoico->agregardragon(dragonbueno1);
 		estoico->imprimirdragon(dragonbueno1); //agrego esto en todos??
@@ -198,16 +198,28 @@ int main() {
 	}
 
 	estoico->imprimirlistaDragones();
-	
+
 
 	// AGREGACION DE JINETES POR PARTE DE ESTOICO
 	try {
 		estoico->agregarjinete(jinete1);
 	}
 	catch (exception* e) {
-		cout << e->what()<<endl;
+		cout << e->what() << endl;
 		delete e;
 	}
+	estoico->imprimirlistaJinetes();
+
+	/*
+	try {
+		estoico->agregarjinete(jinete1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	estoico->imprimirlistaJinetes();
+	/*
 	try {
 		estoico->agregarjinete(jinete2);
 	}
@@ -244,8 +256,8 @@ int main() {
 		delete e;
 	}
 	estoico->imprimirlistaJinetes();
-	estoico->averiguar_duenios_dragones();
-
+	// estoico->averiguar_duenios_dragones();
+	*/
 
 	//AGREGAR VIKINGOS-ESTOICO
 	try {
@@ -292,7 +304,7 @@ int main() {
 	}
 
 	estoico->imprimirlistaVikingos();
-
+}
 
 	// -------------------------------------------------------------------------------------
 	// MAESTROS
@@ -301,7 +313,7 @@ int main() {
 	//--------------------------------------------------------------------------------------
 	// MAESTRO JINETES : no lo hago con TODOS los jinetes porque algunos ya estan egresados.
 	//--------------------------------------------------------------------------------------]
-
+/*
 	try {
 		maestrojinetes->agregarEstudiante(jinete1);
 	}
@@ -330,7 +342,7 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	maestrojinetes->imprimirlistaEstudiantes();
+	//maestrojinetes->imprimirlistaEstudiantes();
 
 	try {
 		maestrojinetes->tomar_examen(jinete1); //creo que los 3 pasos se pueden resumir en una sola funcion pero no se
@@ -712,6 +724,34 @@ int main() {
 	delete fuego;
 	delete aire;
 }
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
 try {
