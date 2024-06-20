@@ -1,8 +1,8 @@
 #include "cFormaAtaque.h"
 
-cFormaAtaque::cFormaAtaque(FORMA_ATAQUE_DRAGON A) {
+cFormaAtaque::cFormaAtaque(FORMA_ATAQUE_DRAGON A, unsigned int D) {
 	this->ataque = A;
-	this->set_ataque(A);
+	this->danio_por_ataque = D;
 
 }
 cFormaAtaque::~cFormaAtaque() {
@@ -12,17 +12,16 @@ FORMA_ATAQUE_DRAGON cFormaAtaque::get_formaataque() const {
 	return this->ataque;
 }
 
-void cFormaAtaque::set_ataque(FORMA_ATAQUE_DRAGON A)
+unsigned int cFormaAtaque::set_ataque(FORMA_ATAQUE_DRAGON A)
 {
-	this->ataque = A;
-	if(A==Tierra)
-		this->danio_por_ataque = 20; 
+	if (A == Tierra)
+		return 20;
 	if (A == Fuego)
-		this->danio_por_ataque = 40;
+		return  40;
 	if (A == Aire)
-		this->danio_por_ataque = 25;
+		return  25;
 	if (A == cuerpoAcuerpo)
-		this->danio_por_ataque = 10;
+		return  10;
 }
 
 void cFormaAtaque::set_Ddanio_porataque(unsigned int danioataque)
@@ -30,7 +29,7 @@ void cFormaAtaque::set_Ddanio_porataque(unsigned int danioataque)
 	this->danio_por_ataque = danioataque;
 }
 
-unsigned int cFormaAtaque::get_Ddanio_por_ataque() const
+unsigned int cFormaAtaque::get_Ddanio_por_ataque() 
 {
 	return this->danio_por_ataque;
 }

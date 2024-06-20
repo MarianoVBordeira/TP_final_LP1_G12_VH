@@ -75,13 +75,6 @@ void cMaestroBocon::imprimirlistaEstudiantes() {
 		cout << listaVikingos_entrenando[i] << endl;
 }
 
-ostream& operator<<(ostream& out, cVikingos* vikingo)
-{
-	out << vikingo->To_string(); 
-	return out;
-}
-
-
 void cMaestroBocon::egresarEstudiante(cPersona* persona) {
 	if(cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)){
 		if (vikingo != nullptr) {

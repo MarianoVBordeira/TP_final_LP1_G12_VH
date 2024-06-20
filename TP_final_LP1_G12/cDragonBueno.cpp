@@ -1,11 +1,13 @@
 #include "cDragonBueno.h"
+#include "cDragonMALO.h"
+
 int cDragonBueno::cantidad_dragones_buenos = 0;
 
-cDragonBueno::cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, cFormaAtaque* A) : cDragon(nombreD, tamanioD, colorD, puntosvidaD, ataque, seguirPeleandoD)
+cDragonBueno::cDragonBueno(TamanioDragon tamanio, ColorDragon color, unsigned int vida, cFormaAtaque* A, unsigned int puntoshabilidad) : cDragon("Este dragon aun no ha sido domado. Domelo para nombrarlo",tamanio, color, vida, A, false)
 {
-	this->nombreD = "Este dragon aun no ha sido domado. Domelo para nombrarlo";
 	this->Dpuntoshabilidad = puntoshabilidad;
 	this->Domado = false;
+	this->ataque = A;
 	cantidad_dragones_buenos++;
 }
 
@@ -60,8 +62,14 @@ string cDragonBueno::To_string_dragon()
 	ss << "Tamanio del Dragon: " << this->tamanioD << endl;
 	ss << "Puntos de Vida del Dragon: " << this->puntosvidaD << endl;
 	ss << "Puntos de Habilidad del Dragon: " << this->Dpuntoshabilidad << endl;
-	ss << "¿Este dragon esta domado? " << this->Domado << endl;
-	ss << "Forma de Ataque del Dragon: " << this->ataque << endl;
+	ss << "¿Este dragon esta domado? ";
+	if (this->Domado == true)
+		ss << "Esta domado." << endl;
+	else
+		ss << "No esta domado. Domelo." << endl; 
+
+	ss << "Forma de Ataque del Dragon: " << this->get_ataque() << endl;
+	ss << "Danio por Ataque: " << this->get_ataque()->get_Ddanio_por_ataque() << endl;
 
 	ss << endl;
 

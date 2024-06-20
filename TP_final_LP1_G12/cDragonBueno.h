@@ -2,7 +2,7 @@
 #include <string>
 #include <iostream>
 #include "cDragon.h"
-#include "cDragonMALO.h"
+
 
 using namespace std;
 
@@ -16,7 +16,7 @@ private:
 
 public:
 
-	cDragonBueno(ColorDragon color, TamanioDragon tamanio, unsigned int vida, unsigned int puntoshabilidad, cFormaAtaque* A);
+	cDragonBueno(TamanioDragon tamanio, ColorDragon color,unsigned int vida, cFormaAtaque* A, unsigned int puntoshabilidad);
 	~cDragonBueno();
 
 	bool get_domado() const;

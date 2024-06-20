@@ -22,7 +22,7 @@ private:
 
 public:
 	static int cant_jinetes;
-	cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, string apodoJ, string caracteristicasJ);
+	cJinetes(string nomJ,  cFechas* fechaNacJ, unsigned int expJ, string apodoJ, string caracteristicasJ);
 	~cJinetes();
 	
 	string getCaracteristicas() const;
@@ -43,7 +43,7 @@ public:
 	void bajaJinete();
 
 	void retirarse();
-	friend ostream& operator<<(ostream& out, cJinetes& jinete);
+	friend ostream& operator<<(ostream& out, cJinetes* jinete);
 	string To_string();
 
 	void operator+(cDragonBueno* dragon); // no le hago dynamic  cast ya que esta la llamamos dentro de una funcion donde ya verificamos eso. 

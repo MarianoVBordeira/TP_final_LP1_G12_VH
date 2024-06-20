@@ -14,7 +14,6 @@ class cVikingos : public cPersona
 private:
 	string VPosicion;
 	unsigned int VCantAsesinatos;
-	unsigned int VDanioRecibido;
 	unsigned int Vvida;
 	unsigned int Vdanio_porataque;
 	bool seguirPeleandoV;
@@ -22,7 +21,7 @@ private:
 
 public:
 
-	cVikingos(string nomV, const cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV);
+	cVikingos(string nomV,  cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV);
 	~cVikingos();
 	static int get_cantvikingos();
 	string getPosicionV();
@@ -40,7 +39,7 @@ public:
 	void retirarse();
 	void bajaVikingo();
 
-	friend ostream& operator<<(ostream& out, cVikingos& vikingo);
+	friend ostream& operator<<(ostream& out, cVikingos* vikingo);
 	string To_string();
 
 	

@@ -1,7 +1,7 @@
 #include "cPersona.h"
 #define edadMax  80
 
-cPersona::cPersona(string nom, cFechas* fechaNac, resultado result, unsigned int exp, bool dead) {
+cPersona::cPersona(string nom,  cFechas* fechaNac, resultado result, unsigned int exp, bool dead) {
 	this->nombre = nom;
 	this->fechaNacimiento = fechaNac;
 	this->experiencia = exp;

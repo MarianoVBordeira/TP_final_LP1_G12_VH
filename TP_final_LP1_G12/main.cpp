@@ -2,13 +2,8 @@
 #include <string>
 #include <iostream>
 #include "cDragonMALO.h"
-#include "cVikingos.h"
-#include "cJinetes.h"
-#include "cDragonBueno.h"
 #include "cEstoico.h"
-#include "cMaestroBocon.h"
-#include "cMaestro.h"
-#include "cMaestroJinetes.h"
+
 
 using namespace std;
 
@@ -25,22 +20,22 @@ void sensarjinetes() {
 int main() {
 
 
-	cFormaAtaque* aire = new cFormaAtaque(Aire);
-	cFormaAtaque* fuego = new cFormaAtaque(Fuego);
-	cFormaAtaque* tierra = new cFormaAtaque(Tierra);
-	cFormaAtaque* cuerpoacuerpo = new cFormaAtaque(cuerpoAcuerpo);
+	cFormaAtaque* aire = new cFormaAtaque(Aire,25);
+	cFormaAtaque* fuego = new cFormaAtaque(Fuego,40);
+	cFormaAtaque* tierra = new cFormaAtaque(Tierra,20);
+	cFormaAtaque* cuerpoacuerpo = new cFormaAtaque(cuerpoAcuerpo,15);
 
-	cDragonBueno* dragonbueno1 = new cDragonBueno(negro, grande, 100, 80, aire);
-	cDragonBueno* dragonbueno2 = new cDragonBueno(violeta, mediano, 110, 75,tierra);
-	cDragonBueno* dragonbueno3 = new cDragonBueno(verde, chico, 100, 80, cuerpoacuerpo);
-	cDragonBueno* dragonbueno4 = new cDragonBueno(azul, gigante, 110, 75, fuego);
-	cDragonBueno* dragonbueno5 = new cDragonBueno(rojo, gigante, 100, 80, aire);
-	cDragonBueno* dragonbueno6 = new cDragonBueno(blanco, grande, 110, 75, fuego);
-	cDragonBueno* dragonbueno7 = new cDragonBueno(verde, mediano, 100, 80, cuerpoacuerpo);
-	cDragonBueno* dragonbueno8 = new cDragonBueno(azul, chico, 110, 75, tierra);
+	cDragonBueno* dragonbueno1 = new cDragonBueno(grande, negro, 100, aire, 80);
+	cDragonBueno* dragonbueno2 = new cDragonBueno(mediano, violeta, 110, tierra, 75);
+	cDragonBueno* dragonbueno3 = new cDragonBueno(chico, verde, 100, cuerpoacuerpo, 80);
+	cDragonBueno* dragonbueno4 = new cDragonBueno(gigante, azul, 110, fuego, 80);
+	cDragonBueno* dragonbueno5 = new cDragonBueno(gigante, rojo, 100, aire, 75);
+	cDragonBueno* dragonbueno6 = new cDragonBueno(grande, blanco, 110, fuego, 75);
+	cDragonBueno* dragonbueno7 = new cDragonBueno(mediano, negro, 100, cuerpoacuerpo, 65);
+	cDragonBueno* dragonbueno8 = new cDragonBueno(chico, azul, 110, tierra, 75);
 
 	cDragonMALO* dragonmalo1 = new cDragonMALO(violeta, grande, 110, fuego, true); // el true/false marca si es susceptible o no, es decir si puede convertirse de dragon malo a bueno. 
-	cDragonMALO* dragonmalo2 = new cDragonMALO(negro, mediano, 110, fuego, false);
+	cDragonMALO* dragonmalo2 = new cDragonMALO(azul, mediano, 110, fuego, false);
 	cDragonMALO* dragonmalo3 = new cDragonMALO(azul, chico, 110, fuego, true);
 	cDragonMALO* dragonmalo4 = new cDragonMALO(blanco, mediano, 110, fuego, false);
 	cDragonMALO* dragonmalo5 = new cDragonMALO(verde, gigante, 110, fuego, true);
@@ -199,14 +194,30 @@ int main() {
 	}
 
 	// AGREGACION DE JINETES POR PARTE DE ESTOICO
+	cout << jinete1;
+	cout << vikingo1;
+	cout << dragonbueno1;
 
+
+	//jinete1->interaccionDragonJinete(dragonbueno2);
+	cout << dragonbueno2;
+	cout << dragonmalo2;
+
+
+	estoico->imprimirlistaDragones();
+	getchar();
+
+	/*
 	try {
-		estoico->agregarjinete(jinete1);
+		(*estoico) + (jinete1);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
 		delete e;
 	}
+
+
+	
 	try {
 		estoico->agregarjinete(jinete2);
 	}
@@ -285,9 +296,9 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
+	*/
 
-	getchar();
-
+/*
 	estoico->imprimirlistaDragones();
 	getchar();
 
@@ -554,7 +565,7 @@ int main() {
 
 	estoico->dragones_totales_isla();
 
-
+*/
 
 	delete dragonbueno1;
 	delete dragonbueno2;

@@ -1,12 +1,12 @@
 #include "cJinetes.h"
+#include "cDragonMALO.h"
 int cJinetes::cant_jinetes = 0;
 
 
 
-cJinetes::cJinetes(string nomJ, const cFechas* fechaNacJ, unsigned int expJ, string apodoJ, string caracteristicasJ):cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia, muerto)
+cJinetes::cJinetes(string nomJ,  cFechas* fechaNacJ,unsigned int expJ, string apodoJ, string caracteristicasJ): cPersona(nomJ, fechaNacJ, noInscripto,expJ, false)
 {
 	this->JApodo = apodoJ;
-	this->experiencia = expJ;
 	this->JCaracteristicas = caracteristicasJ;
 	cant_jinetes++;
 	this->listadragones_acargo = vector<cDragon*>();
@@ -89,7 +89,7 @@ void cJinetes::domar_dragon(cDragon* D)
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(D)) {
 		if (dragonmalo != nullptr) {
 			if (dragonmalo->get_dragonMaloDomable() == true) {
-				cDragonBueno* dragonreconvertido = new cDragonBueno(dragonmalo->get_colorD(), dragonmalo->get_tamanio(), dragonmalo->get_Dpuntosvida(), 500, dragonmalo->get_ataque());
+				cDragonBueno* dragonreconvertido = new cDragonBueno(dragonmalo->get_tamanio(), dragonmalo->get_colorD(), dragonmalo->get_Dpuntosvida(), dragonmalo->get_ataque(), 500);
 				cout << "Se ha domado al dragon MALO con nombre: " << dragonmalo->get_Dnombre() << "." << " Ahora es un dragon BUENO. " << endl;
 				delete dragonmalo;
 				dragonreconvertido->set_domado(true);
@@ -219,9 +219,10 @@ void cJinetes::retirarse() {
 }
 
 
-ostream& operator<<(ostream& out, cJinetes& jinete)
+ostream& operator<<(ostream& out, cJinetes* jinete)
 {
-	out << jinete.To_string();
+	cout << endl;
+	out << jinete->To_string();
 	return out;
 }
 

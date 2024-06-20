@@ -1,10 +1,10 @@
 #include "cVikingos.h"
+#include "cDragonMALO.h"
 int cVikingos::cant_vikingos = 0;
 
-cVikingos::cVikingos(string nomV, const cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV) : cPersona(nombre, fechaNacimiento, resultadoteorico, experiencia, muerto) {
+cVikingos::cVikingos(string nomV,  cFechas* fechaNacV,  unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV) : cPersona(nomV, fechaNacV, noInscripto, expV, false) {
 	this->VPosicion = posicionV;
-	this->VCantAsesinatos = 0;
-	this->VDanioRecibido = 0; // lo seteamos en 0, seria ilogico tener daniuo recibido previo a una pelea. 
+	this->VCantAsesinatos = 0; 
 	this->Vdanio_porataque = danio_ataque;
 	this->Vvida = vidaV;
 	this->experiencia = expV;
@@ -132,6 +132,11 @@ void cVikingos::bajaVikingo() {
 	cant_vikingos--;
 }
 
-
+ostream& operator<<(ostream& out, cVikingos* vikingo)
+{
+	cout << endl; 
+	out << vikingo->To_string();
+	return out;
+}
 
 

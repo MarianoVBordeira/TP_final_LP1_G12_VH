@@ -3,6 +3,7 @@
 #include <vector>
 #include "cMaestro.h"
 #include "cVikingos.h"
+#include "cMaestroJinetes.h"
 
 class cMaestroBocon : public cMaestro
 {

@@ -3,6 +3,8 @@
 #include <iostream>
 #include "cVikingos.h"
 #include "cDragonBueno.h"
+#include "cMaestroBocon.h"
+#include "cDragonBueno.h"
 
 using namespace std;
 
@@ -23,7 +25,7 @@ public:
 
 	void agregardragon(cDragon* dragon);
 	void eliminardragon(cDragon* v);
-	void imprimirlistaDragones() const;
+	void imprimirlistaDragones();
 
 	static void dragones_totales_isla();  // me da el total de dragones en la isla sean buenos/malos, domados/nodomados
 
@@ -41,7 +43,8 @@ public:
 	void echarJinete(cJinetes* v);
 	void imprimirlistaJinetes() const;
 
-	
+	void imprimirdragon(cDragon* D);
+
 	void operator+(cPersona* per); // tanto para vikingo y jinete
 	// void operator+(cVikingos* V);
 	void operator+(cDragon* dragon);

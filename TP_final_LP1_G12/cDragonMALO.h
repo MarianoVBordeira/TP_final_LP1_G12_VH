@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <iostream>
-#include "cDragonBueno.h"
+#include "cDragon.h"
 
 using namespace std;
 
@@ -13,7 +13,7 @@ private:
 
 public:
 
-	cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* ataque, bool susceptible);
+	cDragonMALO(ColorDragon color , TamanioDragon tamanio, unsigned int vida, cFormaAtaque* ataque, bool susceptible);
 	~cDragonMALO();
 
 	static int get_cantDM();

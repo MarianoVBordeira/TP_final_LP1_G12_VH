@@ -15,13 +15,13 @@ class cPersona
 
 protected:
 	string nombre;
-	cFechas* fechaNacimiento;
+	 cFechas* fechaNacimiento;
 	resultado resultadoteorico;
 	unsigned int experiencia;
 	bool muerto;
 	
 public:
-	cPersona(string nom, cFechas* fechaNac, resultado result, unsigned int exp, bool dead);
+	cPersona(string nom,  cFechas* fechaNac, resultado result, unsigned int exp, bool dead);
 	~cPersona();
 	string get_nombre();
 	void set_nombre(string n);

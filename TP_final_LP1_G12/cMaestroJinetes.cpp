@@ -63,10 +63,8 @@ void cMaestroJinetes::imprimirlistaEstudiantes() {
 		cout << listaJinetes_entrenando[i]->get_nombre() << endl;
 
 }
-ostream& operator<<(ostream& os, cJinetes* jinete) {
-	os << jinete->To_string() << endl;
-	return os;
-}
+
+
 void cMaestroJinetes::egresarEstudiante(cPersona* persona) {
 	
 	if(cJinetes* jinete = dynamic_cast<cJinetes*>(persona)){

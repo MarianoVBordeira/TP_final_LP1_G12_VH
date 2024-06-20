@@ -1,8 +1,8 @@
 #include "cDragon.h"
 
-cDragon::cDragon(string nombreD, TamanioDragon T, ColorDragon C, unsigned int pVida, cFormaAtaque* at, bool seguir)
+cDragon::cDragon(string nom,TamanioDragon T, ColorDragon C, unsigned int pVida, cFormaAtaque* at, bool seguir)
 {
-	this->nombreD = nombreD; 
+	this->nombreD = "Este dragon aun no ha sido domado. Domelo para nombrarlo";
 	this->tamanioD = T;
 	this->colorD = C;
 	this->puntosvidaD = pVida;
