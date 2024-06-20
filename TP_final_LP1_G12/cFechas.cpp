@@ -25,6 +25,7 @@ cFechas::cFechas(int di, int ms, int an)
 
 	this->anio = an;
 	cout << "Se ha llamado al constructor del objeto Fecha para la fecha:";
+	cout << endl;
 	imprimir();
 }
 
@@ -36,17 +37,17 @@ cFechas::~cFechas()
 }
 
 
-string cFechas::imprimir() const
+void cFechas::imprimir() const
 {
-	// cout << dia << "/" << mes << "/" << anio << endl;
-
+	cout << this->dia << "/" << this->mes << "/" << this->anio << endl;
+/*
 	stringstream ss;
 	ss << "Dia: " << this->dia << endl;
 	ss << "Mes: " << this->mes << endl;
 	ss << "Anio: " << this->anio << endl;
 	ss << endl;
 
-	return ss.str();
+	return ss.str();*/
 }
 
 int cFechas::AniosEntreFechas(cFechas* nac)

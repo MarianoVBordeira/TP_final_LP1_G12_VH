@@ -72,27 +72,27 @@ void cVikingos::set_seguirPeleandoV(bool v) {
 
 void cVikingos::atacarDragones(cDragon* dragon) {
 
-	cDragonBueno * buendragon = dynamic_cast<cDragonBueno*>(dragon);
-
-	if (buendragon != nullptr)
-		throw new exception("Este dragon es de los buenos, mejor no atacarlo. ");
-
-	cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon);
-	
-	if (dragonmalo != nullptr) {
-		while (this->seguirPeleandoV == true && dragonmalo->get_seguirPeleandoD() == true) {
-			dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);             // PRIMER GOLPE (si o si uno le da si lo ataca)
-			dragonmalo->calcularVidaDragon();
-
-			//dragon malo se defiende
-
-			dragonmalo->elegirforma_ataque();                                                               // el dragon contragolpea su primer golpe
-			this->setVvida(this->Vvida - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
-			this->calcularVidaVikingo();
-		}
+	if (cDragonBueno* buendragon = dynamic_cast<cDragonBueno*>(dragon)) {
+		if (buendragon != nullptr)
+			throw new exception("Este dragon es de los buenos, mejor no atacarlo. ");
 	}
-	else if (buendragon == nullptr )
-		throw new exception("Error: Dragon Nulo.");
+
+	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
+		if (dragonmalo != nullptr) {
+			while (this->seguirPeleandoV == true && dragonmalo->get_seguirPeleandoD() == true) {
+				dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);             // PRIMER GOLPE (si o si uno le da si lo ataca)
+				dragonmalo->calcularVidaDragon();
+
+				//dragon malo se defiende
+
+				dragonmalo->elegirforma_ataque();                                                               // el dragon contragolpea su primer golpe
+				this->setVvida(this->Vvida - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
+				this->calcularVidaVikingo();
+			}
+		}
+		else
+			throw new exception("Error. Elemento Nulo");
+	}
 }
 
 

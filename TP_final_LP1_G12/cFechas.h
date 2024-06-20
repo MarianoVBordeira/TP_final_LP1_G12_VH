@@ -3,6 +3,7 @@
 #include <string>
 #include <iostream>
 #include <sstream>
+
 using namespace std;
 
 class cFechas
@@ -17,7 +18,7 @@ private:
 public:
 	cFechas(int dia, int mes, int anio); // por parametros
 	~cFechas();
-	string imprimir() const;
+	void imprimir() const;
 	static int AniosEntreFechas(cFechas* nac);
 
 

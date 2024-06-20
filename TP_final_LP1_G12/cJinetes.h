@@ -1,13 +1,11 @@
 #pragma once
 #include <string>
 #include <iostream>
-#include "cFechas.h"
-#include "cDragon.h"
 #include <vector>
 #include <string.h>
 #include <sstream>
+#include "cPersona.h"
 #include "cDragonBueno.h"
-#include "cDragonMALO.h"
 
 using namespace std;
 

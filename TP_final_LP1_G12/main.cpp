@@ -80,36 +80,213 @@ int main() {
 	cMaestroJinetes* maestrojinetes = new cMaestroJinetes();
 	cEstoico* estoico = new cEstoico();
 
-	estoico->agregardragon(dragonbueno1);
-	estoico->agregardragon(dragonbueno2);
-	estoico->agregardragon(dragonbueno3);
-	estoico->agregardragon(dragonbueno4);
-	estoico->agregardragon(dragonbueno5);
-	estoico->agregardragon(dragonbueno6);
-	estoico->agregardragon(dragonbueno7);
-	estoico->agregardragon(dragonbueno8);
-	estoico->agregardragon(dragonmalo1);
-	estoico->agregardragon(dragonmalo2);
-	estoico->agregardragon(dragonmalo3);
-	estoico->agregardragon(dragonmalo4);
-	estoico->agregardragon(dragonmalo5);
-	estoico->agregardragon(dragonmalo6);
-	estoico->agregardragon(dragonmalo7);
-	estoico->agregardragon(dragonmalo8);
 
-	estoico->agregarjinete(jinete1);
-	estoico->agregarjinete(jinete2);
-	estoico->agregarjinete(jinete3);
-	estoico->agregarjinete(jinete4);
-	estoico->agregarjinete(jinete5);
-	estoico->agregarjinete(jinete6);
+	// AGREGACION DE DRAGONES POR PARTE DE ESTOICO
 
-	estoico->agregarVikingo(vikingo1);
-	estoico->agregarVikingo(vikingo2);
-	estoico->agregarVikingo(vikingo3);
-	estoico->agregarVikingo(vikingo4);
-	estoico->agregarVikingo(vikingo5);
-	estoico->agregarVikingo(vikingo6);
+	try {
+		estoico->agregardragon(dragonbueno1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	try {
+		estoico->agregardragon(dragonbueno2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	try {
+		estoico->agregardragon(dragonbueno3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonbueno4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonbueno5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonbueno6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonbueno7);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonbueno8);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo7);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregardragon(dragonmalo8);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	// AGREGACION DE JINETES POR PARTE DE ESTOICO
+
+	try {
+		estoico->agregarjinete(jinete1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarjinete(jinete2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarjinete(jinete3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarjinete(jinete4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarjinete(jinete5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarjinete(jinete6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	
+	try {
+		estoico->agregarVikingo(vikingo1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarVikingo(vikingo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarVikingo(vikingo3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarVikingo(vikingo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarVikingo(vikingo5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->agregarVikingo(vikingo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	getchar();
 
 	estoico->imprimirlistaDragones();
 	getchar();
@@ -146,7 +323,7 @@ int main() {
 	maestrobocon->entrenarEstudiante(jinete1);
 	maestrobocon->entrenarEstudiante(jinete2);
 	maestrobocon->entrenarEstudiante(jinete3);
-//	maestrobocon->entrenarEstudiante(jinete4);  si por ahi el random salio que no aprobo o no asistio al examen no podrian entrenar y deberia tirar error. TRYCATCH
+	//maestrobocon->entrenarEstudiante(jinete4);  si por ahi el random salio que no aprobo o no asistio al examen no podrian entrenar y deberia tirar error. TRYCATCH
 
 	try {
 		maestrobocon->entrenarEstudiante(jinete4);

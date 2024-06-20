@@ -1,10 +1,7 @@
 #pragma once
 #include <string>
 #include <iostream>
-#include "cFormaAtaque.h"
-#include "cVikingos.h"
-#include "cFormaAtaque.h"
-#include "cDragon.h"
+#include "cDragonBueno.h"
 
 using namespace std;
 

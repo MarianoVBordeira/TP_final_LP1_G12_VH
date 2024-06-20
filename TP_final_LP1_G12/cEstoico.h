@@ -1,21 +1,23 @@
 #pragma once
-#pragma once
 #include <string>
 #include <iostream>
-#include "cJinetes.h"
 #include "cVikingos.h"
-#include "cDragon.h"
-
+#include "cDragonBueno.h"
 
 using namespace std;
+
 class cEstoico
 {
+
 private:
+
 	string nombre; 
 	vector <cJinetes*>listajinetes; // lista de jinetes en la isla
 	vector <cVikingos*>listavikingos; // lista de vikingos en la isla
 	vector <cDragon*> listadragones; // indistinto si son buenos o malos, lista de dragones GENERAL. 
+
 public:
+
 	cEstoico();
 	~cEstoico();
 
@@ -27,7 +29,6 @@ public:
 
 	void personaMuerta(cPersona* p);
 
-	
 
 	vector <cVikingos*> get_listavikingos();
 	void agregarVikingo(cVikingos*);
@@ -36,7 +37,7 @@ public:
 
 	vector<cJinetes*> get_listajinetes();
 	void averiguar_duenios_dragones();
-	void agregarjinete(cJinetes*);
+	void agregarjinete(cJinetes* J);
 	void echarJinete(cJinetes* v);
 	void imprimirlistaJinetes() const;
 
@@ -55,4 +56,3 @@ public:
 	// bool operator== (cVikingos* vikingo);
 	bool operator== (cDragon* dragon);
 };
-

@@ -1,7 +1,8 @@
 #pragma once
-#include "cVikingos.h"
+
 #include <vector>
 #include "cMaestro.h"
+#include "cVikingos.h"
 
 class cMaestroBocon : public cMaestro
 {

@@ -1,8 +1,6 @@
 #pragma once
 #include <string>
 #include <iostream>
-#include "cFormaAtaque.h"
-#include "cVikingos.h"
 #include "cDragon.h"
 #include "cDragonMALO.h"
 

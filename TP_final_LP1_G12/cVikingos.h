@@ -2,9 +2,7 @@
 #include <string>
 #include <iostream>
 #include <sstream>
-#include "cDragon.h"
-#include "cDragonBueno.h"
-#include "cPersona.h"
+#include "cJinetes.h"
 using namespace std;
 
 

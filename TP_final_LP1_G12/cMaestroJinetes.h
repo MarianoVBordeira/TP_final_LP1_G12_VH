@@ -1,7 +1,5 @@
 #pragma once
-#include "cJinetes.h"
 #include "cMaestro.h"
-#include "cJinetes.h"
 #include "cVikingos.h"
 
 class cMaestroJinetes : public cMaestro
