@@ -266,7 +266,4 @@ void cJinetes::eliminar_dragon(cDragonBueno* dragon) {
 		*this - dragon; 
 	}
 }
-void cJinetes::muertepersona()
-{
-	this->bajaJinete();
-}
+

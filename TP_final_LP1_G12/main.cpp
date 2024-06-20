@@ -75,11 +75,15 @@ int main() {
 	cMaestroJinetes* maestrojinetes = new cMaestroJinetes();
 	cEstoico* estoico = new cEstoico();
 
-
+	// -------------------------------------------------------------------------------------
+	// ESTOICO
+	// -------------------------------------------------------------------------------------
+	
 	// AGREGACION DE DRAGONES POR PARTE DE ESTOICO
-
+	
 	try {
 		estoico->agregardragon(dragonbueno1);
+		estoico->imprimirdragon(dragonbueno1); //agrego esto en todos??
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
@@ -193,34 +197,17 @@ int main() {
 		delete e;
 	}
 
+	estoico->imprimirlistaDragones();
+	
+
 	// AGREGACION DE JINETES POR PARTE DE ESTOICO
-	cout << jinete1;
-	cout << vikingo1;
-	cout << dragonbueno1; // DRAGONBUENO SIN NOPMBRE
-
-	cout << dragonmalo2;
-	cout << endl; 
-
-	estoico->imprimirlistaDragones(); 
-	// getchar();
-
-
-	jinete1->interaccionDragonJinete(dragonbueno2); // FUNCIONA
-	cout << dragonbueno2; // DRAGON BUENO CON NOMBRE
-	jinete1->imprimir_lista_dragonesacargo();
-
-
-	/*
 	try {
-		(*estoico) + (jinete1);
+		estoico->agregarjinete(jinete1);
 	}
 	catch (exception* e) {
-		cout << e->what() << endl;
+		cout << e->what()<<endl;
 		delete e;
 	}
-
-
-	
 	try {
 		estoico->agregarjinete(jinete2);
 	}
@@ -256,7 +243,11 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	
+	estoico->imprimirlistaJinetes();
+	estoico->averiguar_duenios_dragones();
+
+
+	//AGREGAR VIKINGOS-ESTOICO
 	try {
 		estoico->agregarVikingo(vikingo1);
 	}
@@ -299,7 +290,519 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	*/
+
+	estoico->imprimirlistaVikingos();
+
+
+	// -------------------------------------------------------------------------------------
+	// MAESTROS
+	//-------------------------------------------------------------------------------------
+	
+	//--------------------------------------------------------------------------------------
+	// MAESTRO JINETES : no lo hago con TODOS los jinetes porque algunos ya estan egresados.
+	//--------------------------------------------------------------------------------------]
+
+	try {
+		maestrojinetes->agregarEstudiante(jinete1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->agregarEstudiante(jinete6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->agregarEstudiante(vikingo3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->agregarEstudiante(jinete4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	maestrojinetes->imprimirlistaEstudiantes();
+
+	try {
+		maestrojinetes->tomar_examen(jinete1); //creo que los 3 pasos se pueden resumir en una sola funcion pero no se
+		maestrojinetes->entrenarEstudiante(jinete1);
+		maestrojinetes->egresarEstudiante(jinete1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->tomar_examen(jinete6);
+		maestrojinetes->entrenarEstudiante(jinete6);
+		maestrojinetes->egresarEstudiante(jinete6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->tomar_examen(vikingo2); 
+		maestrojinetes->entrenarEstudiante(vikingo2);
+		maestrojinetes->egresarEstudiante(vikingo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->tomar_examen(jinete4);
+		maestrojinetes->entrenarEstudiante(jinete4);
+		maestrojinetes->egresarEstudiante(jinete4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	maestrojinetes->echarEstudiante(jinete3); //esto me parece que no deberia ser asi pero no se donde mas usar esta funcion
+	maestrojinetes->imprimirlistaEstudiantes();
+
+	// -------------------------------------------------------------------------------------
+	// MESTRO BOCON: no lo hago con TODOS los vikingos porque algunos ya estan egresados.
+	//--------------------------------------------------------------------------------------
+	try {
+		maestrobocon->agregarEstudiante(vikingo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->agregarEstudiante(vikingo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->agregarEstudiante(vikingo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->agregarEstudiante(jinete5); //para que salte alguna excepcion
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	maestrobocon->imprimirlistaEstudiantes();
+
+	try {
+	
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	try {
+		maestrobocon->tomar_examen(vikingo2); //creo que los 3 pasos se pueden resumir en una sola funcion pero no se
+		maestrojinetes->entrenarEstudiante(vikingo2);
+		maestrojinetes->egresarEstudiante(vikingo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->tomar_examen(vikingo4); 
+		maestrojinetes->entrenarEstudiante(vikingo4);
+		maestrojinetes->egresarEstudiante(vikingo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->tomar_examen(vikingo6);
+		maestrojinetes->entrenarEstudiante(vikingo6);
+		maestrojinetes->egresarEstudiante(vikingo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->tomar_examen(jinete5);
+		maestrobocon->entrenarEstudiante(jinete5);
+		maestrobocon->egresarEstudiante(jinete5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	maestrobocon->echarEstudiante(vikingo2); //esto me parece que no deberia ser asi pero no se donde mas usar esta funcion
+	maestrobocon->imprimirlistaEstudiantes();
+
+	//--------------------------------------------------------------------------------------
+	//JINETE
+	//--------------------------------------------------------------------------------------
+
+	try {
+		jinete1->interaccionDragonJinete(dragonbueno1);
+		jinete1->interaccionDragonJinete(dragonbueno3); //no se si puedo hacer esto
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	try {
+		jinete2->interaccionDragonJinete(dragonbueno5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete3->interaccionDragonJinete(dragonbueno8);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete4->interaccionDragonJinete(dragonmalo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete5->interaccionDragonJinete(dragonmalo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete6->interaccionDragonJinete(dragonmalo3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	cout << jinete1;
+	jinete1->imprimir_lista_dragonesacargo();
+	cout << jinete2;
+	jinete2->imprimir_lista_dragonesacargo();
+	cout << jinete3;
+	jinete3->imprimir_lista_dragonesacargo();
+	cout << jinete4;
+	jinete4->imprimir_lista_dragonesacargo();
+	cout << jinete5;
+	jinete5->imprimir_lista_dragonesacargo();
+	cout << jinete6;
+	jinete6->imprimir_lista_dragonesacargo();
+
+	// -------------------------------------------------------------------------------------
+	//PELEAS DRAGON-DRAGON
+	// -------------------------------------------------------------------------------------
+
+	try {
+		dragonbueno1->AtacarDragonMalo(dragonbueno4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		dragonbueno3->AtacarDragonMalo(dragonmalo3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		dragonbueno2->AtacarDragonMalo(dragonmalo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		dragonbueno5->AtacarDragonMalo(dragonmalo8);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		dragonbueno8->AtacarDragonMalo(dragonmalo5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		dragonbueno6->AtacarDragonMalo(dragonmalo7);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	
+	// -------------------------------------------------------------------------------------
+	//PELEAS VIKINGO-DRAGON 
+	// -------------------------------------------------------------------------------------
+
+	try {
+		vikingo1->atacarDragones(dragonbueno1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo2->atacarDragones(dragonbueno5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo3->atacarDragones(dragonbueno3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo4->atacarDragones(dragonmalo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo5->atacarDragones(dragonmalo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo6->atacarDragones(dragonmalo8);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	// -------------------------------------------------------------------------------------
+
+	//pruebo eliminar de las listas ESTOICO
+	cout << "dragones eliminados: " << endl; //no se si se puede hacer esto en el main
+	estoico->eliminardragon(dragonbueno1);
+	cout << dragonbueno1;
+	estoico->eliminardragon(dragonbueno4);
+	cout << dragonbueno4;
+	estoico->eliminardragon(dragonmalo3);
+	cout << dragonmalo3;
+	estoico->eliminardragon(dragonmalo6);
+	cout << dragonmalo6;
+	cout << endl;
+	estoico->imprimirlistaDragones();
+
+	cout << "jinetes eliminados: " << endl;
+	try {
+		estoico->personaMuerta(jinete1);
+     //	estoico->personaMuerta(jinete2);
+     // estoico->personaMuerta(jinete4);
+
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	estoico->echarJinete(jinete3);
+	cout << jinete3;
+	estoico->echarJinete(jinete6);
+	cout << jinete6;
+	cout << endl;
+	estoico->imprimirlistaJinetes();
+	
+	
+	try {
+		estoico->personaMuerta(vikingo1);
+      //	estoico->personaMuerta(vikingo6);
+
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	estoico->echarVikingo(vikingo4);
+	cout << vikingo4;
+	estoico->echarVikingo(vikingo2);
+	cout << vikingo2;
+	cout << endl;
+	estoico->imprimirlistaVikingos();
+
+
+
+
+	delete estoico;
+	delete maestrojinetes;
+	delete maestrobocon;
+	delete jinete6;
+	delete jinete5;
+	delete jinete4;
+	delete jinete3;
+	delete jinete2;
+	delete jinete1;
+	delete vikingo6;
+	delete vikingo5;
+	delete vikingo4;
+	delete vikingo3;
+	delete vikingo2;
+	delete vikingo1;
+	delete Nac12;
+	delete Nac11;
+	delete Nac10;
+	delete Nac9;
+	delete Nac8;
+	delete Nac7;
+	delete Nac6;
+	delete Nac5;
+	delete Nac4;
+	delete Nac3;
+	delete Nac2;
+	delete Nac1;
+	delete dragonmalo8;
+	delete dragonmalo7;
+	delete dragonmalo6;
+	delete dragonmalo5;
+	delete dragonmalo4;
+	delete dragonmalo3;
+	delete dragonmalo2;
+	delete dragonmalo1;
+	delete dragonbueno8;
+	delete dragonbueno7;
+	delete dragonbueno6;
+	delete dragonbueno5;
+	delete dragonbueno4;
+	delete dragonbueno3;
+	delete dragonbueno2;
+	delete dragonbueno1;
+	delete cuerpoacuerpo;
+	delete tierra;
+	delete fuego;
+	delete aire;
+}
+
+/*
+try {
+	(*estoico) + (jinete1);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+
+
+
+try {
+	estoico->agregarjinete(jinete2);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarjinete(jinete3);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarjinete(jinete4);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarjinete(jinete5);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarjinete(jinete6);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+
+try {
+	estoico->agregarVikingo(vikingo1);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarVikingo(vikingo2);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarVikingo(vikingo3);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarVikingo(vikingo4);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarVikingo(vikingo5);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+try {
+	estoico->agregarVikingo(vikingo6);
+}
+catch (exception* e) {
+	cout << e->what() << endl;
+	delete e;
+}
+*/
 
 /*
 	estoico->imprimirlistaDragones();
@@ -312,12 +815,12 @@ int main() {
 	getchar();
 
 	// TANTO VIKINGOS COMO JINETES COMIENZAN CON SU RESULTADO_ENTRENAMIENTO EN noinscripto.PARA PODER ENTRENAR TANTO VIKINGOS / JINETES DEBEN PRIMERO "estar inscriptos" EN LA ACADEMIA.
-	// una vez agregados a las listas, rendiran su examen teOrico que les seteara su resultado segun un random. SOLO PODRAN ENTRENAR FISICAMENTE QUIENES (por supuesto se encuentren en la lista de estudiantes) y se hayan desempeñado de manera correcta en el examen teorico previo. 
-	// de igual manera si el resultado es noasistio o desaprobado podran volver a rendir el examen. EL MAESTRO LES TOMA NUEVAMENTE EL EXAMEN Y OTRA VE SE RECURRE AL RANDOM. 
-	// NO SE CAMBIA LA NOTA CON UN SETTER, NO HAY SOBORNO. 
-	// SOLO GANARAN PUNTOS DE EXPERIENCIA AQUELLOS VIKINGOS/JINETES QUE ENTRENEN FISICAMENTE, posterior al examen teorico. 
+	// una vez agregados a las listas, rendiran su examen teOrico que les seteara su resultado segun un random. SOLO PODRAN ENTRENAR FISICAMENTE QUIENES (por supuesto se encuentren en la lista de estudiantes) y se hayan desempeñado de manera correcta en el examen teorico previo.
+	// de igual manera si el resultado es noasistio o desaprobado podran volver a rendir el examen. EL MAESTRO LES TOMA NUEVAMENTE EL EXAMEN Y OTRA VE SE RECURRE AL RANDOM.
+	// NO SE CAMBIA LA NOTA CON UN SETTER, NO HAY SOBORNO.
+	// SOLO GANARAN PUNTOS DE EXPERIENCIA AQUELLOS VIKINGOS/JINETES QUE ENTRENEN FISICAMENTE, posterior al examen teorico.
 
-	
+
 
 	// para VIKINGOS
 	maestrobocon->agregarEstudiante(vikingo1);
@@ -365,7 +868,7 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	
+
 	try {
 		maestrobocon->agregarEstudiante(jinete3);
 	}
@@ -407,7 +910,7 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	
+
 	try {
 		maestrojinetes->agregarEstudiante(vikingo3);
 	}
@@ -423,7 +926,7 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	
+
 	// estos no los deberia agregar, ya que son vikingos. TRYCATCH
 
 	maestrobocon->imprimirlistaEstudiantes();
@@ -432,7 +935,7 @@ int main() {
 	maestrojinetes->imprimirlistaEstudiantes();
 	getchar();
 
-	
+
 	maestrojinetes->echarEstudiante(jinete2);
 	maestrojinetes->echarEstudiante(jinete5);
 
@@ -458,7 +961,7 @@ int main() {
 	jinete3->domar_dragon(dragonbueno3);
 	jinete3->domar_dragon(dragonbueno6);
 	jinete3->domar_dragon(dragonbueno1);
-	
+
 	jinete1->entrenarDragon(dragonbueno1);
 	jinete1->entrenarDragon(dragonbueno8);
 	jinete1->entrenarDragon(dragonbueno4);
@@ -517,7 +1020,7 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	
+
 	try {
 		jinete6->entrenarDragon(dragonmalo2); // trycatch
 	}
@@ -535,16 +1038,16 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
-	
 
-	
-	// no ataco a los impares, ya que al domarlos se convierte en dragones buenos. 
+
+
+	// no ataco a los impares, ya que al domarlos se convierte en dragones buenos.
 	dragonbueno7->AtacarDragonMalo(dragonbueno2);
 	dragonbueno5->AtacarDragonMalo(dragonbueno4);
 	dragonbueno3->AtacarDragonMalo(dragonbueno6);
 	dragonbueno1->AtacarDragonMalo(dragonbueno8);
 
-	dragonbueno4->AtacarDragonMalo(dragonmalo5);  // atacando dragones que se han convertido en buenos. 
+	dragonbueno4->AtacarDragonMalo(dragonmalo5);  // atacando dragones que se han convertido en buenos.
 	dragonbueno5->AtacarDragonMalo(dragonmalo7);
 
 	vikingo1->atacarDragones(dragonbueno2);
@@ -555,7 +1058,7 @@ int main() {
 
 	vikingo5->atacarDragones(dragonbueno1); // atacando dragones que se han convertido en buenos
 	vikingo6->atacarDragones(dragonbueno3);
-	
+
 	estoico->echarJinete(jinete3);
 	estoico->echarJinete(jinete1);
 	estoico->echarVikingo(vikingo4);
@@ -569,52 +1072,3 @@ int main() {
 	estoico->dragones_totales_isla();
 
 */
-
-	delete dragonbueno1;
-	delete dragonbueno2;
-	delete dragonbueno3;
-	delete dragonbueno4;
-	delete dragonbueno5;
-	delete dragonbueno6;
-	delete dragonbueno7;
-	delete dragonbueno8;
-	delete dragonmalo1;
-	delete dragonmalo2;
-	delete dragonmalo3;
-	delete dragonmalo4;
-	delete dragonmalo5;
-	delete dragonmalo6;
-	delete dragonmalo7;
-	delete dragonmalo8;
-	delete maestrojinetes;
-	delete maestrobocon;
-	delete estoico;
-	delete jinete6;
-	delete jinete5;
-	delete jinete4;
-	delete jinete3;
-	delete jinete2;
-	delete jinete1;
-	delete Nac12;
-	delete Nac11;
-	delete Nac10;
-	delete Nac9;
-	delete Nac8;
-	delete Nac7;
-	delete Nac6;
-	delete Nac5;
-	delete Nac4;
-	delete Nac3;
-	delete Nac2;
-	delete Nac1;
-	delete vikingo6;
-	delete vikingo5;
-	delete vikingo4;
-	delete vikingo3;
-	delete vikingo2;
-	delete vikingo1;
-	delete cuerpoacuerpo;
-	delete tierra;
-	delete fuego;
-	delete aire;
-}

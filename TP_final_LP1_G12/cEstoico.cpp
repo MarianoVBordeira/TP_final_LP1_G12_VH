@@ -89,8 +89,6 @@ void cEstoico::imprimirdragon(cDragon* D)
 }
 
 
-
-
 void cEstoico::personaMuerta(cPersona* p) {
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(p)) {
 		if (vik != nullptr) {
@@ -114,8 +112,6 @@ void cEstoico::personaMuerta(cPersona* p) {
 			throw new exception("Error: Elemento Nulo");
 	}
 }
-
-
 
 
 //VIKINGOS
