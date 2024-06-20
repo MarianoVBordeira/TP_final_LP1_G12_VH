@@ -33,7 +33,7 @@ public:
 
 	void setCaracteristicas(string Jcaracteristicas);
 
-	void imprimir_lista_dragonesacargo() const;
+	void imprimir_lista_dragonesacargo();
 
 	void interaccionDragonJinete(cDragon* dragon);
 	void incorporarDragon(cDragonBueno* dragon); // en todos estos metodos hay dinamyc cast 

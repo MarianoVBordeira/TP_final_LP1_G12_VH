@@ -196,16 +196,19 @@ int main() {
 	// AGREGACION DE JINETES POR PARTE DE ESTOICO
 	cout << jinete1;
 	cout << vikingo1;
-	cout << dragonbueno1;
+	cout << dragonbueno1; // DRAGONBUENO SIN NOPMBRE
 
-
-	//jinete1->interaccionDragonJinete(dragonbueno2);
-	cout << dragonbueno2;
 	cout << dragonmalo2;
+	cout << endl; 
+
+	estoico->imprimirlistaDragones(); 
+	// getchar();
 
 
-	estoico->imprimirlistaDragones();
-	getchar();
+	jinete1->interaccionDragonJinete(dragonbueno2); // FUNCIONA
+	cout << dragonbueno2; // DRAGON BUENO CON NOMBRE
+	jinete1->imprimir_lista_dragonesacargo();
+
 
 	/*
 	try {

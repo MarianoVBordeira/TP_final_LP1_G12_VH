@@ -73,11 +73,11 @@ bool cEstoico::operator==(cDragon* dragon)
 }
 void cEstoico::imprimirlistaDragones()
 {
+	cout << "Los dragones resgistrados en la lista de estoico son: "  << endl;
 	vector<cDragon*>::iterator it = this->listadragones.begin();
-	for (it; it < this->listadragones.end(); it++)
-		this->imprimirdragon((*it));
-	if (it == this->listadragones.end())
-		cout << endl << "Llego al final" << endl;
+	for (it; it < listadragones.end(); it++)
+		cout << "Nombre: " << (*it)->get_Dnombre() << endl;
+	cout << endl; 
 }
 
 void cEstoico::imprimirdragon(cDragon* D)
