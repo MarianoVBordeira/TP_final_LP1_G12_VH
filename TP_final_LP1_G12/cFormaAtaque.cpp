@@ -8,7 +8,7 @@ cFormaAtaque::cFormaAtaque(FORMA_ATAQUE_DRAGON A, unsigned int D) {
 cFormaAtaque::~cFormaAtaque() {
 
 }
-FORMA_ATAQUE_DRAGON cFormaAtaque::get_formaataque() const {
+FORMA_ATAQUE_DRAGON cFormaAtaque::get_formaataque() {
 	return this->ataque;
 }
 

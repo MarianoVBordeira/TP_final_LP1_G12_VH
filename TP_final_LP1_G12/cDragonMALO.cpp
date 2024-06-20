@@ -39,10 +39,45 @@ string cDragonMALO::To_string_dragon()
 	stringstream ss;
 	ss << "Informacion acerca del dragon MALO: " << endl;
 	ss << "Nombre del Dragon: " << this->nombreD << endl;
-	ss << "Color del Dragon:" << this->colorD << endl;
-	ss << "Tamanio del Dragon: " << this->tamanioD << endl;
+	
+	ss << "Color del Dragon: ";
+	if (this->colorD == 0)
+		ss << "Verde." << endl;
+	if (this->colorD == 1)
+		ss << "Azul." << endl;
+	if (this->colorD == 2)
+		ss << "Violeta." << endl;
+	if (this->colorD == 3)
+		ss << "Rojo." << endl;
+	if (this->colorD == 4)
+		ss << "Negro." << endl;
+	if (this->colorD == 5)
+		ss << "Blanco." << endl;
+
+
+	ss << "Tamanio del Dragon: ";
+	if (this->tamanioD == 0)
+		ss << "Chico." << endl;
+	if (this->tamanioD == 1)
+		ss << "Mediano." << endl;
+	if (this->tamanioD == 2)
+		ss << "Grande." << endl;
+	if (this->tamanioD == 3)
+		ss << "GIgante." << endl;
+
 	ss << "Puntos de Vida del Dragon: " << this->puntosvidaD << endl;
-	ss << "Forma de Ataque del Dragon: " << this->ataque << endl;
+
+	ss << "Forma de Ataque del Dragon: ";
+	if (this->ataque->get_formaataque() == 0)
+		ss << "Por Tierra." << endl;
+	if (this->ataque->get_formaataque() == 1)
+		ss << "Por Aire." << endl;
+	if (this->ataque->get_formaataque() == 2)
+		ss << "Utilizando Fuego." << endl;
+	if (this->ataque->get_formaataque() == 3)
+		ss << "Cuerpo a Cuerpo." << endl;
+
+	ss << "Danio de ataque: " << this->ataque->get_Ddanio_por_ataque() << endl; 
 
 	ss << "Es un dragon malo susceptible?";
 	if (this->dragonMaloDomable == true)

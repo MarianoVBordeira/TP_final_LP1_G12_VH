@@ -39,8 +39,8 @@ public:
 	TamanioDragon get_tamanio() const;
 	ColorDragon get_colorD() const;
 	unsigned int get_Dpuntosvida() const;
-	cFormaAtaque* get_ataque() const;
-	unsigned int get_Ddanio_porataque() const;
+	cFormaAtaque* get_ataque();
+	unsigned int get_Ddanio_porataque();
 	void set_Dpuntosvida(unsigned int vida);
 	void set_seguirpeleandoD(bool G);
 	void Alta_Nombre(string N); // es el setnombre  

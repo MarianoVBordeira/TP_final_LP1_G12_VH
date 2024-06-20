@@ -19,7 +19,7 @@ unsigned int cDragon::get_Dpuntosvida() const
 	return this->puntosvidaD;
 }
 
-cFormaAtaque* cDragon::get_ataque() const
+cFormaAtaque* cDragon::get_ataque()
 {
 	return this->ataque;
 }
@@ -39,7 +39,7 @@ ColorDragon cDragon::get_colorD() const
 	return this->colorD;
 }
 
-unsigned int cDragon::get_Ddanio_porataque() const
+unsigned int cDragon::get_Ddanio_porataque()
 {
 	return this->get_ataque()->get_Ddanio_por_ataque();
 }
