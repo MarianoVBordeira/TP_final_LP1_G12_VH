@@ -79,7 +79,7 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
 		if (dragonmalo != nullptr) {
-			while (this->seguirPeleandoV == true && dragonmalo->get_seguirPeleandoD() == true) {
+			if (this->seguirPeleandoV == true && dragonmalo->get_seguirPeleandoD() == true) {
 				dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->Vdanio_porataque);             // PRIMER GOLPE (si o si uno le da si lo ataca)
 				dragonmalo->calcularVidaDragon();
 
@@ -89,6 +89,8 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 				this->setVvida(this->Vvida - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
 				this->calcularVidaVikingo();
 			}
+			else
+				return;
 		}
 		else
 			throw new exception("Error. Elemento Nulo");

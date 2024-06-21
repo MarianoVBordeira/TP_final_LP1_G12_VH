@@ -134,7 +134,7 @@ void cDragonBueno::AtacarDragonMalo(cDragon* dragon) {
 
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
 		if (dragonmalo != nullptr) {
-			while (this->seguirPeleandoD == true && dragonmalo->get_seguirPeleandoD() == true) { // mientras los dos quieran pelear
+			if (this->seguirPeleandoD == true && dragonmalo->get_seguirPeleandoD() == true) { // mientras los dos quieran pelear
 				this->elegirforma_ataque();
 				dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->ataque->get_Ddanio_por_ataque());             // PRIMER GOLPE (si o si uno le da si lo ataca)
 				dragonmalo->calcularVidaDragon();
@@ -145,7 +145,8 @@ void cDragonBueno::AtacarDragonMalo(cDragon* dragon) {
 				this->set_Dpuntosvida(this->puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque());
 				this->calcularVidaDragon();
 			}
-
+			else
+				return;
 		}
 		else
 			throw new exception("Error: Elemento Nulo");

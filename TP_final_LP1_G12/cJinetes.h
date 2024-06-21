@@ -6,6 +6,7 @@
 #include <sstream>
 #include "cPersona.h"
 #include "cDragonBueno.h"
+#include "cDragonMALO.h"
 
 using namespace std;
 
@@ -38,7 +39,8 @@ public:
 	void interaccionDragonJinete(cDragon* dragon);
 	void incorporarDragon(cDragonBueno* dragon); // en todos estos metodos hay dinamyc cast 
 	void evaluar_carac_dragon(cDragonBueno* dragon);
-	void domar_dragon(cDragon* D);
+	void domar_dragonBueno(cDragonBueno* D);
+	void domar_dragonMalo(cDragonMALO* D);
 	void entrenarDragon(cDragon* dragon);
 	void bajaJinete();
 
