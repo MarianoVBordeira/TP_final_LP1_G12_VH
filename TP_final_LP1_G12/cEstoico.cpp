@@ -143,6 +143,7 @@ void cEstoico::imprimirlistaDragones()
 {
 	cout << endl; 
 	cout << "Los dragones registrados en la lista de estoico son: "  << endl;
+	cout << endl;
 	vector<cDragon*>::iterator it = this->listadragones.begin();
 	for (it; it < listadragones.end(); it++)
 		cout << "Nombre: " << (*it)->get_Dnombre() << endl;
@@ -237,9 +238,9 @@ vector<cJinetes*> cEstoico::get_listajinetes()
 void cEstoico::averiguar_duenios_dragones()
 {
 	int i = 0;
-	while (i < listajinetes.size())
+	for (i; i < this->listajinetes.size(); i++) {
 		this->listajinetes[i]->imprimir_lista_dragonesacargo();
-	i++;
+	}
 }
 
 

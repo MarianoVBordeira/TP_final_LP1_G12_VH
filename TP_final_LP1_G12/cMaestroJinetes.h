@@ -18,7 +18,7 @@ public:
 
 	void echarEstudiante(cPersona* persona);
 	void operator-(cJinetes* jinete);
-	bool operator==(cJinetes* jinete);
+	bool operator==(cPersona* per);
 	void imprimirlistaEstudiantes();
 	friend ostream& operator<<(ostream& os, cJinetes* jinete);
 	

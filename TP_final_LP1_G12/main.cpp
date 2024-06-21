@@ -19,6 +19,7 @@ void sensarjinetes() {
 
 int main() {
 
+	srand(time(NULL));
 
 	cFormaAtaque* aire = new cFormaAtaque(Aire, 25);
 	cFormaAtaque* fuego = new cFormaAtaque(Fuego, 40);
@@ -75,11 +76,18 @@ int main() {
 	cMaestroJinetes* maestrojinetes = new cMaestroJinetes();
 	cEstoico* estoico = new cEstoico();
 
+	system("pause");
+	system("cls");
+
 	// -------------------------------------------------------------------------------------
 	// ESTOICO
 	// -------------------------------------------------------------------------------------
 
 	////////////////////////////////// AGREGACION DE DRAGONES POR PARTE DE ESTOICO //////////////////////////////////////////////////////////////////////////////////////////
+
+	cout << endl;
+	cout << "A continuacion Estoico agregara a su lista los dragones SALVAJES (por ahora) presentes en la isla." << endl;
+	cout << endl;
 
 	try {
 		estoico->agregardragon(dragonbueno1);
@@ -196,12 +204,18 @@ int main() {
 		delete e;
 	}
 
+
 	estoico->imprimirlistaDragones();
 
 	system("pause");
 	system("cls");
 
 	//////////////////////////////// SE MUESTRA EN PANTALLA LA INFORMACION DE LOS DRAGONES SIN DOMAR PARA LUEGO COMPARAR UNA VEZ DOMADOS ///////////////////////////
+
+	cout << endl;
+	cout << "A continuacion se mostrara la informacion de cada uno de los dragones (SALVAJES AUN)." << endl;
+	cout << endl;
+
 	cout << dragonbueno1;
 	cout << dragonbueno2;
 	cout << dragonbueno3;
@@ -231,6 +245,10 @@ int main() {
 
 	//////////////////////////////// SE MUESTRA EN PANTALLA LA INFORMACION DE LOS JINETES Y VIKINGOS ///////////////////////////
 
+	cout << endl;
+	cout << "A continuacion se mostrara la informacion de cada uno de los jinetes." << endl;
+	cout << endl;
+
 	cout << jinete1;
 	cout << jinete2;
 	cout << jinete3;
@@ -240,6 +258,10 @@ int main() {
 
 	system("pause");
 	system("cls");
+
+	cout << endl;
+	cout << "A continuacion se mostrara la informacion de cada uno de los vikingos." << endl;
+	cout << endl;
 
 	cout << vikingo1;
 	cout << vikingo2;
@@ -479,8 +501,11 @@ int main() {
 
 
 	cout << "A continuacion se tomaron examenes teoricos a los estudiantes, previo al entrenamiento  fisico. " << endl;
-	cout << "ES EXCLUYENTE LA APROBACION." << endl; 
-	cout << endl; 
+	cout << "ES EXCLUYENTE LA APROBACION." << endl;
+	cout << endl;
+
+	cout << "Resultados de los jinetes: " << endl;
+	cout << endl;
 
 	try {
 		maestrojinetes->tomar_examen(jinete1);
@@ -532,6 +557,11 @@ int main() {
 
 
 	///////////////////////////////////// toma de examenes a vikingos
+
+	cout << endl;
+	cout << "Resultados de los vikingos: " << endl;
+	cout << endl;
+
 
 	try {
 		maestrobocon->tomar_examen(vikingo1);
@@ -586,9 +616,13 @@ int main() {
 
 	///////////////////////////////////////////// ENTRENAMIENTO DE LOS JINETES/VIKINGOS ////////////////////////////////////////////////////////////////
 
-	cout << "A continuacion se realizara el entrenamiento fisico de los vikingos y jinetes, posterior al examen." << endl; 
+	cout << "A continuacion se realizara el entrenamiento fisico de los vikingos y jinetes, posterior al examen." << endl;
+	cout << endl;
 
 	/////////////////////// entrenamiento de jinetes 
+
+	cout << "JINETES: " << endl;
+	cout << endl;
 
 	try {
 		maestrojinetes->entrenarEstudiante(jinete1);
@@ -634,6 +668,11 @@ int main() {
 	}
 
 	//////////////////////////// entrenamiento de vikingos
+
+	cout << endl;
+	cout << "VIKINGOS: " << endl;
+	cout << endl;
+
 	try {
 		maestrobocon->entrenarEstudiante(vikingo1);
 	}
@@ -678,79 +717,252 @@ int main() {
 	}
 
 
+	/////// egresados?
+	cout << endl;
+	cout << "Posibilidad de Egresarse de la Academia...? " << endl;
+	cout << endl;
+
+	try {
+		maestrojinetes->egresarEstudiante(jinete1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->egresarEstudiante(jinete4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->egresarEstudiante(vikingo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->egresarEstudiante(vikingo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+	///////////////// prueba de la funcion echar de maestros y el operador sobrecargado -
+
+	cout << endl;
+	cout << "A continuacion se echaran a ciertos jinetes/vikingos por mal comportamiento." << endl;
+	cout << endl;
+
+	try {
+		maestrojinetes->echarEstudiante(jinete3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrojinetes->echarEstudiante(jinete5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->echarEstudiante(vikingo1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		maestrobocon->echarEstudiante(vikingo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
 	system("pause");
 	system("cls");
 
-}
-/*
+	cout << endl;
+	cout << "A continuacion se imprimiran las listas de los maestros tras la expulsion de ciertos estudiantes." << endl;
+	cout << endl;
+
+	maestrojinetes->imprimirlistaEstudiantes();
+	maestrobocon->imprimirlistaEstudiantes();
+
+	system("pause");
+	system("cls");
 	//--------------------------------------------------------------------------------------
-	//JINETE
+	// JINETES CON DRAGONES
 	//--------------------------------------------------------------------------------------
+
+
+	////////////////////// interacciones de jinetes con dragones buenos, para su posterior DOMA
+
+	cout << endl;
+	cout << "A continuacion los jinetes interactuaran con los dragones BUENOS buscando domarlos." << endl;
+	cout << endl;
 
 	try {
 		jinete1->interaccionDragonJinete(dragonbueno1);
-		jinete1->interaccionDragonJinete(dragonbueno3); //no se si puedo hacer esto
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete1->interaccionDragonJinete(dragonbueno2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete2->interaccionDragonJinete(dragonbueno3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete2->interaccionDragonJinete(dragonbueno4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete3->interaccionDragonJinete(dragonbueno5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete3->interaccionDragonJinete(dragonbueno6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete4->interaccionDragonJinete(dragonbueno7);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete4->interaccionDragonJinete(dragonbueno8);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
 		delete e;
 	}
 
+	cout << endl;
+	cout << "A continuacion se mostrara la informacion de cada uno de los dragones BUENOS tras ser domados." << endl;
+	cout << endl;
+
+	cout << dragonbueno1;
+	cout << dragonbueno2;
+	cout << dragonbueno3;
+	cout << dragonbueno4;
+	cout << dragonbueno5;
+	cout << dragonbueno6;
+	cout << dragonbueno7;
+	cout << dragonbueno8;
+
+
+	system("pause");
+	system("cls");
+
+	cout << endl;
+	cout << "A continuacion Estoico compartira informacion acerca de los duenios de los dragones domados." << endl;
+	cout << endl;
+
+	estoico->averiguar_duenios_dragones();
+}
+/*
+	/////////////////////// interacciones de jinetes con dragones MALOS, para su posible doma. 
+
+	cout << endl;
+	cout << "A continuacion los jinetes interactuaran con los dragones MALOS buscando la posibilidad de domarlos." << endl;
+	cout << endl;
+
 	try {
-		jinete2->interaccionDragonJinete(dragonbueno5);
+		jinete1->interaccionDragonJinete(dragonmalo1);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
 		delete e;
 	}
 	try {
-		jinete3->interaccionDragonJinete(dragonbueno8);
+		jinete1->interaccionDragonJinete(dragonmalo2);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
 		delete e;
 	}
 	try {
-		jinete4->interaccionDragonJinete(dragonmalo6);
+		jinete1->interaccionDragonJinete(dragonmalo3);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
 		delete e;
 	}
 	try {
-		jinete5->interaccionDragonJinete(dragonmalo2);
+		jinete1->interaccionDragonJinete(dragonmalo4);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
 		delete e;
 	}
 	try {
-		jinete6->interaccionDragonJinete(dragonmalo3);
+		jinete1->interaccionDragonJinete(dragonmalo5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete1->interaccionDragonJinete(dragonmalo6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete1->interaccionDragonJinete(dragonmalo7);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete1->interaccionDragonJinete(dragonmalo8);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;
 		delete e;
 	}
 
-	cout << jinete1;
-	jinete1->imprimir_lista_dragonesacargo();
-	cout << jinete2;
-	jinete2->imprimir_lista_dragonesacargo();
-	cout << jinete3;
-	jinete3->imprimir_lista_dragonesacargo();
-	cout << jinete4;
-	jinete4->imprimir_lista_dragonesacargo();
-	cout << jinete5;
-	jinete5->imprimir_lista_dragonesacargo();
-	cout << jinete6;
-	jinete6->imprimir_lista_dragonesacargo();
+	/////////////////////////////////////////////////////////////
+}
+/*
 
 	// -------------------------------------------------------------------------------------
 	//PELEAS DRAGON-DRAGON
 	// -------------------------------------------------------------------------------------
 
 	try {
-		dragonbueno1->AtacarDragonMalo(dragonbueno4);
+		dragonbueno1->AtacarDragonMalo(dragonbueno2);
 	}
 	catch (exception* e) {
 		cout << e->what() << endl;

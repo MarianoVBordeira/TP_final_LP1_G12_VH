@@ -28,6 +28,7 @@ public:
 	virtual void imprimirlistaEstudiantes() = 0;
 
 	virtual void operator+(cPersona* per) = 0;
+	virtual bool operator==(cPersona* per) = 0;
 
 };
 

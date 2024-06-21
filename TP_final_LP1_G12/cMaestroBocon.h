@@ -25,7 +25,7 @@ public:
 
 	void echarEstudiante(cPersona* persona);
 	void operator-(cVikingos* vikingo);
-	bool operator==(cVikingos* vikingo);
+	bool operator==(cPersona* per);
 	void imprimirlistaEstudiantes();
 	friend ostream& operator<<(ostream& os, cVikingos* v);
 

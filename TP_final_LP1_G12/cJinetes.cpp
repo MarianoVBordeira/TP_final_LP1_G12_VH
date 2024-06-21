@@ -31,10 +31,12 @@ vector<cDragon*> cJinetes::get_listadragones_acargo() const
 
 void cJinetes::imprimir_lista_dragonesacargo()
 {
-	cout << "Los dragones a cargo del jinete: " << this->JApodo << " son: " << endl;
+	cout << "Los dragones a cargo del jinete: " << this->nombre << " son: " << endl;
 	vector<cDragon*>::iterator it = this->listadragones_acargo.begin();
-	for (it; it < listadragones_acargo.end(); it++)
+	for (it; it < listadragones_acargo.end(); it++) {
 		cout << (*it)->get_Dnombre() << endl;
+	}
+	cout << endl;
 }
 
 int cJinetes::get_cantjinetes()

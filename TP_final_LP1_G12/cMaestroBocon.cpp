@@ -81,19 +81,24 @@ void cMaestroBocon::operator-(cVikingos* vikingo){
 		throw new exception("no se encontro");
 }
 
-bool cMaestroBocon::operator==(cVikingos* vikingo)
+bool cMaestroBocon::operator==(cPersona* per)
 {
-	for (int i = 0; i < this->listaVikingos_entrenando.size(); i++) {
-		if (this->listaVikingos_entrenando[i]->get_nombre() == vikingo->get_nombre() && this->listaVikingos_entrenando[i]->get_fechaNacimiento() == vikingo->get_fechaNacimiento())
-			return true;
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
+		vector<cVikingos*>::iterator it = this->listaVikingos_entrenando.begin();
+		for (it; it < this->listaVikingos_entrenando.end(); it++) {
+			if ((*it)->get_nombre() == vik->get_nombre() && (*it)->get_fechaNacimiento() == vik->get_fechaNacimiento())
+				return true;
+		}
+		return false;
+
 	}
-	return false;
 }
+
 
 void cMaestroBocon::imprimirlistaEstudiantes() {
 	
 	cout << endl;
-	cout << "A continuacion se imprime la lista de estudiantes vikingos de Maestro Bocon: " << endl;
+	cout << "A continuacion se imprime la lista de estudiantes vikingos de Maestro Bocon (academia) : " << endl;
 	cout << endl;
 	vector<cVikingos*>::iterator it = this->listaVikingos_entrenando.begin();
 	for (it; it < this->listaVikingos_entrenando.end(); it++) {
@@ -102,50 +107,43 @@ void cMaestroBocon::imprimirlistaEstudiantes() {
 }
 
 void cMaestroBocon::egresarEstudiante(cPersona* persona) {
-	if(cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)){
-		if (vikingo != nullptr) {
-			int i = 0;
-			while (i < listaVikingos_entrenando.size())
-				if (listaVikingos_entrenando[i] == vikingo && listaVikingos_entrenando[i]->get_experiencia() >= 1000) {
-					listaVikingos_entrenando.erase(listaVikingos_entrenando.begin() + i);
-					cout << vikingo->get_nombre() << " se ha egresado de la Academia!!" << endl;
-					break;
-					i++;
+	
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(persona)) {
+		if (vik != nullptr) {
+			for (int i = 0; i < this->listaVikingos_entrenando.size(); i++) {
+				if (this->listaVikingos_entrenando[i] == vik && this->listaVikingos_entrenando[i]->get_experiencia() >= 1000) {
+					this->echarEstudiante(vik);
+					cout << vik->get_nombre() << " se ha egresado de la Academia!!" << endl;
 				}
-			if (listaVikingos_entrenando[i] == vikingo && listaVikingos_entrenando[i]->get_experiencia() <= 1000) {
-				cout << "Se encontro al alumno. Aun le faltan: " << (1000 - vikingo->get_experiencia()) << " puntos de experiencia para egresarse." << endl;
-					i++;
+				if (this->listaVikingos_entrenando[i] == vik && this->listaVikingos_entrenando[i]->get_experiencia() < 1000) {
+					cout << "Se encontro al alumno: " << vik->get_nombre() << ". Aun le faltan : " << (1000 - vik->get_experiencia()) << " puntos de experiencia para egresarse." << endl;
 				}
-			if (listaVikingos_entrenando.size() == i)
-				throw new exception("Este vikingo no puede entrenar, no se encuentra en la lista de los vikingos que estudian en la academia. Inscribalo a la lista!");
+			}
 		}
 		else
 			throw new exception("Error: Elemento Nulo.");
 	}
 	else
-		throw new exception("Esta persona no es un vikingo, maestro bocon entrena a los vikingos!!!");
+		throw new exception("Esta persona no es un vikingo, maestro bocon entrena a los jinetes!!!");
 }
 		
 
 void cMaestroBocon::entrenarEstudiante(cPersona* persona) {
 
-	if(cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)){
-		if (vikingo != nullptr) {
-			int i = 0;
-			while (i < listaVikingos_entrenando.size())
-				if (listaVikingos_entrenando[i] == vikingo) {
-					if (vikingo->get_resultadoteorico() == aprobado) {
-						vikingo->set_experiencia(vikingo->get_experiencia() + 50);
-						cout << vikingo->get_nombre() << " ha ganado 50 puntos de experiencia!" << endl;
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(persona)) {
+		if (vik != nullptr) {
+			vector<cVikingos*>::iterator it = this->listaVikingos_entrenando.begin();
+			for (it; it < this->listaVikingos_entrenando.end(); it++) {
+				if ((*it) == vik) {
+					if (vik->get_resultadoteorico() == aprobado) {
+						vik->set_experiencia(vik->get_experiencia() + 50);
+						cout << "El vikingo: " << vik->get_nombre() << " ha ganado 50 puntos de experiencia!" << endl;
 					}
-					if (vikingo->get_resultadoteorico() == noAsistio || vikingo->get_resultadoteorico() == desaprobado) {
-						cout << "El vikingo: " << vikingo->get_nombre() << " no se ha desempeñado bien en el examen previo. No entrenara combate. Pidale al maestro que le tome un examen nuevamente." << endl;
+					if (vik->get_resultadoteorico() == noAsistio || vik->get_resultadoteorico() == desaprobado) {
+						cout << "El vikingo: " << vik->get_nombre() << " no se ha desempeñado bien en el examen previo. No entrenara combate." << endl;
 					}
-					break;
-					i++;
 				}
-			if (listaVikingos_entrenando.size() == i)
-				throw new exception("Este vikingo no puede rendir el examen teorico, no se encuentra en la lista de los vikingos que estudian en la academia. Inscribalo a la lista!");
+			}
 		}
 		else
 			throw new exception("Error: Elemento Nulo.");
@@ -156,34 +154,30 @@ void cMaestroBocon::entrenarEstudiante(cPersona* persona) {
 
 void cMaestroBocon::tomar_examen(cPersona* persona) {
 
-	if (cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)) {
-		if (vikingo != nullptr) {
-			srand(time(NULL));
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(persona)) {
+		if (vik != nullptr) {
 			unsigned int random = rand() % (3); // 0 , 1 , 2
-			int i = 0;
-			while (i < listaVikingos_entrenando.size())
-				if (listaVikingos_entrenando[i] == vikingo) {
+			vector<cVikingos*>::iterator it = this->listaVikingos_entrenando.begin();
+			for (it; it < this->listaVikingos_entrenando.end(); it++) {
+				if ((*it) == vik) {
 					if (random == 0) {
-						vikingo->set_resultadoteorico(noAsistio);
-						cout << vikingo->get_nombre() << " NO ASISTIO AL EXAMEN, DEBE VOLVER A RENDIR PARA ENTRRENAR." << endl;
+						vik->set_resultadoteorico(noAsistio);
+						cout << vik->get_nombre() << " NO ASISTIO AL EXAMEN, DEBE VOLVER A RENDIR PARA ENTRRENAR." << endl;
 					}
-					else if (random == 1) {
-						vikingo->set_resultadoteorico(aprobado);
-						cout << vikingo->get_nombre() << " APROBO, PUEDE ENTRENAR." << endl;
+					if (random == 1) {
+						vik->set_resultadoteorico(aprobado);
+						cout << vik->get_nombre() << " APROBO, PUEDE ENTRENAR." << endl;
 					}
-					else if (random == 2) {
-						vikingo->set_resultadoteorico(desaprobado);
-						cout << vikingo->get_nombre() << " NO APROBO EL EXAMEN, DEBE VOLVER A RENDIR PARA ENTRRENAR." << endl;
+					if (random == 2) {
+						vik->set_resultadoteorico(desaprobado);
+						cout << vik->get_nombre() << " NO APROBO EL EXAMEN, DEBE VOLVER A RENDIR PARA ENTRRENAR." << endl;
 					}
-					break;
-					i++;
 				}
-			if (listaVikingos_entrenando.size() == i)
-				throw new exception("Este vikingo no puede rendir el examen teorico, no se encuentra en la lista de los vikingos que estudian en la academia. Inscribalo a la lista!");
-	}
+			}
+		}
 		else
 			throw new exception("Error: Elemento Nulo.");
 	}
 	else
-		throw new exception("Esta persona no es un vikingo, maestro bocon entrena a los vikingos!!!");
+		throw new exception("Esta persona no es un jinete, maestro bocon entrena a los jinetes!!!");
 }
