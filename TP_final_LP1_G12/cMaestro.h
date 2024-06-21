@@ -15,6 +15,9 @@ public:
 	cMaestro(string nombreM);
 	virtual ~cMaestro();
 	
+
+	virtual bool verificar_lugar_estudiantes(cPersona* per) = 0;
+
 	//todos virtual porque en las clases hijas cambia la lista con la que voy a efectuar las funciones
 
 	virtual void agregarEstudiante(cPersona* persona) = 0;
@@ -23,5 +26,8 @@ public:
 	virtual void entrenarEstudiante(cPersona* persona) = 0;
 	virtual void tomar_examen(cPersona* persona) = 0;
 	virtual void imprimirlistaEstudiantes() = 0;
+
+	virtual void operator+(cPersona* per) = 0;
+
 };
 

@@ -1,6 +1,25 @@
 #include "cMaestroBocon.h"
 
 
+bool cMaestroBocon::verificar_lugar_estudiantes(cPersona* per)
+{
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
+		if (vik != nullptr) {
+			vector<cVikingos*>::iterator itvik = this->listaVikingos_entrenando.begin();
+			for (itvik; itvik < this->listaVikingos_entrenando.end(); itvik++) {
+				if ((*itvik) == vik)
+					return true;
+				else
+					return false;		
+			}
+		}
+		else
+			throw new exception("Error: Elemento Nulo");
+	}
+	else
+		throw new exception("No se trata de un vikingo.");
+}
+
 vector <cVikingos*> cMaestroBocon::getlista_VikingosEntrenando()
 {
 	return this->listaVikingos_entrenando;
@@ -17,23 +36,26 @@ cMaestroBocon::~cMaestroBocon()
 }
 
 void cMaestroBocon::agregarEstudiante(cPersona* persona) {
-	
-	if (cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)) {
-		if (vikingo != nullptr) {
-			(*this) + vikingo;
+	if (this->verificar_lugar_estudiantes(persona) == true)
+		throw new exception("Este Vikingo ya se encuentra en la lista!!");
+	else
+		(*this) + persona;
+}
+
+void cMaestroBocon::operator+(cPersona* per)
+{
+	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
+		if (vik != nullptr) {
+			this->listaVikingos_entrenando.push_back(vik);
+			cout << "Se ha agregado al vikingo: " << vik->get_nombre() << " a la lista del Maestro Bocon (academia)." << endl;
 		}
 		else
 			throw new exception("Error: Elemento Nulo");
 	}
 	else
-		throw new exception("Esta persona no es un vikingo, maestro bocon entrena a los vikingos!!!");
+		throw new exception("No se trata de un vikingo!!.");
 }
 
-void cMaestroBocon::operator+(cVikingos* vikingo) {
-
-	this->listaVikingos_entrenando.push_back(vikingo);
-
-}
 
 void cMaestroBocon::echarEstudiante(cPersona* persona) {
 	if(cVikingos* vikingo = dynamic_cast<cVikingos*>(persona)){
@@ -69,10 +91,14 @@ bool cMaestroBocon::operator==(cVikingos* vikingo)
 }
 
 void cMaestroBocon::imprimirlistaEstudiantes() {
-	int i = 0;
+	
+	cout << endl;
 	cout << "A continuacion se imprime la lista de estudiantes vikingos de Maestro Bocon: " << endl;
-	while (i < listaVikingos_entrenando.size())
-		cout << listaVikingos_entrenando[i] << endl;
+	cout << endl;
+	vector<cVikingos*>::iterator it = this->listaVikingos_entrenando.begin();
+	for (it; it < this->listaVikingos_entrenando.end(); it++) {
+		cout << (*it)->get_nombre() << endl;
+	}
 }
 
 void cMaestroBocon::egresarEstudiante(cPersona* persona) {
@@ -139,12 +165,15 @@ void cMaestroBocon::tomar_examen(cPersona* persona) {
 				if (listaVikingos_entrenando[i] == vikingo) {
 					if (random == 0) {
 						vikingo->set_resultadoteorico(noAsistio);
+						cout << vikingo->get_nombre() << " NO ASISTIO AL EXAMEN, DEBE VOLVER A RENDIR PARA ENTRRENAR." << endl;
 					}
 					else if (random == 1) {
 						vikingo->set_resultadoteorico(aprobado);
+						cout << vikingo->get_nombre() << " APROBO, PUEDE ENTRENAR." << endl;
 					}
 					else if (random == 2) {
 						vikingo->set_resultadoteorico(desaprobado);
+						cout << vikingo->get_nombre() << " NO APROBO EL EXAMEN, DEBE VOLVER A RENDIR PARA ENTRRENAR." << endl;
 					}
 					break;
 					i++;

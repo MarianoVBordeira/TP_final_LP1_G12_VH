@@ -53,7 +53,7 @@ public:
 	//void operator-(cVikingos* V);
 	void operator-(cDragon* dragon);
 
-
+	bool verificar_lugar(cPersona* per);
 
 	bool operator== (cPersona* per); // tanto para vikingo y jinete
 	// bool operator== (cVikingos* vikingo);

@@ -17,9 +17,12 @@ public:
 	cMaestroBocon();
 	~cMaestroBocon();
 
+
+	bool verificar_lugar_estudiantes(cPersona* per);
 	vector <cVikingos*> getlista_VikingosEntrenando();
 	void agregarEstudiante(cPersona* persona);
-	void operator+(cVikingos* vikingo);
+	void operator+(cPersona* per);
+
 	void echarEstudiante(cPersona* persona);
 	void operator-(cVikingos* vikingo);
 	bool operator==(cVikingos* vikingo);

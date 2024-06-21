@@ -37,6 +37,7 @@ bool cDragonMALO::get_dragonMaloDomable() {
 string cDragonMALO::To_string_dragon()
 {
 	stringstream ss;
+	ss << endl; 
 	ss << "Informacion acerca del dragon MALO: " << endl;
 	ss << "Nombre del Dragon: " << this->nombreD << endl;
 	
