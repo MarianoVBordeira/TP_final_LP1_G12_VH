@@ -48,7 +48,7 @@ int main() {
 	cFechas* Nac2 = new cFechas(19, 3, 1991);
 	cFechas* Nac3 = new cFechas(12, 4, 1983);
 
-	cFechas* Nac4 = new cFechas(2, 7, 1999);
+	cFechas* Nac4 = new cFechas(2, 7, 1930);
 	cFechas* Nac5 = new cFechas(25, 8, 1995);
 	cFechas* Nac6 = new cFechas(8, 9, 2001);
 	cFechas* Nac7 = new cFechas(27, 12, 2000);
@@ -56,7 +56,7 @@ int main() {
 	cFechas* Nac9 = new cFechas(7, 10, 1998);
 	cFechas* Nac10 = new cFechas(15, 11, 2001);
 	cFechas* Nac11 = new cFechas(1, 2, 1995);
-	cFechas* Nac12 = new cFechas(19, 8, 1992);
+	cFechas* Nac12 = new cFechas(19, 8, 1943);
 
 
 	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 200);    // todo muy machista no hay 1 sola mujer. que machisya mariano
@@ -1357,8 +1357,6 @@ int main() {
 
 	sensarvikingos();
 	cout << endl;
-	estoico->imprimirlistaVikingos();
-	cout << endl;
 	estoico->dragones_totales_isla();
 	cout << endl;
 	estoico->imprimirlistaDragones();
@@ -1396,8 +1394,6 @@ int main() {
 	cout << endl;
 	estoico->eliminardragon(dragonbueno1);
 	estoico->eliminardragon(dragonbueno4);
-	estoico->eliminardragon(dragonmalo3);
-	estoico->eliminardragon(dragonmalo6);
 	estoico->echarJinete(jinete3);
 	estoico->echarJinete(jinete6);
 	estoico->echarVikingo(vikingo4);
@@ -1422,13 +1418,12 @@ int main() {
 	
 	system("pause");
 	system("cls");
-}
-/*
+
 	// -------------------------------------------------------------------------------------
 	cout << endl;
 	cout << "Estoico analizara la edad de los jinetes y vikingos para ver quien ya esta muerto: " << endl;
 	cout << endl;
-
+	
 	//jinetes
 	try {
 		estoico->personaMuerta(jinete1);
@@ -1440,6 +1435,14 @@ int main() {
 	}
 	try {
 		estoico->personaMuerta(jinete2);
+
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->personaMuerta(jinete3);
 
 	}
 	catch (exception* e) {
@@ -1462,7 +1465,14 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
+	try {
+		estoico->personaMuerta(jinete6);
 
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
 
 	//vikingo
 	try {
@@ -1482,14 +1492,6 @@ int main() {
 		delete e;
 	}
 	try {
-		estoico->personaMuerta(vikingo5);
-
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
 		estoico->personaMuerta(vikingo6);
 
 	}
@@ -1500,13 +1502,20 @@ int main() {
 
 	cout << "los jinetes aun vivos son: " << endl;
 	cout << endl;
-	estoico->imprimirlistaVikingos();
+	estoico->imprimirlistaJinetes();
+	cout << endl;
+	sensarjinetes();
 	cout << endl;
 
 	cout << "los vikingos aun vivos son: " << endl;
 	cout << endl;
 	estoico->imprimirlistaVikingos();
 	cout << endl;
+	sensarvikingos();
+	cout << endl;
+}
+/*
+	
 
 	delete estoico;
 	delete maestrojinetes;
@@ -1556,209 +1565,7 @@ int main() {
 	delete fuego;
 	delete aire;
 }
-/*
-	
-}
-/*
 
-	// -------------------------------------------------------------------------------------
-	//PELEAS DRAGON-DRAGON
-	// -------------------------------------------------------------------------------------
-
-	try {
-		dragonbueno1->AtacarDragonMalo(dragonbueno2);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		dragonbueno3->AtacarDragonMalo(dragonmalo3);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		dragonbueno2->AtacarDragonMalo(dragonmalo4);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		dragonbueno5->AtacarDragonMalo(dragonmalo8);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		dragonbueno8->AtacarDragonMalo(dragonmalo5);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		dragonbueno6->AtacarDragonMalo(dragonmalo7);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-
-	
-	// -------------------------------------------------------------------------------------
-	//PELEAS VIKINGO-DRAGON 
-	// -------------------------------------------------------------------------------------
-
-	try {
-		vikingo1->atacarDragones(dragonbueno1);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo2->atacarDragones(dragonbueno5);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo3->atacarDragones(dragonbueno3);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo4->atacarDragones(dragonmalo4);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo5->atacarDragones(dragonmalo6);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo6->atacarDragones(dragonmalo8);
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-
-	// -------------------------------------------------------------------------------------
-
-	//pruebo eliminar de las listas ESTOICO
-	cout << "dragones eliminados: " << endl; //no se si se puede hacer esto en el main
-	estoico->eliminardragon(dragonbueno1);
-	cout << dragonbueno1;
-	estoico->eliminardragon(dragonbueno4);
-	cout << dragonbueno4;
-	estoico->eliminardragon(dragonmalo3);
-	cout << dragonmalo3;
-	estoico->eliminardragon(dragonmalo6);
-	cout << dragonmalo6;
-	cout << endl;
-	estoico->imprimirlistaDragones();
-
-	cout << "jinetes eliminados: " << endl;
-	try {
-		estoico->personaMuerta(jinete1);
-     //	estoico->personaMuerta(jinete2);
-     // estoico->personaMuerta(jinete4);
-
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-
-	estoico->echarJinete(jinete3);
-	cout << jinete3;
-	estoico->echarJinete(jinete6);
-	cout << jinete6;
-	cout << endl;
-	estoico->imprimirlistaJinetes();
-	
-	
-	try {
-		estoico->personaMuerta(vikingo1);
-      //	estoico->personaMuerta(vikingo6);
-
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	estoico->echarVikingo(vikingo4);
-	cout << vikingo4;
-	estoico->echarVikingo(vikingo2);
-	cout << vikingo2;
-	cout << endl;
-	estoico->imprimirlistaVikingos();
-
-
-
-
-	delete estoico;
-	delete maestrojinetes;
-	delete maestrobocon;
-	delete jinete6;
-	delete jinete5;
-	delete jinete4;
-	delete jinete3;
-	delete jinete2;
-	delete jinete1;
-	delete vikingo6;
-	delete vikingo5;
-	delete vikingo4;
-	delete vikingo3;
-	delete vikingo2;
-	delete vikingo1;
-	delete Nac12;
-	delete Nac11;
-	delete Nac10;
-	delete Nac9;
-	delete Nac8;
-	delete Nac7;
-	delete Nac6;
-	delete Nac5;
-	delete Nac4;
-	delete Nac3;
-	delete Nac2;
-	delete Nac1;
-	delete dragonmalo8;
-	delete dragonmalo7;
-	delete dragonmalo6;
-	delete dragonmalo5;
-	delete dragonmalo4;
-	delete dragonmalo3;
-	delete dragonmalo2;
-	delete dragonmalo1;
-	delete dragonbueno8;
-	delete dragonbueno7;
-	delete dragonbueno6;
-	delete dragonbueno5;
-	delete dragonbueno4;
-	delete dragonbueno3;
-	delete dragonbueno2;
-	delete dragonbueno1;
-	delete cuerpoacuerpo;
-	delete tierra;
-	delete fuego;
-	delete aire;
-}
-*/
 
 
 

@@ -148,10 +148,6 @@ void cVikingos::calcularVidaVikingo() {
 }
 
 
-void cVikingos::muertepersona()
-{
-	this->bajaVikingo();
-}
 
 void cVikingos::retirarse() {
 	cout << "El vikingo: " << this->nombre << " huye de la pelea resguardarse y curar sus heridas" << endl;

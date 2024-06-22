@@ -44,7 +44,6 @@ public:
 
 	
 	void calcularVidaVikingo();
-	void muertepersona();
 
 };
 
