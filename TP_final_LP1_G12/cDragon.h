@@ -21,13 +21,14 @@ protected:
 	string nombreD;
 	TamanioDragon tamanioD;
 	ColorDragon colorD;
-	unsigned int puntosvidaD;
+	 int puntosvidaD;
 	cFormaAtaque* ataque;
 	bool seguirPeleandoD;
+	
 
 public:
 
-	cDragon(string nom, TamanioDragon T, ColorDragon C, unsigned int pVida, cFormaAtaque* ataque, bool seguirPeleandoD);
+	cDragon(string nom, TamanioDragon T, ColorDragon C,  int pVida, cFormaAtaque* ataque, bool seguirPeleandoD);
 	virtual ~cDragon();
 
 	virtual void bajadragon() = 0;
@@ -38,15 +39,15 @@ public:
 	string get_Dnombre() const;
 	TamanioDragon get_tamanio() const;
 	ColorDragon get_colorD() const;
-	unsigned int get_Dpuntosvida() const;
+	 int get_Dpuntosvida() const;
 	cFormaAtaque* get_ataque();
-	unsigned int get_Ddanio_porataque();
-	void set_Dpuntosvida(unsigned int vida);
+	 int get_Ddanio_porataque();
+	void set_Dpuntosvida( int vida);
 	void set_seguirpeleandoD(bool G);
 	void Alta_Nombre(string N); // es el setnombre  
 
 	bool get_seguirPeleandoD();
-	void calcularVidaDragon();
+	virtual void calcularVidaDragon() = 0;
 
 };
 

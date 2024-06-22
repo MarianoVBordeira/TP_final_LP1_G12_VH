@@ -93,10 +93,10 @@ void cJinetes::domar_dragonBueno(cDragonBueno* buendragon)
 {
 	if (buendragon->get_domado() == false) {
 		buendragon->set_domado(true);
-		entrenarDragon(buendragon);
 		evaluar_carac_dragon(buendragon);
-		incorporarDragon(buendragon);
 		cout << "Se ha domado al dragon BUENO con nombre: " << buendragon->get_Dnombre() << endl;
+		entrenarDragon(buendragon);
+		incorporarDragon(buendragon);
 	}
 	else
 		throw new exception("Este dragon bueno ya esta domado!!");
@@ -107,9 +107,9 @@ void cJinetes::domar_dragonMalo(cDragonMALO* dragonmalo) {
 		cDragonBueno* dragonreconvertido = new cDragonBueno(dragonmalo->get_tamanio(), dragonmalo->get_colorD(), dragonmalo->get_Dpuntosvida(), dragonmalo->get_ataque(), 500);
 		dragonreconvertido->set_domado(true);
 		evaluar_carac_dragon(dragonreconvertido);
+		cout << "Se ha domado al dragon MALO con nombre: " << dragonmalo->get_Dnombre() << "." << " Ahora es un dragon BUENO. " << endl;
 		incorporarDragon(dragonreconvertido);
 		entrenarDragon(dragonreconvertido);
-		cout << "Se ha domado al dragon MALO con nombre: " << dragonmalo->get_Dnombre() << "." << " Ahora es un dragon BUENO. " << endl;
 		delete dragonmalo;
 	}
 	else
@@ -131,6 +131,12 @@ void cJinetes::entrenarDragon(cDragon* dragon)
 			if (buendragon->get_domado() == true) {
 				buendragon->set_Dpuntoshabilidad(buendragon->get_Dpuntoshabilidad() + 25);
 				buendragon->get_ataque()->set_Ddanio_porataque(buendragon->get_ataque()->get_Ddanio_por_ataque() + 15);
+				cout << "El jinete " << this->nombre << " ha entrenado al dragon " << buendragon->get_Dnombre() << " exitosamente." << endl; 
+				cout << buendragon->get_Dnombre() << " ha ganado 15 puntos de ataque  y 25 puntos de habilidad." << endl;
+				cout << "Pasando de " << (buendragon->get_ataque()->get_Ddanio_por_ataque() - 15) << " a " << buendragon->get_ataque()->get_Ddanio_por_ataque() << " daño de ataque." << endl;
+				cout << "Pasando de " << (buendragon->get_Dpuntoshabilidad() - 25) << " a " << buendragon->get_Dpuntoshabilidad() << " puntos de habilidad.";
+				cout << endl;
+				cout << endl;
 			}
 			else
 				cout << "Este dragon es salvaje, debemos domarlo para poder entrenarlo!" << endl;

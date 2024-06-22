@@ -23,5 +23,7 @@ public:
 	string To_string_dragon();
 	void elegirforma_ataque();
 
+	void calcularVidaDragon();
+
 	friend ostream& operator<<(ostream& out, cDragonMALO* dragon);
 };

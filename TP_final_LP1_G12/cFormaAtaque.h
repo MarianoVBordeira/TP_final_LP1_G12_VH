@@ -14,7 +14,6 @@ public:
 	cFormaAtaque(FORMA_ATAQUE_DRAGON A, unsigned int D);
 	~cFormaAtaque();
 	FORMA_ATAQUE_DRAGON get_formaataque();
-	unsigned int set_ataque(FORMA_ATAQUE_DRAGON A);
 	void set_Ddanio_porataque(unsigned int danioataque);
 	unsigned int get_Ddanio_por_ataque();
 };

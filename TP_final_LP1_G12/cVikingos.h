@@ -14,24 +14,24 @@ class cVikingos : public cPersona
 private:
 	string VPosicion;
 	unsigned int VCantAsesinatos;
-	unsigned int Vvida;
+	 int Vvida;
 	unsigned int Vdanio_porataque;
 	bool seguirPeleandoV;
 	static int cant_vikingos;
 
 public:
 
-	cVikingos(string nomV,  cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque, unsigned int vidaV);
+	cVikingos(string nomV,  cFechas* fechaNacV, unsigned int expV, string posicionV, unsigned int danio_ataque,  int vidaV);
 	~cVikingos();
 	static int get_cantvikingos();
 	string getPosicionV();
-	unsigned int getVvida() const;
+	 int getVvida() const;
 	unsigned int getVCantAsesinatos() const;
 	unsigned int get_Vdanio_porataque()const;
 	bool get_seguirPeleandoV();
 	void set_Vdanio_porataque(unsigned int D);
 	void setPosicion(string VPosicion);
-	void setVvida(unsigned int Vvida);
+	void setVvida( int Vvida);
 	void setVCantAsesinatos(unsigned int VcantAsesinatos);
 	void set_seguirPeleandoV(bool v);
 	

@@ -21,32 +21,33 @@ int main() {
 
 	srand(time(NULL));
 
-	cFormaAtaque* aire = new cFormaAtaque(Aire, 25);
-	cFormaAtaque* fuego = new cFormaAtaque(Fuego, 40);
-	cFormaAtaque* tierra = new cFormaAtaque(Tierra, 20);
-	cFormaAtaque* cuerpoacuerpo = new cFormaAtaque(cuerpoAcuerpo, 15);
+	cFormaAtaque* aire = new cFormaAtaque(Aire, 35);
+	cFormaAtaque* fuego = new cFormaAtaque(Fuego, 100);
+	cFormaAtaque* tierra = new cFormaAtaque(Tierra, 40);
+	cFormaAtaque* cuerpoacuerpo = new cFormaAtaque(cuerpoAcuerpo, 50);
 
-	cDragonBueno* dragonbueno1 = new cDragonBueno(grande, negro, 100, aire, 80);
-	cDragonBueno* dragonbueno2 = new cDragonBueno(mediano, violeta, 110, tierra, 75);
-	cDragonBueno* dragonbueno3 = new cDragonBueno(chico, verde, 100, cuerpoacuerpo, 80);
-	cDragonBueno* dragonbueno4 = new cDragonBueno(gigante, azul, 110, fuego, 80);
-	cDragonBueno* dragonbueno5 = new cDragonBueno(gigante, rojo, 100, aire, 75);
-	cDragonBueno* dragonbueno6 = new cDragonBueno(grande, blanco, 110, fuego, 75);
-	cDragonBueno* dragonbueno7 = new cDragonBueno(mediano, negro, 100, cuerpoacuerpo, 65);
+	cDragonBueno* dragonbueno1 = new cDragonBueno(grande, negro, 200, aire, 80);
+	cDragonBueno* dragonbueno2 = new cDragonBueno(mediano, violeta, 210, tierra, 75);
+	cDragonBueno* dragonbueno3 = new cDragonBueno(chico, verde, 200, cuerpoacuerpo, 80);
+	cDragonBueno* dragonbueno4 = new cDragonBueno(gigante, azul, 210, fuego, 80);
+	cDragonBueno* dragonbueno5 = new cDragonBueno(gigante, rojo, 200, aire, 75);
+	cDragonBueno* dragonbueno6 = new cDragonBueno(grande, blanco, 210, fuego, 75); 
+	cDragonBueno* dragonbueno7 = new cDragonBueno(mediano, negro, 200, cuerpoacuerpo, 65);
 	cDragonBueno* dragonbueno8 = new cDragonBueno(chico, azul, 110, tierra, 75);
 
-	cDragonMALO* dragonmalo1 = new cDragonMALO(violeta, grande, 110, fuego, true); // el true/false marca si es susceptible o no, es decir si puede convertirse de dragon malo a bueno. 
-	cDragonMALO* dragonmalo2 = new cDragonMALO(azul, mediano, 110, fuego, false);
-	cDragonMALO* dragonmalo3 = new cDragonMALO(azul, chico, 110, fuego, true);
-	cDragonMALO* dragonmalo4 = new cDragonMALO(blanco, mediano, 110, fuego, false);
+	cDragonMALO* dragonmalo1 = new cDragonMALO(violeta, grande, 210, aire, true); // el true/false marca si es susceptible o no, es decir si puede convertirse de dragon malo a bueno. 
+	cDragonMALO* dragonmalo2 = new cDragonMALO(azul, mediano, 210, fuego, false);
+	cDragonMALO* dragonmalo3 = new cDragonMALO(azul, chico, 210, aire, true);
+	cDragonMALO* dragonmalo4 = new cDragonMALO(blanco, mediano, 210, tierra, false);
 	cDragonMALO* dragonmalo5 = new cDragonMALO(verde, gigante, 110, fuego, true);
-	cDragonMALO* dragonmalo6 = new cDragonMALO(rojo, chico, 110, fuego, false);
-	cDragonMALO* dragonmalo7 = new cDragonMALO(rojo, grande, 110, fuego, true);
-	cDragonMALO* dragonmalo8 = new cDragonMALO(negro, gigante, 110, fuego, false);
+	cDragonMALO* dragonmalo6 = new cDragonMALO(rojo, chico, 210, tierra, false);
+	cDragonMALO* dragonmalo7 = new cDragonMALO(rojo, grande, 210, cuerpoacuerpo, true); 
+	cDragonMALO* dragonmalo8 = new cDragonMALO(negro, gigante, 210, cuerpoacuerpo, false);
 
 	cFechas* Nac1 = new cFechas(20, 1, 1990);
 	cFechas* Nac2 = new cFechas(19, 3, 1991);
 	cFechas* Nac3 = new cFechas(12, 4, 1983);
+
 	cFechas* Nac4 = new cFechas(2, 7, 1999);
 	cFechas* Nac5 = new cFechas(25, 8, 1995);
 	cFechas* Nac6 = new cFechas(8, 9, 2001);
@@ -58,12 +59,12 @@ int main() {
 	cFechas* Nac12 = new cFechas(19, 8, 1992);
 
 
-	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 100);    // todo muy machista no hay 1 sola mujer. que machisya mariano
-	cVikingos* vikingo2 = new cVikingos("Osvaldo", Nac2, 150, "Centro de la Isla.", 100, 100);
-	cVikingos* vikingo3 = new cVikingos("Randal", Nac3, 150, "Costa Oeste.", 100, 100);
-	cVikingos* vikingo4 = new cVikingos("Arturo", Nac4, 150, "Lejos en los bosques encantados.", 100, 100);
-	cVikingos* vikingo5 = new cVikingos("Simon", Nac5, 150, "Costa Este.", 100, 100);
-	cVikingos* vikingo6 = new cVikingos("German", Nac6, 150, "Sur de la Isla.", 100, 100);
+	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 200);    // todo muy machista no hay 1 sola mujer. que machisya mariano
+	cVikingos* vikingo2 = new cVikingos("Osvaldo", Nac2, 150, "Centro de la Isla.", 100, 200);
+	cVikingos* vikingo3 = new cVikingos("Randal", Nac3, 150, "Costa Oeste.", 100, 200);
+	cVikingos* vikingo4 = new cVikingos("Arturo", Nac4, 150, "Lejos en los bosques encantados.", 100, 200);
+	cVikingos* vikingo5 = new cVikingos("Simon", Nac5, 150, "Costa Este.", 50, 200);
+	cVikingos* vikingo6 = new cVikingos("German", Nac6, 150, "Sur de la Isla.", 100, 200);
 
 	cJinetes* jinete1 = new cJinetes("Felipe", Nac7, 80, "El Veloz", "Buen Manejo y Control de Dragones");
 	cJinetes* jinete2 = new cJinetes("Miguel", Nac8, 75, "El Astuto", "Sabiduria plena.");
@@ -215,6 +216,10 @@ int main() {
 	cout << endl;
 	cout << "A continuacion se mostrara la informacion de cada uno de los dragones (SALVAJES AUN)." << endl;
 	cout << endl;
+
+	cout << endl; 
+	estoico->dragones_totales_isla();
+	cout << endl; 
 
 	cout << dragonbueno1;
 	cout << dragonbueno2;
@@ -376,6 +381,12 @@ int main() {
 	}
 
 	estoico->imprimirlistaVikingos();
+
+	cout << endl;
+	sensarjinetes();
+	cout << endl;
+	sensarvikingos();
+	cout << endl;
 
 	system("pause");
 	system("cls");
@@ -891,6 +902,71 @@ int main() {
 	system("cls");
 
 	cout << endl;
+	cout << "A continuacion los jinetes entrenaran a sus dragones." << endl;
+	cout << endl;
+
+	try {
+		jinete2->entrenarDragon(dragonbueno7);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete4->entrenarDragon(dragonbueno8);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete1->entrenarDragon(dragonbueno1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete2->entrenarDragon(dragonbueno2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete3->entrenarDragon(dragonbueno3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete4->entrenarDragon(dragonbueno4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete5->entrenarDragon(dragonbueno5);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete6->entrenarDragon(dragonbueno6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
+
+	system("pause");
+	system("cls");
+
+	cout << endl;
 	cout << "A continuacion Estoico compartira informacion acerca de los duenios de los dragones domados." << endl;
 	cout << endl;
 
@@ -980,9 +1056,13 @@ int main() {
 	// -------------------------------------------------------------------------------------
 
 	cout << endl;
-	cout << "A continuacion, enfrentamiento entre dragones: " << endl;
+	cout << "A continuacion, ciertos dragones atacaran  a otros: " << endl;
 	cout << endl;
 
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Primer Enfrentamiento:" << endl;
+	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
 	cout << dragonbueno1;
@@ -990,6 +1070,7 @@ int main() {
 	cout << "informacion del dragon al que quiere atacar:" << endl;
 	cout << dragonbueno2;
 	cout << endl;
+
 	try {
 		dragonbueno1->AtacarDragonMalo(dragonbueno2);
 	}
@@ -997,6 +1078,11 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Segundo Enfrentamiento: " << endl;
+	cout << endl;
+
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
@@ -1012,6 +1098,12 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
+
+
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Tercer Enfrentamiento: " << endl;
+	cout << endl;
 
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
@@ -1029,6 +1121,11 @@ int main() {
 		delete e;
 	}
 
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Cuarto Enfrentamiento: " << endl;
+	cout << endl;
+
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << dragonbueno5;
@@ -1045,6 +1142,11 @@ int main() {
 		delete e;
 	}
 
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Quinto Enfrentamiento: " << endl;
+	cout << endl;
+
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
@@ -1060,6 +1162,11 @@ int main() {
 		cout << e->what() << endl;
 		delete e;
 	}
+	
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Sexto Enfrentamiento: " << endl;
+	cout << endl;
 
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
@@ -1081,8 +1188,11 @@ int main() {
 	system("cls");
 
 	cout << endl;
-	cout << "actualizacion de los dragones domados luego de combate: " << endl;
+	cout << "Actualizacion de los dragones luego de combate: " << endl;
 	cout << endl;
+
+
+	estoico->dragones_totales_isla();
 
 	cout << endl;
 	jinete1->imprimir_lista_dragonesacargo();
@@ -1106,9 +1216,14 @@ int main() {
 	// -------------------------------------------------------------------------------------
 
 	cout << endl;
-	cout << "a continuacion, batalla dragones contra vikingos: " << endl;
+	cout << "A continuacion, pelearan vikingos frente a dragones: " << endl;
 	cout << endl;
 
+
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Primer Enfrentamiento: " << endl;
+	cout << endl;
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << vikingo1;
@@ -1124,6 +1239,11 @@ int main() {
 		delete e;
 	}
 
+
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Segundo Enfrentamiento: " << endl;
+	cout << endl;
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
@@ -1141,6 +1261,10 @@ int main() {
 		delete e;
 	}
 
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Tercer Enfrentamiento: " << endl;
+	cout << endl;
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
@@ -1158,6 +1282,11 @@ int main() {
 		delete e;
 	}
 
+
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Cuarto Enfrentamiento: " << endl;
+	cout << endl;
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
@@ -1175,6 +1304,11 @@ int main() {
 		delete e;
 	}
 
+
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Quinto Enfrentamiento: " << endl;
+	cout << endl;
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
@@ -1192,6 +1326,11 @@ int main() {
 		delete e;
 	}
 
+
+	cout << "///////////////////////////////////////////////////////////////////////////////////////////////////" << endl;
+	cout << endl;
+	cout << "Sexto Enfrentamiento: " << endl;
+	cout << endl;
 	cout << endl;
 	cout << "informacion del atacante: " << endl;
 	cout << endl;
@@ -1216,11 +1355,16 @@ int main() {
 	cout << "actualizacion de los dragones y vikingos luego de combate: " << endl;
 	cout << endl;
 
+	sensarvikingos();
+	cout << endl;
 	estoico->imprimirlistaVikingos();
+	cout << endl;
+	estoico->dragones_totales_isla();
 	cout << endl;
 	estoico->imprimirlistaDragones();
 	cout << endl;
-	cout << jinete1;
+	
+	cout << endl;
 	jinete1->imprimir_lista_dragonesacargo();
 	cout << endl;
 	jinete2->imprimir_lista_dragonesacargo();
@@ -1240,63 +1384,46 @@ int main() {
 	// -------------------------------------------------------------------------------------
 
 	//pruebo eliminar de las listas ESTOICO
-	cout << endl;
-	cout << "ESTOICO decidio eliminar a algunos personajes, a continucion: " << endl;
-	cout << endl;
-	cout << "dragones eliminados: " << endl; 
 
 	cout << endl;
-	cout << dragonbueno1;
-	cout << endl;
-	cout << dragonbueno4;
-	cout << endl;
-	cout << dragonmalo3;
-	cout << endl;
-	cout << dragonmalo6;
+	cout << "ESTOICO decidio echar a ciertas personas de la isla..." << endl;
 	cout << endl;
 
-	system("pause");
-	system("cls");
-
+	cout << "Diferentes sensos previos al enojo de estoico..." << endl; 
+	sensarjinetes();
+	sensarvikingos();
+	estoico->dragones_totales_isla();
+	cout << endl;
 	estoico->eliminardragon(dragonbueno1);
 	estoico->eliminardragon(dragonbueno4);
 	estoico->eliminardragon(dragonmalo3);
 	estoico->eliminardragon(dragonmalo6);
-
-	cout << endl;
-	cout << "lista actualizada: " << endl;
-	cout << endl;
-	estoico->imprimirlistaDragones();
-	cout << endl;
-
-	
-	cout << "jinetes eliminados: " << endl;
-
 	estoico->echarJinete(jinete3);
-	cout << jinete3;
 	estoico->echarJinete(jinete6);
-	cout << jinete6;
-	cout << endl;
-
-	cout << "lista de jinetes actualizada: " << endl;
-	cout << endl;
-	estoico->imprimirlistaJinetes();
-	
-
-	cout << endl;
-	cout << "vikingos eliminados: " << endl;
-	cout << endl;
 	estoico->echarVikingo(vikingo4);
-	cout << vikingo4;
 	estoico->echarVikingo(vikingo2);
-	cout << vikingo2;
+
 	cout << endl;
-	cout << "lista de vikingos actualizada: " << endl;
-	estoico->imprimirlistaVikingos();
+	cout << "Diferentes sensos posteriores al enojo de estoico..." << endl;
+	cout << endl;
+	sensarjinetes();
+	sensarvikingos();
+	estoico->dragones_totales_isla();
 
 	system("pause");
 	system("cls");
 
+	cout << endl;
+	cout << "Listas actualizadas tras el exilio de ciertos dragones y personas: " << endl;
+	cout << endl;
+	estoico->imprimirlistaDragones();
+	estoico->imprimirlistaJinetes();
+	estoico->imprimirlistaVikingos();
+	
+	system("pause");
+	system("cls");
+}
+/*
 	// -------------------------------------------------------------------------------------
 	cout << endl;
 	cout << "Estoico analizara la edad de los jinetes y vikingos para ver quien ya esta muerto: " << endl;

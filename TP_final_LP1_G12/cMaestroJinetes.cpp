@@ -49,6 +49,7 @@ void cMaestroJinetes::operator-(cJinetes* jinete) {
 	for (i; i < listaJinetes_entrenando.size(); i++) {
 		if (listaJinetes_entrenando[i] == jinete) {
 			this->listaJinetes_entrenando.erase(listaJinetes_entrenando.begin() + i);
+			cout << "Se ha echado de la academia del maestro Eugenio al jinete " << jinete->get_nombre() << endl;
 			break;
 		}
 	}

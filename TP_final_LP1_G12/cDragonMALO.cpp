@@ -25,6 +25,7 @@ void cDragonMALO::bajadragon()
 void cDragonMALO::retirarsedragon()
 {
 	cout << "El dragon MALO se retira del ataque para resguardarse y sanar en su cueva. Adquiriria 20 puntos de salud." << endl;
+	this->seguirPeleandoD = false;
 	this->set_Dpuntosvida(this->puntosvidaD + 20);
 	this->seguirPeleandoD = false; 
 }
@@ -93,14 +94,17 @@ string cDragonMALO::To_string_dragon()
 
 void cDragonMALO::elegirforma_ataque()
 {
-	if (this->ataque->get_formaataque() == Tierra)
-		cout << "El dragon MALO ataca por Tierra!" << endl;
-	else if (this->ataque->get_formaataque() == Aire)
-		cout << "El dragon MALO ataca por Aire!" << endl;
-	else if (this->ataque->get_formaataque() == Fuego)
-		cout << "El dragon MALO ataca por Fuego!" << endl;
-	else if (this->ataque->get_formaataque() == cuerpoAcuerpo)
-		cout << "El dragon MALO ataca Cuerpo a Cuerpo!" << endl;
+	if (this->puntosvidaD > 0 && this->seguirPeleandoD == true) {
+		if (this->ataque->get_formaataque() == Tierra)
+			cout << "El dragon MALO ataca por Tierra!" << endl;
+		if (this->ataque->get_formaataque() == Aire)
+			cout << "El dragon MALO ataca por Aire!" << endl;
+		if (this->ataque->get_formaataque() == Fuego)
+			cout << "El dragon MALO ataca por Fuego!" << endl;
+		if (this->ataque->get_formaataque() == cuerpoAcuerpo)
+			cout << "El dragon MALO ataca Cuerpo a Cuerpo!" << endl;
+}
+	cout << endl;
 }
 
 ostream& operator<<(ostream& out, cDragonMALO* dragon)
@@ -108,3 +112,25 @@ ostream& operator<<(ostream& out, cDragonMALO* dragon)
 	out << dragon->To_string_dragon();
 	return out;
 }
+
+void cDragonMALO::calcularVidaDragon() {
+	if (this->puntosvidaD > 0 && this->seguirPeleandoD == true) {
+		cout << endl;
+		cout << "Tras recibir un golpe el dragon MALO ha quedado con una vida de " << this->puntosvidaD << "puntos." << endl;
+		cout << endl;
+		if (this->puntosvidaD < 40) {
+			cout << endl;
+			cout << "El dragon malo : " << this->nombreD << ", esta con poca vida!! Se replanteara seguir luchando. " << endl;
+			unsigned int decisionDragon = rand() % (2);  // dejamos la decision del dragon de quedarse o huir al azar con un random que devuelve 0 o 1 
+			if (decisionDragon == 0) {                                                                  // el 0 representa quedarse en pelea. 
+				this->seguirPeleandoD = true;
+				cout << endl;
+				cout << "El dragon MALO se quedara peleando." << endl;
+			}
+			else {
+				this->retirarsedragon();
+			}
+		}
+	}
+}
+	

@@ -25,7 +25,9 @@ public:
 	void set_domado(bool domado);
 	static int get_cantDB();
 
-	void AtacarDragonMalo(cDragon* M); 
+	void AtacarDragonMalo(cDragon* M);
+	void calcularVidaDragon();
+
 
 
 	void bajadragon();
