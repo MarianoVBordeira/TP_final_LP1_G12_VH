@@ -49,23 +49,31 @@ void cEstoico::operator+(cDragon* dragon)
 
 void cEstoico::eliminardragon(cDragon* D)
 {
-	*this - D;
-	D->bajadragon();
-	
+		if (D != nullptr) {
+			(*this) - D;
+		}
+		else
+			throw new exception("Error: Elemento Nulo.");	
 }
+
 void cEstoico::operator-(cDragon* dragon)
 {
 	int i = 0;
-	for (i; i < listadragones.size(); i++) {
-		if (listadragones[i] == dragon) {
-			this->listadragones.erase(listadragones.begin() + i);
-			cout << "Se ha espantado de la isla al dragon con nombre: " << dragon->get_Dnombre() << endl;
-			cout << endl; 
-			break;
+	if (dragon->get_Dpuntosvida() < 0)
+		throw new exception("El dragon ha fallecido.");
+	else {
+		for (i; i < listadragones.size(); i++) {
+			if ((listadragones[i] == dragon) == true) {
+				this->listadragones.erase(listadragones.begin() + i);
+				cout << "Se ha espantado de la isla al dragon " << dragon->get_Dnombre() << endl;
+				cout << endl;
+				dragon->bajadragon();
+				break;
+			}
 		}
+		if (i == listadragones.size())
+			throw new exception("No se encontro dicho dragon.");
 	}
-	if (i == listadragones.size())
-		throw new exception("No se encontro el dragon");
 }
 
 bool cEstoico::verificar_lugar(cPersona* per)
@@ -145,13 +153,13 @@ bool cEstoico::operator==(cDragon* dragon)
 }
 void cEstoico::imprimirlistaDragones()
 {
-	cout << endl; 
-	cout << "Los dragones registrados en la lista de estoico son: "  << endl;
+	cout << endl;
+	cout << "A continuacion se imprime la lista de dragones registrados en la lista general de Estoico : " << endl;
 	cout << endl;
 	vector<cDragon*>::iterator it = this->listadragones.begin();
-	for (it; it < listadragones.end(); it++)
-		cout << "Nombre: " << (*it)->get_Dnombre() << endl;
-	cout << endl; 
+	for (it; it < this->listadragones.end(); it++) {
+		cout << (*it)->get_Dnombre() << endl;
+	}
 }
 
 void cEstoico::imprimirdragon(cDragon* D)
@@ -196,12 +204,12 @@ vector<cVikingos*> cEstoico::get_listavikingos()
 void cEstoico::imprimirlistaVikingos() 
 {
 	cout << endl;
-	cout << "Los vikingos registrados en la lista de estoico son: " << endl;
+	cout << "A continuacion se imprime la lista de vikingos registrados en la lista general de Estoico : " << endl;
 	cout << endl;
 	vector<cVikingos*>::iterator it = this->listavikingos.begin();
-	for (it; it < listavikingos.end(); it++)
-		cout << "Nombre: " << (*it)->get_nombre() << endl;
-	cout << endl;
+	for (it; it < this->listavikingos.end(); it++) {
+		cout << (*it)->get_nombre() << endl;
+	}
 }
 
 
@@ -216,8 +224,12 @@ void cEstoico::agregarVikingo(cVikingos* V)
 
 void cEstoico::echarVikingo(cVikingos* v)
 {
-	(*this) - v;
-	
+	if (v != nullptr) {
+		(*this) - v;
+	}
+		else
+			throw new exception("Error: Elemento Nulo.");
+
 }
 
 
@@ -226,12 +238,12 @@ void cEstoico::echarVikingo(cVikingos* v)
 void cEstoico::imprimirlistaJinetes()
 {
 	cout << endl;
-	cout << "Los jinetes registrados en la lista de estoico son: " << endl;
+	cout << "A continuacion se imprime la lista de jinetes registrados en la lista general de Estoico : " << endl;
 	cout << endl;
 	vector<cJinetes*>::iterator it = this->listajinetes.begin();
-	for (it; it < listajinetes.end(); it++)
-		cout << "Nombre: " << (*it)->get_nombre() << endl;
-	cout << endl;
+	for (it; it < this->listajinetes.end(); it++) {
+		cout << (*it)->get_nombre() << endl;
+	}
 }
 
 vector<cJinetes*> cEstoico::get_listajinetes()
@@ -260,7 +272,13 @@ void cEstoico::agregarjinete(cJinetes* J)
 
 void cEstoico::echarJinete(cJinetes* J)
 {
-	(*this) - J;
+	if (J != nullptr) {
+		(*this) - J;
+	}
+	else
+		throw new exception("Error: Elemento Nulo.");
+
+	
 }
 
 
@@ -293,21 +311,20 @@ void cEstoico::operator-(cPersona* per) {
 
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
 		if (vik != nullptr) {
-			for (int i = 0; i < listavikingos.size(); i++) {
-				if (listavikingos[i] == vik) {
-					this->listavikingos.erase(listavikingos.begin() + i);
-					cout << "Se ha echado de la isla al vikingo " << vik->get_nombre() << endl;
-					if (vik->get_muerte() == true) {
-						cout << "Estoico lo echo porque este vikingo ha muerto." << endl;
+			int i = 0;
+			if (vik->get_muerte() == true)
+				cout << "Este jinete ha fallecido." << endl;
+			else {
+				for (i; i < listavikingos.size(); i++) {
+					if ((listavikingos[i] == vik) == true) {
+						this->listavikingos.erase(listavikingos.begin() + i);
+						cout << "Se ha echado de la isla al vikingo " << vik->get_nombre() << endl;
+						cout << "Estoico lo echo por decision propia, pese a la insistencia del vikingo " << vik->get_nombre() << endl;
+						vik->bajaVikingo();
 					}
-					else
-					{
-						cout << "Estoico lo echo por decision propia, pese a la insistencia del vikingo." << endl;
-					}
-					cout << endl;
-					vik->bajaVikingo();
-					break;
 				}
+				if (i == listavikingos.size())
+					throw new exception("No se encontro dicho vikingo.");
 			}
 		}
 		else
@@ -316,20 +333,21 @@ void cEstoico::operator-(cPersona* per) {
 
 	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
 		if (jin != nullptr) {
-			for (int i = 0; i < listajinetes.size(); i++) {
-				if (listajinetes[i] == jin) {
-					this->listajinetes.erase(listajinetes.begin() + i);
-					cout << "Se ha echado de la isla  al jinete " << jin->get_nombre() << endl;
-					if (jin->get_muerte() == true) {
-						cout << "Estoico lo echo porque este jinete ha muerto." << endl;
+			int j = 0;
+			if (jin->get_muerte() == true)
+				cout << "Este jinete ha fallecido." << endl;
+			else {
+				for (j; j < listajinetes.size(); j++) {
+					if ((listajinetes[j] == jin) == true) {
+						this->listajinetes.erase(listajinetes.begin() + j);
+						cout << "Se ha echado de la isla al jinete " << jin->get_nombre() << endl;
+						cout << "Estoico lo echo por decision propia, pese a la insistencia del jinete " << jin->get_nombre() << endl;
+						cout << endl;
+						jin->bajaJinete();
 					}
-					else
-					{
-						cout << "Estoico lo echo por decision propia, pese a la insistencia del jinete." << endl;
-					}					cout << endl;
-					jin->bajaJinete();
-					break;
 				}
+				if (j == listajinetes.size())
+					throw new exception("No se encontro dicho jinete.");
 			}
 		}
 		else

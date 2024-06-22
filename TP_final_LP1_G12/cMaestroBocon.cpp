@@ -72,12 +72,13 @@ void cMaestroBocon::echarEstudiante(cPersona* persona) {
 
 void cMaestroBocon::operator-(cVikingos* vikingo){
 	int i = 0;
-	for (i; i < listaVikingos_entrenando.size(); i++)
+	for (i; i < listaVikingos_entrenando.size(); i++) {
 		if ((listaVikingos_entrenando[i] == vikingo) == true) {
 			this->listaVikingos_entrenando.erase(listaVikingos_entrenando.begin() + i);
-			cout << "Se ha echado de la academia del maestro bocon al vikingo " << vikingo->get_nombre() << endl; 
+			cout << "Se ha echado de la academia del maestro bocon al vikingo " << vikingo->get_nombre() << endl;
 			break;
 		}
+	}
 	if (i == listaVikingos_entrenando.size())
 		throw new exception("no se encontro");
 }

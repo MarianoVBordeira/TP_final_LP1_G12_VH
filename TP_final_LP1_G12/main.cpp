@@ -254,6 +254,9 @@ int main() {
 	cout << "A continuacion se mostrara la informacion de cada uno de los jinetes." << endl;
 	cout << endl;
 
+	sensarjinetes();
+	cout << endl; 
+
 	cout << jinete1;
 	cout << jinete2;
 	cout << jinete3;
@@ -267,6 +270,9 @@ int main() {
 	cout << endl;
 	cout << "A continuacion se mostrara la informacion de cada uno de los vikingos." << endl;
 	cout << endl;
+
+	sensarvikingos();
+	cout << endl; 
 
 	cout << vikingo1;
 	cout << vikingo2;
@@ -334,7 +340,7 @@ int main() {
 	}
 
 	estoico->imprimirlistaJinetes();
-
+	cout << endl; 
 
 	///////////////////////////AGREGAR VIKINGOS-ESTOICO
 	try {
@@ -1392,19 +1398,66 @@ int main() {
 	sensarvikingos();
 	estoico->dragones_totales_isla();
 	cout << endl;
-	estoico->eliminardragon(dragonbueno1);
-	estoico->eliminardragon(dragonbueno4);
-	estoico->echarJinete(jinete3);
-	estoico->echarJinete(jinete6);
-	estoico->echarVikingo(vikingo4);
-	estoico->echarVikingo(vikingo2);
+
+	try {
+		estoico->eliminardragon(dragonbueno1);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->eliminardragon(dragonbueno4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->echarJinete(jinete3);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->echarJinete(jinete6);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->echarVikingo(vikingo4);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->echarVikingo(vikingo2);
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	
 
 	cout << endl;
 	cout << "Diferentes sensos posteriores al enojo de estoico..." << endl;
 	cout << endl;
 	sensarjinetes();
 	sensarvikingos();
-	estoico->dragones_totales_isla();
+
+	try {
+		estoico->dragones_totales_isla();
+
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
 
 	system("pause");
 	system("cls");
@@ -1424,20 +1477,92 @@ int main() {
 	cout << "Estoico analizara la edad de los jinetes y vikingos para ver quien ya esta muerto: " << endl;
 	cout << endl;
 	
-
-	jinete1->muerte_por_edad();
-	jinete2->muerte_por_edad();
-	jinete3->muerte_por_edad();
-	jinete4->muerte_por_edad();
-	jinete5->muerte_por_edad();
-	jinete6->muerte_por_edad();
+	try {
+		jinete1->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete2->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete3->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete4->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete5->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		jinete6->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
 	
-	vikingo1->muerte_por_edad();
-	vikingo2->muerte_por_edad();
-	vikingo3->muerte_por_edad();
-	vikingo4->muerte_por_edad();
-	vikingo5->muerte_por_edad();
-	vikingo6->muerte_por_edad();
+	try {
+		vikingo1->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo2->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo3->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo4->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo5->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		vikingo6->muerte_por_edad();
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+
 	
 	//jinetes
 	try {
@@ -1449,7 +1574,7 @@ int main() {
 		delete e;
 	}
 	try {
-		estoico->personaMuerta(jinete2);
+		estoico->personaMuerta(jinete2); // este se deberia morir de viejo
 
 	}
 	catch (exception* e) {
@@ -1523,7 +1648,7 @@ int main() {
 		delete e;
 	}
 	try {
-		estoico->personaMuerta(vikingo5);
+		estoico->personaMuerta(vikingo5); // este se deberia morir de viejo
 
 	}
 	catch (exception* e) {
@@ -1539,14 +1664,12 @@ int main() {
 		delete e;
 	}
 
-	cout << "Los jinetes aun vivos son: " << endl;
 	cout << endl;
 	estoico->imprimirlistaJinetes();
 	cout << endl;
 	sensarjinetes();
 	cout << endl;
 
-	cout << "Los vikingos aun vivos son: " << endl;
 	cout << endl;
 	estoico->imprimirlistaVikingos();
 	cout << endl;
