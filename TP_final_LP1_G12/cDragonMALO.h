@@ -8,16 +8,14 @@ using namespace std;
 class cDragonMALO : public cDragon
 {
 private:
-	bool dragonMaloDomable; //esto significa que si es susceptible y se encuentra con un jinete, puede ser domable y ser dragon bueno
 	static int cantidad_dragones_malos; 
 
 public:
 
-	cDragonMALO(ColorDragon color , TamanioDragon tamanio, unsigned int vida, cFormaAtaque* ataque, bool susceptible);
+	cDragonMALO(ColorDragon color , TamanioDragon tamanio, unsigned int vida, cFormaAtaque* ataque);
 	~cDragonMALO();
 
 	static int get_cantDM();
-	bool get_dragonMaloDomable();
 	void bajadragon();
 	void retirarsedragon();
 	string To_string_dragon();

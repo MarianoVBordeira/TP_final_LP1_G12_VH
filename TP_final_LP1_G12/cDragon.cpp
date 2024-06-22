@@ -2,7 +2,7 @@
 
 cDragon::cDragon(string nom,TamanioDragon T, ColorDragon C,  int pVida, cFormaAtaque* at, bool seguir)
 {
-	this->nombreD = "Este dragon aun no ha sido domado. Domelo para nombrarlo";
+	this->nombreD = nom;
 	this->tamanioD = T;
 	this->colorD = C;
 	this->puntosvidaD = pVida;

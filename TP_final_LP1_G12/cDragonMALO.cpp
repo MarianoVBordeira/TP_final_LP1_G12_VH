@@ -1,11 +1,10 @@
 #include "cDragonMALO.h"
 int cDragonMALO::cantidad_dragones_malos = 0;
 
-cDragonMALO::cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* A, bool susceptible) : cDragon("Este dragon aun no ha sido domado. Domelo para nombrarlo",tamanio, color, vida, A, false)
+cDragonMALO::cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* A) : cDragon(nombreD,tamanio, color, vida, A, false)
 {
 	cantidad_dragones_malos++;
 	this->ataque = A;
-	this->dragonMaloDomable = susceptible;
 }
 
 cDragonMALO::~cDragonMALO()
@@ -29,11 +28,6 @@ void cDragonMALO::retirarsedragon()
 	this->set_Dpuntosvida(this->puntosvidaD + 20);
 	this->seguirPeleandoD = false; 
 }
-
-bool cDragonMALO::get_dragonMaloDomable() {
-	return this->dragonMaloDomable;
-}
-
 
 string cDragonMALO::To_string_dragon()
 {
@@ -80,13 +74,6 @@ string cDragonMALO::To_string_dragon()
 		ss << "Cuerpo a Cuerpo." << endl;
 
 	ss << "Danio de ataque: " << this->ataque->get_Ddanio_por_ataque() << endl; 
-
-	ss << "Es un dragon malo susceptible?";
-	if (this->dragonMaloDomable == true)
-		ss << "Si lo es. Intente domarlo.";
-	else
-		ss << "No lo es. Evitelo.";
-
 	ss << endl;
 
 	return ss.str();

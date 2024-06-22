@@ -3,12 +3,14 @@
 
 int cDragonBueno::cantidad_dragones_buenos = 0;
 
-cDragonBueno::cDragonBueno(TamanioDragon tamanio, ColorDragon color, unsigned int vida, cFormaAtaque* A, unsigned int puntoshabilidad) : cDragon("Este dragon aun no ha sido domado. Domelo para nombrarlo",tamanio, color, vida, A, false)
+cDragonBueno::cDragonBueno(TamanioDragon tamanio, ColorDragon color, unsigned int vida, cFormaAtaque* A, unsigned int puntoshabilidad) : cDragon(nombreD,tamanio, color, vida, A, false)
 {
+	this->nombreD = "Este dragon aun no ha sido domado. Domelo para nombrarlo";
 	this->Dpuntoshabilidad = puntoshabilidad;
 	this->Domado = false;
 	this->ataque = A;
 	cantidad_dragones_buenos++;
+	
 }
 
 cDragonBueno::~cDragonBueno()

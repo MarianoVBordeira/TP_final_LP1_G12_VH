@@ -54,21 +54,14 @@ void cJinetes::setCaracteristicas(string Jcaracteristicas)
 	this->JCaracteristicas = Jcaracteristicas;
 }
 
-//si el dragon es malo y no es domable, evitarlo. Si es malo pero domable, domarlo. Si es bueno y no esta domado, domar
+//si el dragon es malo, evitarlo. Si es malo pero domable, domarlo. Si es bueno y no esta domado, domar
 //en interaccion lo que hago es que con dynamic cast verifico que tipo de dragon es. a partir de ahi llamo a las correspondientes funciones
 
 void cJinetes::interaccionDragonJinete(cDragon* dragon) {
 
 	if (cDragonMALO* dragonmalo = dynamic_cast<cDragonMALO*>(dragon)) {
-		if (dragonmalo != nullptr) {
-			if (dragonmalo->get_dragonMaloDomable() == false)
-				throw new exception("Este dragon es de los malos, mejor evitarlo.");
-			else {
-				domar_dragonMalo(dragonmalo);
-				return;
-			}
-				
-		}
+		if (dragonmalo != nullptr)
+			throw new exception("es malo! Evitarlo");
 		else
 			throw new exception("Error: Elemento Nulo");
 	}
@@ -100,20 +93,6 @@ void cJinetes::domar_dragonBueno(cDragonBueno* buendragon)
 	}
 	else
 		throw new exception("Este dragon bueno ya esta domado!!");
-}
-
-void cJinetes::domar_dragonMalo(cDragonMALO* dragonmalo) {
-	if (dragonmalo->get_dragonMaloDomable() == true) {
-		cDragonBueno* dragonreconvertido = new cDragonBueno(dragonmalo->get_tamanio(), dragonmalo->get_colorD(), dragonmalo->get_Dpuntosvida(), dragonmalo->get_ataque(), 500);
-		dragonreconvertido->set_domado(true);
-		evaluar_carac_dragon(dragonreconvertido);
-		cout << "Se ha domado al dragon MALO con nombre: " << dragonmalo->get_Dnombre() << "." << " Ahora es un dragon BUENO. " << endl;
-		incorporarDragon(dragonreconvertido);
-		entrenarDragon(dragonreconvertido);
-		delete dragonmalo;
-	}
-	else
-		throw new exception("No es posible domar a este dragon. Pertenece a los dragones malos duros de domar, mejor evitarlo."); // esto si el dragon MALO no es susceptible, dragonmalodomable == false
 }
 
 void cJinetes::entrenarDragon(cDragon* dragon)
