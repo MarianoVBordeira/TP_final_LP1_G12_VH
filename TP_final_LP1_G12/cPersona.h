@@ -37,6 +37,6 @@ public:
 //	virtual void muertepersona() = 0;
 	virtual void retirarse() = 0;
 
-	void personaMuerta(cFechas* fecha);
+	void muerte_por_edad();
 };
 

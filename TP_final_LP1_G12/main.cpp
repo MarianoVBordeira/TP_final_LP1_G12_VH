@@ -61,17 +61,17 @@ int main() {
 
 	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 200);    // todo muy machista no hay 1 sola mujer. que machisya mariano
 	cVikingos* vikingo2 = new cVikingos("Osvaldo", Nac2, 150, "Centro de la Isla.", 100, 200);
-	cVikingos* vikingo3 = new cVikingos("Randal", Nac3, 150, "Costa Oeste.", 100, 200);
-	cVikingos* vikingo4 = new cVikingos("Arturo", Nac4, 150, "Lejos en los bosques encantados.", 100, 200);
-	cVikingos* vikingo5 = new cVikingos("Simon", Nac5, 150, "Costa Este.", 50, 200);
+	cVikingos* vikingo3 = new cVikingos("Randal", Nac12, 150, "Costa Oeste.", 100, 200);
+	cVikingos* vikingo4 = new cVikingos("Arturo", Nac5, 150, "Lejos en los bosques encantados.", 100, 200);
+	cVikingos* vikingo5 = new cVikingos("Simon", Nac4, 150, "Costa Este.", 50, 200);
 	cVikingos* vikingo6 = new cVikingos("German", Nac6, 150, "Sur de la Isla.", 100, 200);
 
 	cJinetes* jinete1 = new cJinetes("Felipe", Nac7, 80, "El Veloz", "Buen Manejo y Control de Dragones");
-	cJinetes* jinete2 = new cJinetes("Miguel", Nac8, 75, "El Astuto", "Sabiduria plena.");
+	cJinetes* jinete2 = new cJinetes("Miguel", Nac12, 75, "El Astuto", "Sabiduria plena.");
 	cJinetes* jinete3 = new cJinetes("Franco", Nac9, 90, "El haragan", "Siempre cumple, a pesar del poco esfuerzo.");
 	cJinetes* jinete4 = new cJinetes("Edison", Nac10, 100, "El Flechas", "Gran Precision con el arco y flecha.");
-	cJinetes* jinete5 = new cJinetes("Fernando", Nac11, 85, "El Mapa ", "Gran Conocimiento de la Zona.");
-	cJinetes* jinete6 = new cJinetes("David", Nac12, 95, "El Vocero", "Voz fuerte y grave para guiar al grupo.");
+	cJinetes* jinete5 = new cJinetes("Fernando", Nac4, 85, "El Mapa ", "Gran Conocimiento de la Zona.");
+	cJinetes* jinete6 = new cJinetes("David", Nac8, 95, "El Vocero", "Voz fuerte y grave para guiar al grupo.");
 
 	cMaestroBocon* maestrobocon = new cMaestroBocon();
 	cMaestroJinetes* maestrojinetes = new cMaestroJinetes();
@@ -1424,6 +1424,21 @@ int main() {
 	cout << "Estoico analizara la edad de los jinetes y vikingos para ver quien ya esta muerto: " << endl;
 	cout << endl;
 	
+
+	jinete1->muerte_por_edad();
+	jinete2->muerte_por_edad();
+	jinete3->muerte_por_edad();
+	jinete4->muerte_por_edad();
+	jinete5->muerte_por_edad();
+	jinete6->muerte_por_edad();
+	
+	vikingo1->muerte_por_edad();
+	vikingo2->muerte_por_edad();
+	vikingo3->muerte_por_edad();
+	vikingo4->muerte_por_edad();
+	vikingo5->muerte_por_edad();
+	vikingo6->muerte_por_edad();
+	
 	//jinetes
 	try {
 		estoico->personaMuerta(jinete1);
@@ -1484,7 +1499,31 @@ int main() {
 		delete e;
 	}
 	try {
+		estoico->personaMuerta(vikingo2);
+
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
 		estoico->personaMuerta(vikingo3);
+
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->personaMuerta(vikingo4);
+
+	}
+	catch (exception* e) {
+		cout << e->what() << endl;
+		delete e;
+	}
+	try {
+		estoico->personaMuerta(vikingo5);
 
 	}
 	catch (exception* e) {
@@ -1500,14 +1539,14 @@ int main() {
 		delete e;
 	}
 
-	cout << "los jinetes aun vivos son: " << endl;
+	cout << "Los jinetes aun vivos son: " << endl;
 	cout << endl;
 	estoico->imprimirlistaJinetes();
 	cout << endl;
 	sensarjinetes();
 	cout << endl;
 
-	cout << "los vikingos aun vivos son: " << endl;
+	cout << "Los vikingos aun vivos son: " << endl;
 	cout << endl;
 	estoico->imprimirlistaVikingos();
 	cout << endl;

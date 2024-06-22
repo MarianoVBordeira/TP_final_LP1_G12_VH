@@ -168,7 +168,6 @@ void cEstoico::personaMuerta(cPersona* p) {
 		if (vik != nullptr) {
 			if (vik->get_muerte() == true) {
 				this->echarVikingo(vik);
-				vik->bajaVikingo();
 			}
 		}
 		else
@@ -179,7 +178,6 @@ void cEstoico::personaMuerta(cPersona* p) {
 		if (jin != nullptr) {
 			if (jin->get_muerte() == true) {
 				this->echarJinete(jin);
-				jin->bajaJinete();
 			}
 		}
 		else
@@ -292,14 +290,20 @@ void cEstoico::operator+(cPersona* per)
 
 
 void cEstoico::operator-(cPersona* per) {
-	int i = 0;
+
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
 		if (vik != nullptr) {
-			int i = 0;
-			for (i; i < listavikingos.size(); i++) {
+			for (int i = 0; i < listavikingos.size(); i++) {
 				if (listavikingos[i] == vik) {
 					this->listavikingos.erase(listavikingos.begin() + i);
 					cout << "Se ha echado de la isla al vikingo " << vik->get_nombre() << endl;
+					if (vik->get_muerte() == true) {
+						cout << "Estoico lo echo porque este vikingo ha muerto." << endl;
+					}
+					else
+					{
+						cout << "Estoico lo echo por decision propia, pese a la insistencia del vikingo." << endl;
+					}
 					cout << endl;
 					vik->bajaVikingo();
 					break;
@@ -312,12 +316,17 @@ void cEstoico::operator-(cPersona* per) {
 
 	if (cJinetes* jin = dynamic_cast<cJinetes*>(per)) {
 		if (jin != nullptr) {
-			int i = 0;
-			for (i; i < listajinetes.size(); i++) {
+			for (int i = 0; i < listajinetes.size(); i++) {
 				if (listajinetes[i] == jin) {
 					this->listajinetes.erase(listajinetes.begin() + i);
 					cout << "Se ha echado de la isla  al jinete " << jin->get_nombre() << endl;
-					cout << endl;
+					if (jin->get_muerte() == true) {
+						cout << "Estoico lo echo porque este jinete ha muerto." << endl;
+					}
+					else
+					{
+						cout << "Estoico lo echo por decision propia, pese a la insistencia del jinete." << endl;
+					}					cout << endl;
 					jin->bajaJinete();
 					break;
 				}
