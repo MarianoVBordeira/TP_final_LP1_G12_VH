@@ -35,6 +35,7 @@ public:
 	virtual void retirarsedragon() = 0;
 	virtual string To_string_dragon() = 0;
 	virtual void elegirforma_ataque() = 0;
+	virtual void calcularVidaDragon() = 0;
 
 	string get_Dnombre() const;
 	TamanioDragon get_tamanio() const;
@@ -45,9 +46,8 @@ public:
 	void set_Dpuntosvida( int vida);
 	void set_seguirpeleandoD(bool G);
 	void Alta_Nombre(string N); // es el setnombre  
-
 	bool get_seguirPeleandoD();
-	virtual void calcularVidaDragon() = 0;
+	
 
 };
 

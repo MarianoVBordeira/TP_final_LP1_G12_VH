@@ -27,9 +27,6 @@ public:
 
 	void AtacarDragonMalo(cDragon* M);
 	void calcularVidaDragon();
-
-
-
 	void bajadragon();
 	void retirarsedragon();
 	string To_string_dragon();

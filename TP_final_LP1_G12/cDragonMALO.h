@@ -16,6 +16,7 @@ public:
 	~cDragonMALO();
 
 	static int get_cantDM();
+
 	void bajadragon();
 	void retirarsedragon();
 	string To_string_dragon();

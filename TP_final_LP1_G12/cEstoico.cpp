@@ -174,6 +174,7 @@ void cEstoico::imprimirdragon(cDragon* D)
 void cEstoico::personaMuerta(cPersona* p) {
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(p)) {
 		if (vik != nullptr) {
+			vik->muerte_por_edad();
 			if (vik->get_muerte() == true) {
 				this->echarVikingo(vik);
 			}
@@ -184,6 +185,7 @@ void cEstoico::personaMuerta(cPersona* p) {
 
 	if (cJinetes* jin = dynamic_cast<cJinetes*>(p)) {
 		if (jin != nullptr) {
+			jin->muerte_por_edad();
 			if (jin->get_muerte() == true) {
 				this->echarJinete(jin);
 			}
