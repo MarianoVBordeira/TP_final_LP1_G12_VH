@@ -38,5 +38,6 @@ public:
 	virtual void retirarse() = 0;
 
 	void muerte_por_edad();
+	bool verificar_edad_80();
 };
 

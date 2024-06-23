@@ -34,6 +34,7 @@ void cJinetes::imprimir_lista_dragonesacargo()
 	cout << "Los dragones a cargo del jinete: " << this->nombre << " son: " << endl;
 	vector<cDragon*>::iterator it = this->listadragones_acargo.begin();
 	for (it; it < listadragones_acargo.end(); it++) {
+		if((*it)->get_Dpuntosvida() > 0)
 		cout << (*it)->get_Dnombre() << endl;
 	}
 	cout << endl;

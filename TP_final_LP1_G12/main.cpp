@@ -3,6 +3,9 @@
 #include <iostream>
 #include "cDragonMALO.h"
 #include "cEstoico.h"
+#include <ctime>
+
+
 
 
 using namespace std;
@@ -48,7 +51,7 @@ int main() {
 	cFechas* Nac2 = new cFechas(19, 3, 1991);
 	cFechas* Nac3 = new cFechas(12, 4, 1983);
 
-	cFechas* Nac4 = new cFechas(2, 7, 1930);
+	cFechas* Nac4 = new cFechas(2, 7, 1929);
 	cFechas* Nac5 = new cFechas(25, 8, 1995);
 	cFechas* Nac6 = new cFechas(8, 9, 2001);
 	cFechas* Nac7 = new cFechas(27, 12, 2000);
@@ -56,7 +59,7 @@ int main() {
 	cFechas* Nac9 = new cFechas(7, 10, 1998);
 	cFechas* Nac10 = new cFechas(15, 11, 2001);
 	cFechas* Nac11 = new cFechas(1, 2, 1995);
-	cFechas* Nac12 = new cFechas(19, 8, 1943);
+	cFechas* Nac12 = new cFechas(19, 8, 1937);
 
 
 	cVikingos* vikingo1 = new cVikingos("Juan", Nac1, 150, "Norte de la Isla.", 100, 200);    // todo muy machista no hay 1 sola mujer. que machisya mariano
@@ -1401,92 +1404,6 @@ int main() {
 	cout << "Estoico analizara la edad de los jinetes y vikingos para ver quien ya esta muerto: " << endl;
 	cout << endl;
 	
-	try {
-		jinete1->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		jinete2->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		jinete3->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		jinete4->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		jinete5->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		jinete6->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	
-	try {
-		vikingo1->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo2->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo3->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo4->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo5->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-	try {
-		vikingo6->muerte_por_edad();
-	}
-	catch (exception* e) {
-		cout << e->what() << endl;
-		delete e;
-	}
-
 	
 	//jinetes
 	try {

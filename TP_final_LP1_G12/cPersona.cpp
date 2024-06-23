@@ -55,9 +55,26 @@ void cPersona::set_muerte(bool D)
 }
 
 void cPersona::muerte_por_edad() {
-		if ((this->fechaNacimiento->AniosEntreFechas(this->fechaNacimiento)) >= 80) {
-			set_muerte(true);
-			cout << this->nombre << " ha superado los 80 anios y ha fallecido." << endl;
+	if (this->get_muerte() == false) {
+		if (this->verificar_edad_80() == true)
+		{
+			this->set_muerte(true);
+			cout << this->nombre << " ha superado los 80 anios y ha fallecido. QEPD." << endl;
 			cout << endl;
 		}
+		else {
+			cout << this->nombre << " aun es joven y fuerte, le queda mucho por vivir." << endl;
+			cout << endl;
+		}
+			
 	}
+}
+
+bool cPersona::verificar_edad_80()
+{
+	int dif = this->fechaNacimiento->dif_anio();
+	if (dif > 80)
+		return true;
+	else
+		return false;
+}

@@ -50,22 +50,36 @@ void cFechas::imprimir() const
 	return ss.str();*/
 }
 
-int cFechas::AniosEntreFechas(cFechas* nac)
+
+int cFechas::get_anio()
 {
-	int dif = 0;
-	time_t tiempo_actual = time(nullptr); // obtengo el tiempo actual.
-	time_t aux_nac = mktime(&(nac->fecha)); //paso las fechas a segundos
+	return this->anio;
+}
 
-	if ((nac != NULL))
-	{
-		dif = difftime(tiempo_actual, aux_nac) / (31536000); //calculo la diferencia de tiempo en segundos, transformo a anios
-		// anios = (segundos)/(60*60*24*365)
-		
-		return dif; //la devuelvo
+int cFechas::dif_anio() {
+	// Obtenemos la fecha actual
+	time_t tiempoActual = time(nullptr);
+	std::time(&tiempoActual);
 
-	}
-	else throw exception("Fechas incompletas");
+	// Creamos una estructura tm para la fecha dada (this->anio, this->mes, this->dia)
+	std::tm fechaDada = { 0 };
+	fechaDada.tm_year = this->anio - 1900;  // tm_year cuenta desde 1900
+	fechaDada.tm_mon = this->mes - 1;       // tm_mon cuenta desde 0 (enero es 0)
+	fechaDada.tm_mday = this->dia;
 
+	// Convertimos ambas fechas a tiempo_t
+	std::time_t tiempoDado = std::mktime(&fechaDada);
+
+	// Calculamos la diferencia en segundos
+	double diferenciaSegundos = std::difftime(tiempoActual, tiempoDado);
+
+	// Convertimos la diferencia a días
+	int diferenciaDias = static_cast<int>(diferenciaSegundos / (60 * 60 * 24));
+
+	// Calculamos la diferencia en años
+	int diferenciaAnios = diferenciaDias / 365;  // Aproximación simple de años
+
+	return diferenciaAnios;
 }
 
 

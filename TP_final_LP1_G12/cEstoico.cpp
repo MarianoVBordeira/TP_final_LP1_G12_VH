@@ -63,7 +63,7 @@ void cEstoico::operator-(cDragon* dragon)
 		throw new exception("El dragon ha fallecido.");
 	else {
 		for (i; i < listadragones.size(); i++) {
-			if ((listadragones[i] == dragon) == true) {
+			if (listadragones[i] == dragon) {
 				this->listadragones.erase(listadragones.begin() + i);
 				cout << "Se ha espantado de la isla al dragon " << dragon->get_Dnombre() << endl;
 				cout << endl;
@@ -154,10 +154,11 @@ bool cEstoico::operator==(cDragon* dragon)
 void cEstoico::imprimirlistaDragones()
 {
 	cout << endl;
-	cout << "A continuacion se imprime la lista de dragones registrados en la lista general de Estoico : " << endl;
+	cout << "A continuacion se imprime la lista de dragones aun vivos registrados en la lista general de Estoico : " << endl;
 	cout << endl;
 	vector<cDragon*>::iterator it = this->listadragones.begin();
 	for (it; it < this->listadragones.end(); it++) {
+		if((*it)->get_Dpuntosvida() > 0)
 		cout << (*it)->get_Dnombre() << endl;
 	}
 }
@@ -172,11 +173,25 @@ void cEstoico::imprimirdragon(cDragon* D)
 
 
 void cEstoico::personaMuerta(cPersona* p) {
+
+
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(p)) {
 		if (vik != nullptr) {
-			vik->muerte_por_edad();
-			if (vik->get_muerte() == true) {
-				this->echarVikingo(vik);
+
+			vector<cVikingos*>::iterator itvik = this->listavikingos.begin();
+			for (itvik; itvik < this->listavikingos.end(); itvik++) {
+				if ((*itvik) == vik) {
+					if (vik->getVvida() > 0) {
+						vik->muerte_por_edad();
+						if (vik->get_muerte() == true) {
+							this->echarVikingo(vik);
+						}
+					}
+					else {
+						cout << "El vikingo " << vik->get_nombre() << " ha fallecido anteriormente, es inutil consultar acerca de su vejez." << endl;
+						cout << endl;
+					}
+				}
 			}
 		}
 		else
@@ -185,9 +200,21 @@ void cEstoico::personaMuerta(cPersona* p) {
 
 	if (cJinetes* jin = dynamic_cast<cJinetes*>(p)) {
 		if (jin != nullptr) {
-			jin->muerte_por_edad();
-			if (jin->get_muerte() == true) {
-				this->echarJinete(jin);
+
+			vector<cJinetes*>::iterator itjin = this->listajinetes.begin();
+			for (itjin; itjin < this->listajinetes.end(); itjin++) {
+				if ((*itjin) == jin) {
+					if (jin->get_muerte() == false) {
+						jin->muerte_por_edad();
+						if (jin->get_muerte() == true) {
+							this->echarJinete(jin);
+						}
+					}
+					else {
+						cout << "El jinete " << jin->get_nombre() << " ha fallecido anteriormente, es inutil consultar acerca de su vejez." << endl;
+						cout << endl;
+					}
+				}
 			}
 		}
 		else
@@ -206,10 +233,11 @@ vector<cVikingos*> cEstoico::get_listavikingos()
 void cEstoico::imprimirlistaVikingos() 
 {
 	cout << endl;
-	cout << "A continuacion se imprime la lista de vikingos registrados en la lista general de Estoico : " << endl;
+	cout << "A continuacion se imprime la lista de vikingos aun vivos registrados en la lista general de Estoico : " << endl;
 	cout << endl;
 	vector<cVikingos*>::iterator it = this->listavikingos.begin();
 	for (it; it < this->listavikingos.end(); it++) {
+		if ((*it)->getVvida() > 0)
 		cout << (*it)->get_nombre() << endl;
 	}
 }
@@ -240,10 +268,11 @@ void cEstoico::echarVikingo(cVikingos* v)
 void cEstoico::imprimirlistaJinetes()
 {
 	cout << endl;
-	cout << "A continuacion se imprime la lista de jinetes registrados en la lista general de Estoico : " << endl;
+	cout << "A continuacion se imprime la lista de jinetes aun vivos registrados en la lista general de Estoico : " << endl;
 	cout << endl;
 	vector<cJinetes*>::iterator it = this->listajinetes.begin();
 	for (it; it < this->listajinetes.end(); it++) {
+		if ((*it)->get_muerte() == false)
 		cout << (*it)->get_nombre() << endl;
 	}
 }
@@ -314,20 +343,22 @@ void cEstoico::operator-(cPersona* per) {
 	if (cVikingos* vik = dynamic_cast<cVikingos*>(per)) {
 		if (vik != nullptr) {
 			int i = 0;
-			if (vik->get_muerte() == true)
+			if (vik->getVvida() < 0)
 				cout << "Este jinete ha fallecido." << endl;
 			else {
 				for (i; i < listavikingos.size(); i++) {
-					if ((listavikingos[i] == vik) == true) {
+					if (listavikingos[i] == vik) {
 						this->listavikingos.erase(listavikingos.begin() + i);
 						cout << "Se ha echado de la isla al vikingo " << vik->get_nombre() << endl;
 						cout << "Estoico lo echo por decision propia, pese a la insistencia del vikingo " << vik->get_nombre() << endl;
+						cout << endl;
 						vik->bajaVikingo();
+						break;
 					}
 				}
-				if (i == listavikingos.size())
-					throw new exception("No se encontro dicho vikingo.");
 			}
+			if (i == listavikingos.size())
+				throw new exception("No se encontro dicho vikingo.");
 		}
 		else
 			throw new exception("Error: Elemento Nulo");
@@ -340,17 +371,18 @@ void cEstoico::operator-(cPersona* per) {
 				cout << "Este jinete ha fallecido." << endl;
 			else {
 				for (j; j < listajinetes.size(); j++) {
-					if ((listajinetes[j] == jin) == true) {
+					if (listajinetes[j] == jin) {
 						this->listajinetes.erase(listajinetes.begin() + j);
 						cout << "Se ha echado de la isla al jinete " << jin->get_nombre() << endl;
 						cout << "Estoico lo echo por decision propia, pese a la insistencia del jinete " << jin->get_nombre() << endl;
 						cout << endl;
 						jin->bajaJinete();
+						break;
 					}
 				}
-				if (j == listajinetes.size())
-					throw new exception("No se encontro dicho jinete.");
 			}
+			if (j == listadragones.size())
+				throw new exception("No se encontro dicho jinete.");
 		}
 		else
 			throw new exception("Error: Elemento Nulo");

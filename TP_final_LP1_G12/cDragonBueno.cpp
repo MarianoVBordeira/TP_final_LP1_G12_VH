@@ -147,7 +147,7 @@ void cDragonBueno::AtacarDragonMalo(cDragon* dragon) {
 					this->elegirforma_ataque(); // bueno le pega a malo 
 					dragonmalo->set_Dpuntosvida(dragonmalo->get_Dpuntosvida() - this->ataque->get_Ddanio_por_ataque()); // malo se debilita
 
-					if (dragonmalo->get_Dpuntosvida() > 0  && this->puntosvidaD > 0) { // verifico que no haya muerto el  malo tras el golpe
+					if (dragonmalo->get_Dpuntosvida() > 0 && this->puntosvidaD > 0) { // verifico que no haya muerto el  malo tras el golpe
 						dragonmalo->elegirforma_ataque(); // si sigue vivo, contragolpea
 						this->set_Dpuntosvida(this->puntosvidaD - dragonmalo->get_ataque()->get_Ddanio_por_ataque()); // bueno se debilita
 						dragonmalo->calcularVidaDragon();
@@ -156,19 +156,22 @@ void cDragonBueno::AtacarDragonMalo(cDragon* dragon) {
 					if (dragonmalo->get_Dpuntosvida() <= 0 || this->puntosvidaD <= 0) {
 						if (dragonmalo->get_Dpuntosvida() <= 0)
 						{
-							cout << endl; 
+							cout << endl;
 							cout << "El dragon malo ha fallecido." << endl;
 							dragonmalo->bajadragon();
 							break;
 						}
 						if (this->puntosvidaD <= 0) {
 							cout << endl;
-							cout << "El dragon bueno ha fallecido." << endl;
+							cout << "El dragon bueno " << this->nombreD << " ha fallecido. " << endl;
+							cout << endl;
 							this->bajadragon();
 							break;
 						}
 					}
 				}
+				if(dragonmalo->get_Dpuntosvida() < 0 || this->puntosvidaD < 0)
+					throw new exception("Este combate no se llevara a cabo, uno de los luchadores ha fallecido previamente.");
 			}
 			else
 				throw new exception("Error: Elemento Nulo");

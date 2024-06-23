@@ -105,7 +105,8 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 					}
 					if (this->Vvida <= 0) {
 
-						cout << "El vikingo ha fallecido." << endl;
+						cout << "El vikingo " << this->nombre << " ha fallecido. " << endl;
+						cout << endl; 
 						this->bajaVikingo();
 						break;
 					}
@@ -116,6 +117,8 @@ void cVikingos::atacarDragones(cDragon* dragon) {
 					this->calcularVidaVikingo();
 				}
 			}
+			if (dragonmalo->get_Dpuntosvida() < 0 || this->Vvida < 0)
+				throw new exception("Este combate no se llevara a cabo, uno de los luchadores ha fallecido previamente.");
 		}
 		else
 			throw new exception("Error: Elemento Nulo");
