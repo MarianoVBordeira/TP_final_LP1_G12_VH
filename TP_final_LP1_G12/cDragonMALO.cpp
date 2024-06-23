@@ -3,6 +3,7 @@ int cDragonMALO::cantidad_dragones_malos = 0;
 
 cDragonMALO::cDragonMALO(ColorDragon color, TamanioDragon tamanio, unsigned int vida, cFormaAtaque* A) : cDragon(nombreD,tamanio, color, vida, A, false)
 {
+	this->nombreD = "dragon malo salvaje";
 	cantidad_dragones_malos++;
 	this->ataque = A;
 }

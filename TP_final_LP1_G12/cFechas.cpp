@@ -58,7 +58,8 @@ int cFechas::AniosEntreFechas(cFechas* nac)
 
 	if ((nac != NULL))
 	{
-		dif = difftime(tiempo_actual, aux_nac) / (3600 * 8760); //calculo la diferencia de tiempo en segundos, transformo a dias
+		dif = difftime(tiempo_actual, aux_nac) / (31536000); //calculo la diferencia de tiempo en segundos, transformo a anios
+		// anios = (segundos)/(60*60*24*365)
 		
 		return dif; //la devuelvo
 
