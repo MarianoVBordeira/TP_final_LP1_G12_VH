@@ -21,8 +21,10 @@ cFormaAtaque: lleva la información del tipo de ataque que pueden llegar a elegi
 cFechas: esta clase lleva las características propias de una fecha y el cálculo entre una fecha y otra 
 
 Ataques
+
 	tanto dragones buenos y vikingos atacan a dragones malos. Los dos primeros son quienes inician la pelea y el otro se defiende. A medida que uno va recibiendo golpes, se calcula la vida, teniendo en cuenta las posibles situaciones en las que se puede enfrentar (no quiere seguir peleando, tiene poca vida, murió, gano, etc).
 
 
 UML
+
 El UML por su parte cuenta con las respectivas clases del programa, no se reflejaron los getters, setters, sobrecargas y vectores por una cuestión de practicidad
